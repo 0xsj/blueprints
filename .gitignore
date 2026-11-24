@@ -1,0 +1,21 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg.local
+/builds/
+android/build/
+
+# Repository tooling
+.cache/
+__pycache__/
+node_modules/
+target/
+
+# Signing material never belongs in the repository
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+
+# macOS
+.DS_Store

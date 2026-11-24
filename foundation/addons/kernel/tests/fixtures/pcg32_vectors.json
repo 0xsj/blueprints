@@ -1,0 +1,11 @@
+{
+  "description": "PCG32 (XSH-RR 64/32) outputs. The reference case is the first six 32-bit values printed by the PCG C library's pcg32-demo for seed 42, stream 54.",
+  "cases": [
+    {
+      "name": "pcg32-demo reference",
+      "seed": 42,
+      "stream": 54,
+      "outputs": [2707161783, 2068313097, 3122475824, 2211639955, 3215226955, 3421331566]
+    }
+  ]
+}

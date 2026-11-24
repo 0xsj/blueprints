@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "engine": {
+    "godot": "4.7.2",
+    "renderer": "mobile"
+  },
+  "addons": [
+    {
+      "id": "kernel",
+      "layer": "foundation",
+      "path": "foundation/addons/kernel",
+      "requires": []
+    },
+    {
+      "id": "testing",
+      "layer": "foundation",
+      "path": "foundation/addons/testing",
+      "requires": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "catalog",
+      "kind": "catalog",
+      "path": "catalog",
+      "addons": ["kernel", "testing"]
+    }
+  ]
+}
