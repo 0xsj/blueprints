@@ -1,0 +1,14 @@
+[
+  {
+    "id": "demo-score",
+    "higher_is_better": true,
+    "min_score": 0,
+    "max_score": 1000000000
+  },
+  {
+    "id": "demo-time",
+    "higher_is_better": false,
+    "min_score": 0,
+    "max_score": 1000000000
+  }
+]

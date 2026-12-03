@@ -135,11 +135,13 @@ func test_the_shipped_dungeon_loads() -> void:
 		danger = floor["danger"]
 		check(not (floor["packs"] as Array).is_empty())
 		check(shipped.enemy(floor["boss"])["life"] >= 100.0, "a boss is worth the name")
-	for slot in CrawlDefinitions.SLOTS:
-		var fitting := shipped.bases.filter(func(b: Dictionary) -> bool: return b["slot"] == slot)
+	for slot in GearTable.SLOTS:
+		var fitting := shipped.gear.bases.filter(
+			func(b: Dictionary) -> bool: return b["slot"] == slot
+		)
 		check(fitting.size() >= 2, "there is a choice of %s" % slot)
-	check(shipped.rarities.size() >= 3)
-	check(shipped.affixes.size() >= 6)
+	check(shipped.gear.rarities.size() >= 3)
+	check(shipped.gear.affixes.size() >= 6)
 
 
 func test_small_content_reads_as_written() -> void:
@@ -153,10 +155,10 @@ func test_small_content_reads_as_written() -> void:
 	check_eq(read.floors[1]["danger"], 3)
 	check_eq(read.floors[1]["guard"], [])
 	check_eq(read.floor_ids(), [&"one", &"two"] as Array[StringName])
-	check_eq(read.base(&"coat")["slot"], &"armour")
-	check_eq(read.rarity_rank(&"fine"), 1)
-	check_eq(read.rarity_rank(&"none"), -1)
-	check_eq(read.affix(&"hale")["stat"], &"life")
+	check_eq(read.gear.base(&"coat")["slot"], &"armour")
+	check_eq(read.gear.rarity_rank(&"fine"), 1)
+	check_eq(read.gear.rarity_rank(&"none"), -1)
+	check_eq(read.gear.affix(&"hale")["stat"], &"life")
 	check_eq(read.xp_for(1), 10)
 	check_eq(read.xp_for(3), 40, "doubling each level")
 	check_near(read.drop_chance, 0.0)

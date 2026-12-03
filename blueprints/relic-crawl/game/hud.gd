@@ -26,18 +26,6 @@ const _SIDE_WIDTH := 330
 const _WORD_SECONDS := 1.2
 const _LIFE := Color("#c8402f")
 const _XP := Color("#3a86d9")
-## How each stat of a thing is written, in English, to be translated.
-const _STAT_WORDS := {
-	&"damage": "+%d damage",
-	&"life": "+%d life",
-	&"armour": "+%d armour",
-	&"crit": "+%d%% crit",
-	&"haste": "+%d%% haste",
-	&"leech": "+%d life a hit",
-	&"speed": "+%d%% speed",
-	&"cooldown": "-%d%% cooldown",
-}
-const _SLOT_WORDS := {&"weapon": "Weapon", &"armour": "Armour", &"charm": "Charm"}
 
 var stick: ThumbStick
 
@@ -53,14 +41,8 @@ var _word_left := 0.0
 var _boss: VBoxContainer
 var _boss_name: Label
 var _boss_life: ProgressBar
-var _pads: Array[CrawlPad] = []
-var _bag: UiSheet
-var _bag_gold: Label
-var _bag_worn: Label
-var _bag_list: VBoxContainer
-var _bag_empty: Label
-var _equip_buttons: Array[Button] = []
-var _sell_buttons: Array[Button] = []
+var _pads: Array[ThumbPad] = []
+var _bag: GearSheet
 var _end: UiSheet
 var _end_body: Label
 var _end_go: Button
@@ -85,7 +67,11 @@ func _ready() -> void:
 	_word = UiParts.outlined_label(48)
 	_word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_layer.add_child(_word)
-	_build_bag(theme)
+	_bag = GearSheet.new(theme)
+	add_child(_bag.sheet)
+	_bag.equip_pressed.connect(equip_pressed.emit)
+	_bag.sell_pressed.connect(sell_pressed.emit)
+	_bag.sheet.closed.connect(sheet_shown.emit.bind(false))
 	_end = UiSheet.create(theme, 640)
 	add_child(_end)
 	_end_body = Label.new()
@@ -171,7 +157,7 @@ func word() -> String:
 
 
 ## The pad with this id, or null.
-func pad_of(id: StringName) -> CrawlPad:
+func pad_of(id: StringName) -> ThumbPad:
 	for pad in _pads:
 		if pad.id == id:
 			return pad
@@ -205,22 +191,9 @@ func boss_shown() -> bool:
 
 ## Opens the bag, or shows it again after something in it changed.
 func open_bag(hero: CrawlHero) -> void:
-	_bag_gold.text = tr("Gold: %d") % hero.gold
-	var wearing := PackedStringArray()
-	for slot in CrawlDefinitions.SLOTS:
-		var held: Dictionary = hero.worn.get(slot, {})
-		var what := tr("nothing") if held.is_empty() else describe(hero.content, held)
-		wearing.append("%s: %s" % [tr(_SLOT_WORDS[slot]), what])
-	_bag_worn.text = "\n".join(wearing)
-	UiParts.clear(_bag_list)
-	_equip_buttons.clear()
-	_sell_buttons.clear()
-	for index in hero.bag.size():
-		_add_row(hero, index)
-	_bag_empty.visible = hero.bag.is_empty()
 	var was_open := sheet_open()
 	_end.visible = false
-	_bag.open()
+	_bag.open(hero.gear, hero.gold)
 	if not was_open:
 		sheet_shown.emit(true)
 
@@ -229,7 +202,7 @@ func open_bag(hero: CrawlHero) -> void:
 ## [param go] are English, translated as they are shown.
 func open_end(title: String, body: String, go: String) -> void:
 	var was_open := sheet_open()
-	_bag.visible = false
+	_bag.sheet.visible = false
 	_end.set_title(title)
 	_end_body.text = body
 	_end_go.text = go
@@ -240,18 +213,18 @@ func open_end(title: String, body: String, go: String) -> void:
 
 func close_sheets() -> void:
 	var was_open := sheet_open()
-	_bag.visible = false
+	_bag.sheet.visible = false
 	_end.visible = false
 	if was_open:
 		sheet_shown.emit(false)
 
 
 func sheet_open() -> bool:
-	return _bag.visible or _end.visible
+	return _bag.is_open() or _end.visible
 
 
 func bag_open() -> bool:
-	return _bag.visible
+	return _bag.is_open()
 
 
 func end_open() -> bool:
@@ -271,35 +244,15 @@ func go_button() -> Button:
 
 
 func equip_button(index: int) -> Button:
-	return _equip_buttons[index] if index >= 0 and index < _equip_buttons.size() else null
+	return _bag.equip_button(index)
 
 
 func sell_button(index: int) -> Button:
-	return _sell_buttons[index] if index >= 0 and index < _sell_buttons.size() else null
+	return _bag.sell_button(index)
 
 
 func worn_text() -> String:
-	return _bag_worn.text
-
-
-## A thing's name and what it adds, as one line.
-func describe(content: CrawlDefinitions, item: Dictionary) -> String:
-	return "%s (%s)" % [item_name(content, item), stats_text(item)]
-
-
-func item_name(content: CrawlDefinitions, item: Dictionary) -> String:
-	var rarity := content.rarity(item["rarity"])
-	# Named, not numbered, so a language that puts the kind first can.
-	var named := {"rarity": tr(rarity["name"]), "base": tr(content.base(item["base"])["name"])}
-	return tr("{rarity} {base}").format(named)
-
-
-func stats_text(item: Dictionary) -> String:
-	var parts := PackedStringArray()
-	for stat in CrawlDefinitions.STATS:
-		if (item["stats"] as Dictionary).has(stat):
-			parts.append(tr(_STAT_WORDS[stat]) % int(item["stats"][stat]))
-	return ", ".join(parts)
+	return _bag.worn_text()
 
 
 ## Says that the game could not start, in place of everything else.
@@ -322,7 +275,7 @@ func _process(delta: float) -> void:
 
 
 func _add_pad(id: StringName, text: String, radius: float) -> void:
-	var pad := CrawlPad.new(id, text, radius)
+	var pad := ThumbPad.new(id, text, radius)
 	_layer.add_child(pad)
 	_pads.append(pad)
 
@@ -387,57 +340,3 @@ func _build_boss() -> void:
 	_boss_life.add_theme_stylebox_override("fill", UiTheme.box(_LIFE, 6, 0))
 	_boss.add_child(_boss_life)
 	_boss.resized.connect(_place)
-
-
-func _build_bag(theme: Theme) -> void:
-	_bag = UiSheet.create(theme, 940, "Bag")
-	add_child(_bag)
-	_bag_gold = UiParts.small_label()
-	_bag_gold.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_bag.content.add_child(_bag_gold)
-	_bag_worn = UiParts.small_label()
-	_bag_worn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_bag_worn.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_bag.content.add_child(_bag_worn)
-	_bag_list = _bag.add_snug_list(300)
-	_bag_empty = UiParts.small_label("There is nothing in the bag.")
-	_bag_empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_bag.content.add_child(_bag_empty)
-	var close := _bag.add_close_button("Close")
-	close.pressed.connect(func() -> void: sheet_shown.emit(false))
-
-
-func _add_row(hero: CrawlHero, index: int) -> void:
-	var item := hero.bag[index]
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	_bag_list.add_child(row)
-	var words := VBoxContainer.new()
-	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	words.add_theme_constant_override("separation", 0)
-	row.add_child(words)
-	var better := hero.compare(index)
-	var heading := UiParts.small_label(item_name(hero.content, item))
-	heading.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	heading.add_theme_color_override(
-		"font_color", (hero.content.rarity(item["rarity"])["color"] as Color).darkened(0.45)
-	)
-	words.add_child(heading)
-	var mark := tr("Better") if better > 0.0 else (tr("Worse") if better < 0.0 else tr("The same"))
-	var about := UiParts.small_label("%s  ·  %s" % [stats_text(item), mark])
-	about.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	about.add_theme_font_size_override("font_size", 20)
-	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	words.add_child(about)
-	var equip := UiTheme.button("Wear", 150)
-	equip.custom_minimum_size.y = 72
-	equip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	equip.pressed.connect(equip_pressed.emit.bind(index))
-	row.add_child(equip)
-	_equip_buttons.append(equip)
-	var sell := UiTheme.button(tr("Sell  ·  %d") % CrawlItems.worth(hero.content, item), 190)
-	sell.custom_minimum_size.y = 72
-	sell.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	sell.pressed.connect(sell_pressed.emit.bind(index))
-	row.add_child(sell)
-	_sell_buttons.append(sell)

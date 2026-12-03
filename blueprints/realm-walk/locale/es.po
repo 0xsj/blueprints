@@ -1,0 +1,288 @@
+# Spanish for realm walk. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping, the quests most of all.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Attack"
+msgstr "Atacar"
+
+msgid "Journal"
+msgstr "Diario"
+
+msgid "Talk"
+msgstr "Hablar"
+
+msgid "Gather"
+msgstr "Recoger"
+
+msgid "OK"
+msgstr "Vale"
+
+msgid "Wake"
+msgstr "Despertar"
+
+msgid "You fell"
+msgstr "Has caído"
+
+msgid "Level %d  ·  Gold: %d"
+msgstr "Nivel %d  ·  Oro: %d"
+
+msgid "Potion: %d"
+msgstr "Poción: %d"
+
+msgid "Bag: %d"
+msgstr "Bolsa: %d"
+
+msgid "No quest in hand."
+msgstr "Ninguna misión en curso."
+
+msgid "Quests done: %d of %d"
+msgstr "Misiones hechas: %d de %d"
+
+msgid "Places found: %d of %d"
+msgstr "Lugares hallados: %d de %d"
+
+msgid "Return to %s"
+msgstr "Vuelve con %s"
+
+msgid "Speak to %s"
+msgstr "Habla con %s"
+
+msgid "Find %s"
+msgstr "Encuentra %s"
+
+msgid "%s: %d of %d"
+msgstr "%s: %d de %d"
+
+msgid "%d m"
+msgstr "%d m"
+
+msgid "Someone has work for you"
+msgstr "Alguien tiene trabajo para ti"
+
+msgid "You will wake in %s, with everything you carry."
+msgstr "Despertarás en %s, con todo lo que llevas."
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Start again with a new hero? The one you have will be lost."
+msgstr "¿Empezar de nuevo con otro héroe? Perderás el que tienes."
+
+msgid "Drag on the left of the screen to walk."
+msgstr "Arrastra en la izquierda de la pantalla para andar."
+
+msgid "Drag anywhere else to look around."
+msgstr "Arrastra en cualquier otro sitio para mirar alrededor."
+
+msgid "Someone with a ! has work for you. Go up to them and press Talk."
+msgstr "Quien lleva un ! tiene trabajo para ti. Acércate y pulsa Hablar."
+
+msgid "Hold Attack to strike what is near. The other pads are skills."
+msgstr "Mantén Atacar para golpear lo que esté cerca. Los otros botones son habilidades."
+
+msgid "%d xp"
+msgstr "%d de experiencia"
+
+msgid "%d gold"
+msgstr "%d de oro"
+
+msgid "something for the bag"
+msgstr "algo para la bolsa"
+
+msgid "You are given: %s."
+msgstr "Recibes: %s."
+
+msgid "New quest: %s"
+msgstr "Nueva misión: %s"
+
+msgid "The bag is full"
+msgstr "La bolsa está llena"
+
+msgid "Level %d"
+msgstr "Nivel %d"
+
+msgid "Found: %s"
+msgstr "Hallado: %s"
+
+msgid "Quest ready to hand in"
+msgstr "Misión lista para entregar"
+
+msgid "Highest level"
+msgstr "Nivel más alto"
+
+msgid "Whirl"
+msgstr "Torbellino"
+
+msgid "Dash"
+msgstr "Embestida"
+
+msgid "Wolf"
+msgstr "Lobo"
+
+msgid "Boar"
+msgstr "Jabalí"
+
+msgid "Bandit"
+msgstr "Bandido"
+
+msgid "Bandit archer"
+msgstr "Arquero bandido"
+
+msgid "Wraith"
+msgstr "Espectro"
+
+msgid "The Hollow King"
+msgstr "El Rey Hueco"
+
+msgid "Blade"
+msgstr "Hoja"
+
+msgid "Axe"
+msgstr "Hacha"
+
+msgid "Jerkin"
+msgstr "Jubón"
+
+msgid "Mail"
+msgstr "Cota"
+
+msgid "Ring"
+msgstr "Anillo"
+
+msgid "Feather"
+msgstr "Pluma"
+
+msgid "Plain"
+msgstr "Simple"
+
+msgid "Fine"
+msgstr "Fino"
+
+msgid "Rare"
+msgstr "Raro"
+
+msgid "Hearthcombe"
+msgstr "Valdehogar"
+
+msgid "Whisper grove"
+msgstr "Arboleda del susurro"
+
+msgid "The old watch"
+msgstr "La vieja atalaya"
+
+msgid "Stormcrown"
+msgstr "Corona de tormentas"
+
+msgid "Wreckers' cove"
+msgstr "Cala de los raqueros"
+
+msgid "Elder Mara"
+msgstr "La anciana Mara"
+
+msgid "Bram the hunter"
+msgstr "Bram el cazador"
+
+msgid "Isolde"
+msgstr "Isolda"
+
+msgid "Tovin"
+msgstr "Tovin"
+
+msgid "Keep to the paths, and come back in one piece."
+msgstr "No te salgas de los caminos, y vuelve de una pieza."
+
+msgid "Quiet out there today. I do not trust it."
+msgstr "Hoy está todo tranquilo ahí fuera. No me fío."
+
+msgid "The grove gives, if you ask it kindly."
+msgstr "La arboleda da, si se lo pides con amabilidad."
+
+msgid "I watch the watch. Somebody has to."
+msgstr "Yo vigilo la atalaya. Alguien tiene que hacerlo."
+
+msgid "Sunleaf"
+msgstr "Hoja de sol"
+
+msgid "Iron ore"
+msgstr "Mineral de hierro"
+
+msgid "A walk to the grove"
+msgstr "Un paseo hasta la arboleda"
+
+msgid "Isolde keeps the grove to the west and has not sent word in a week. Find her for me."
+msgstr "Isolda cuida la arboleda del oeste y lleva una semana sin dar noticias. Encuéntrala por mí."
+
+msgid "She is well? Good. That is a weight off."
+msgstr "¿Está bien? Bien. Me quitas un peso de encima."
+
+msgid "Wolves at the door"
+msgstr "Lobos a la puerta"
+
+msgid "The wolves have come down off the hills and they are not shy. Thin them out."
+msgstr "Los lobos han bajado de las colinas y no se cortan. Reduce su número."
+
+msgid "That will keep the lambs alive. Take this; I have a better one."
+msgstr "Así vivirán los corderos. Toma esto; yo tengo uno mejor."
+
+msgid "Sunleaf for the sick"
+msgstr "Hoja de sol para los enfermos"
+
+msgid "There is fever in the village. Bring me sunleaf; it grows yellow, low to the ground."
+msgstr "Hay fiebre en la aldea. Tráeme hoja de sol; crece amarilla, a ras de suelo."
+
+msgid "Enough for a week of fevers. Thank you."
+msgstr "Suficiente para una semana de fiebres. Gracias."
+
+msgid "Rooted up"
+msgstr "Todo levantado"
+
+msgid "Boars are rooting up the grove faster than I can plant it. I would not ask if I could do it myself."
+msgstr "Los jabalíes levantan la arboleda más deprisa de lo que yo la planto. No lo pediría si pudiera hacerlo yo."
+
+msgid "Quiet again. Wear this; it was my brother's."
+msgstr "Otra vez en calma. Ponte esto; era de mi hermano."
+
+msgid "Bandits on the road"
+msgstr "Bandidos en el camino"
+
+msgid "There are bandits camped along the east road, and archers with them. Nobody trades with us while they are there."
+msgstr "Hay bandidos acampados en el camino del este, y arqueros con ellos. Nadie comercia con nosotros mientras sigan ahí."
+
+msgid "The road is open. The whole village owes you."
+msgstr "El camino está libre. Toda la aldea te lo debe."
+
+msgid "Tovin went up to the old watch in the north-east to see what stirs there. Go and see that he still lives."
+msgstr "Tovin subió a la vieja atalaya del noreste para ver qué se mueve allí. Ve y comprueba que sigue vivo."
+
+msgid "Still at his post. Stubborn as his father."
+msgstr "Sigue en su puesto. Terco como su padre."
+
+msgid "Iron for the watch"
+msgstr "Hierro para la atalaya"
+
+msgid "I can mend the beacon if I have iron. There is ore in the hills, grey with a glint in it."
+msgstr "Puedo arreglar la almenara si tengo hierro. Hay mineral en las colinas, gris y con brillo."
+
+msgid "That will do it. The beacon will burn again."
+msgstr "Con eso basta. La almenara volverá a arder."
+
+msgid "What walks the ruins"
+msgstr "Lo que ronda las ruinas"
+
+msgid "The things in the ruins are not men any more. Put three of them down and I will sleep."
+msgstr "Lo que hay en las ruinas ya no son hombres. Acaba con tres y podré dormir."
+
+msgid "I heard it from here. Take my blade; I am too old to swing it."
+msgstr "Lo oí desde aquí. Toma mi hoja; soy demasiado viejo para blandirla."
+
+msgid "They answer to something on Stormcrown, the peak in the middle of the island. Go up, and end it."
+msgstr "Obedecen a algo en Corona de tormentas, el pico del centro de la isla. Sube y acaba con ello."
+
+msgid "Then it is over. The island is yours to walk."
+msgstr "Entonces se acabó. La isla es tuya para recorrerla."

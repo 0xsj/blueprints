@@ -66,6 +66,13 @@ so they travel with the addon and run inside any project that links it.
 Godot 4.7.2 with the Mobile renderer, GDScript for game code. The version is
 pinned in `.godot-version` and the registry.
 
+## Local backend
+
+The backend has a first local Rust leaderboard service in `backend/rust`,
+independent of the Godot projects. It uses configured, in-memory boards and
+has no game client yet; see [its contract](contracts/behavior/backend.md).
+Hosting, identity and durable storage remain undecided.
+
 ## Planned
 
 - **Data definitions:** scenarios, species, buildings and similar content as
@@ -77,5 +84,5 @@ pinned in `.godot-version` and the registry.
   optional modules a blueprint accepts are not modelled yet.
 - **Generator:** a TypeScript CLI that copies a registered blueprint and its
   addon closure into an independent project and sets its identity.
-- **Backend:** optional Rust services for leaderboards, cloud saves and online
-  play.
+- **Backend integration:** optional game clients and generated services for
+  leaderboards and cloud saves. Online play remains deferred.

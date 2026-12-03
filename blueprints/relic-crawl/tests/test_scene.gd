@@ -301,7 +301,7 @@ func test_the_bag_stops_the_game_and_what_is_worn_changes_the_hero() -> void:
 	check(_hud.worn_text().contains("Weapon: Fine Blade (+9 damage)"), _hud.worn_text())
 	check(_hud.equip_button(1) == null, "one thing is left in the bag")
 	check_eq(_cues.back(), SoundKit.PLACE)
-	var price := CrawlItems.worth(_hero().content, _hero().bag[0])
+	var price := GearItems.worth(_hero().content.gear, _hero().bag[0])
 	check_eq(_hud.sell_button(0).text, "Sell  ·  %d" % price)
 	_hud.sell_button(0).pressed.emit()
 	check_eq(_hero().gold, price)

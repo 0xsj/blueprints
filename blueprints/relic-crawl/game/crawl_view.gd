@@ -98,7 +98,7 @@ func refresh(run: CrawlRun) -> void:
 		var drop := run.drops[index]
 		var color := _GOLD
 		if not (drop["item"] as Dictionary).is_empty():
-			color = run.content.rarity(drop["item"]["rarity"])["color"]
+			color = run.content.gear.rarity(drop["item"]["rarity"])["color"]
 		(_drops[index].mesh as BoxMesh).material = LookMaterials.flat(color)
 		_drops[index].position = spot(drop["at"], 0.45)
 	_shown_drops = run.drops.size()

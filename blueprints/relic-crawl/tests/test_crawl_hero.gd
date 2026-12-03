@@ -7,7 +7,7 @@ func _thing(base: StringName, stats: Dictionary, rarity: StringName = &"plain") 
 	var content := Small.content()
 	return {
 		"base": base,
-		"slot": content.base(base)["slot"],
+		"slot": content.gear.base(base)["slot"],
 		"rarity": rarity,
 		"level": 1,
 		"stats": stats,
@@ -17,29 +17,31 @@ func _thing(base: StringName, stats: Dictionary, rarity: StringName = &"plain") 
 func test_a_thing_is_made_from_a_base_and_its_rarity() -> void:
 	var content := Small.content()
 	var rng := SeededRng.new(5)
-	var plain := CrawlItems.roll(content, rng, 1, &"weapon", &"")
+	var plain := GearItems.roll(content.gear, rng, 1, &"weapon", &"")
 	check_eq(plain["slot"], &"weapon")
 	check_eq(plain["base"], &"sword")
 	check_eq(plain["stats"][&"damage"], 5)
-	var fine := CrawlItems.roll(content, rng, 3, &"armour", &"fine")
+	var fine := GearItems.roll(content.gear, rng, 3, &"armour", &"fine")
 	check_eq(fine["rarity"], &"fine", "at least as good as asked")
 	check_eq(fine["level"], 3)
 	check_eq(fine["stats"][&"armour"], 100)
 	check_eq(fine["stats"][&"haste"], 100, "both the affixes there are, each once")
 	check(fine["stats"][&"life"] >= 20 and fine["stats"][&"life"] <= 30, "and grown by its level")
-	check(CrawlItems.score(fine) > CrawlItems.score(plain))
-	check(CrawlItems.worth(content, fine) > CrawlItems.worth(content, plain) * 2)
+	check(GearItems.score(fine) > GearItems.score(plain))
+	check(GearItems.worth(content.gear, fine) > GearItems.worth(content.gear, plain) * 2)
 	var slots := {}
 	var rare := 0
 	for count in 200:
-		var made := CrawlItems.roll(content, rng, 1)
+		var made := GearItems.roll(content.gear, rng, 1)
 		slots[made["slot"]] = true
 		rare += 1 if made["rarity"] == &"fine" else 0
 	check_eq(slots.size(), 3, "left to chance, every slot turns up")
 	check(rare > 25 and rare < 80, "about one in four is fine: %d" % rare)
 	var again := SeededRng.new(5)
 	check_eq(
-		CrawlItems.roll(content, again, 1, &"weapon", &""), plain, "the same seed makes the same"
+		GearItems.roll(content.gear, again, 1, &"weapon", &""),
+		plain,
+		"the same seed makes the same"
 	)
 
 

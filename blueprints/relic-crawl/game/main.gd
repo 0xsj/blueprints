@@ -221,11 +221,11 @@ func debug_fight(index: int) -> void:
 func debug_bag() -> void:
 	_debug_start(1, 4)
 	var rng := SeededRng.new(8)
-	for slot in CrawlDefinitions.SLOTS:
-		_hero.take(CrawlItems.roll(_definitions, rng, 2, slot, &""))
+	for slot in GearTable.SLOTS:
+		_hero.take(GearItems.roll(_definitions.gear, rng, 2, slot, &""))
 		_hero.equip(_hero.bag.size() - 1)
 	for count in 6:
-		_hero.take(CrawlItems.roll(_definitions, rng, 3))
+		_hero.take(GearItems.roll(_definitions.gear, rng, 3))
 	_hero.gold = 240
 	_hud.show_state(_run)
 	open_bag()

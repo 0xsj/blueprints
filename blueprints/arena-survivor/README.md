@@ -22,7 +22,7 @@ left button held.
 
 ```text
 rules/     the game, with no nodes: definitions, the run, the pilot
-game/      the scene: arena drawing, figures, HUD, the thumb stick
+game/      the scene: arena drawing, figures, HUD
 data/      survivor.json, every weapon, passive, enemy and phase
 tests/     headless tests for the rules and the scene
 tools/     the automatic player for `make balance`, and the icon

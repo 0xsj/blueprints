@@ -88,6 +88,18 @@
       "layer": "kit",
       "path": "kits/addons/levels",
       "requires": ["kernel", "data", "ui"]
+    },
+    {
+      "id": "gear",
+      "layer": "kit",
+      "path": "kits/addons/gear",
+      "requires": ["kernel", "data", "ui"]
+    },
+    {
+      "id": "fight",
+      "layer": "kit",
+      "path": "kits/addons/fight",
+      "requires": ["kernel"]
     }
   ],
   "projects": [
@@ -236,9 +248,18 @@
       "id": "relic-crawl",
       "kind": "blueprint",
       "path": "blueprints/relic-crawl",
-      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing", "gear", "fight"],
       "name": "Relic Crawl",
       "summary": "Fight through a dungeon floor by floor from above, with skills on cooldowns and gear that drops with random stats.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "realm-walk",
+      "kind": "blueprint",
+      "path": "blueprints/realm-walk",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing", "gear", "fight"],
+      "name": "Realm Walk",
+      "summary": "Walk an open island seen from behind your hero: take quests from its people, clear camps, gather, and find gear.",
       "options": ["analytics"]
     }
   ]

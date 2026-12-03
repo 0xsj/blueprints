@@ -12,66 +12,6 @@ msgstr ""
 msgid "Attack"
 msgstr "Atacar"
 
-msgid "Bag"
-msgstr "Bolsa"
-
-msgid "Close"
-msgstr "Cerrar"
-
-msgid "Wear"
-msgstr "Usar"
-
-msgid "Sell  ·  %d"
-msgstr "Vender  ·  %d"
-
-msgid "Better"
-msgstr "Mejor"
-
-msgid "Worse"
-msgstr "Peor"
-
-msgid "The same"
-msgstr "Igual"
-
-msgid "nothing"
-msgstr "nada"
-
-msgid "Weapon"
-msgstr "Arma"
-
-msgid "Armour"
-msgstr "Armadura"
-
-msgid "Charm"
-msgstr "Amuleto"
-
-msgid "+%d damage"
-msgstr "+%d de daño"
-
-msgid "+%d life"
-msgstr "+%d de vida"
-
-msgid "+%d armour"
-msgstr "+%d de armadura"
-
-msgid "+%d%% crit"
-msgstr "+%d%% de crítico"
-
-msgid "+%d%% haste"
-msgstr "+%d%% de rapidez"
-
-msgid "+%d life a hit"
-msgstr "+%d de vida por golpe"
-
-msgid "+%d%% speed"
-msgstr "+%d%% de velocidad"
-
-msgid "-%d%% cooldown"
-msgstr "-%d%% de espera"
-
-msgid "{rarity} {base}"
-msgstr "{base} {rarity}"
-
 msgid "Floor %d  ·  %s"
 msgstr "Piso %d  ·  %s"
 
@@ -83,12 +23,6 @@ msgstr "Poción: %d"
 
 msgid "Bag: %d"
 msgstr "Bolsa: %d"
-
-msgid "Gold: %d"
-msgstr "Oro: %d"
-
-msgid "There is nothing in the bag."
-msgstr "No hay nada en la bolsa."
 
 msgid "Something went wrong"
 msgstr "Algo ha fallado"

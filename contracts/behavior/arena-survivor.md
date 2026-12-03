@@ -14,7 +14,7 @@ the time out wins the run; running out of health loses it.
 `rules/` holds the game: `SurvivorDefinitions`, `SurvivorRun` and
 `SurvivorPilot`. They use no nodes, input, clock or files beyond the
 definitions file, and take their chances from the run's seed alone.
-`game/` holds the scene, the drawing, the HUD and `ThumbStick`, and asks
+`game/` holds the scene, the drawing and the HUD, and asks
 the rules for every decision.
 
 ## Definitions
@@ -108,7 +108,8 @@ health when it is below two fifths, else a weapon, else the first. With
 
 ## The thumb stick
 
-`ThumbStick` is handed a press, movement and release. Its direction is
+`ThumbStick`, which is in the ui addon since the relic crawl began to
+use one too, is handed a press, movement and release. Its direction is
 from where the thumb went down to where it is, at full push once that is
 `reach` units (90) away, never more, and nothing within 0.12 of a full
 push or while not held.

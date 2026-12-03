@@ -156,6 +156,22 @@ no input itself; a scene hands it what happened, and it draws itself.
 - It is drawn only while held. It moved here from the arena survivor when
   the relic crawl became the second game to use one.
 
+## ThumbPad
+
+A round button under a thumb, for a game that also has a stick. Buttons of
+the usual kind answer only the first finger on the screen, so a scene with
+a stick reads every touch itself and asks its pads what they cover.
+
+- `ThumbPad.new(id, text, radius)`; `centre_at(point)` places it and
+  `centre()` says where it is on the screen.
+- `covers(point)` is true on the pad and a little past its edge, and
+  never while it is hidden.
+- `held` draws it pressed; `share`, from 1 to 0, shades it as a wait that
+  sweeps away. Its words are a label, so they are translated and checked
+  for fit like any other.
+- It moved here from the relic crawl when the realm walk became the
+  second game to use one.
+
 ## SwipeReader
 
 Turns one finger's press, movement and release into a swipe. It reads no

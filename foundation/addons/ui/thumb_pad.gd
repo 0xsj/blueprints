@@ -1,9 +1,10 @@
-class_name CrawlPad
+class_name ThumbPad
 extends Control
 ## A round button under a thumb, drawn here and read by the scene. Buttons
-## of the usual kind answer only the first finger on the screen, and the
-## first finger in this game is on the stick; so the scene reads every
-## touch itself and asks each pad whether it covers it.
+## of the usual kind answer only the first finger on the screen, and in a
+## game with a stick that finger is on the stick; so the scene reads every
+## touch itself and asks each pad whether it covers it. The contract is
+## contracts/behavior/ui.md.
 
 const _FACE := Color(1.0, 1.0, 1.0, 0.82)
 const _HELD := Color(0.78, 0.86, 1.0, 0.95)

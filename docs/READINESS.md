@@ -3,7 +3,7 @@
 Last updated 2026-12-01.
 
 **Ready** means a generated copy builds and runs on iOS and Android outside
-this checkout. Fifteen blueprints meet that on a simulator and an emulator, in
+this checkout. Seventeen blueprints meet that on a simulator and an emulator, in
 the landscape layout they now have; none has been run on a phone.
 [The phone pass](PHONE_PASS.md) says how to do that.
 
@@ -890,6 +890,138 @@ Beat lanes, a fifteenth blueprint (2026-12-02):
 - Not tried by a person at all: whether a tap that felt on time is
   counted, whether two thumbs reach four lanes, and whether it is fun.
 
+The fight rules as a third kit (2026-12-03):
+
+- The relic crawl and the realm walk each had a copy of the same fight:
+  the hero's blows, skills and potions, and enemies that wake, come on,
+  wind up, shoot and keep out of one another. It is now one kit,
+  `fight`, that both use. A game hands it the ground, the hero's numbers
+  and the kinds of enemy, and keeps for itself what a kill is worth and
+  what a death costs. About five hundred lines came out of the two
+  games.
+- Each game's own tests were left as they were and pass on the kit: 358
+  in the relic crawl and 340 in the realm walk, with thirteen new ones
+  for the kit itself on a bare floor with one wall.
+- Two things changed for the realm walk in the move, both small: an
+  enemy that shoots now wants a clear line, and a shot ends at the sea.
+- The automatic players were run again on the kit. The relic crawl's
+  two hundred games came out exactly as before, to the last figure; the
+  realm walk's hundred differ by a tenth of a minute on average.
+- On the Android emulator both games were built and installed again and
+  drew a fight. Generated copies of both passed acceptance, and built,
+  installed and drew their menus there and on disposable iPhone 16
+  simulators (iOS 18.5), through the session runner, which removed what
+  it made.
+- The full `make ci` was not run for this or for the realm walk before
+  it: it was stopped at the owner's word while it was on the
+  generated-copy checks, with every project's tests passed and fourteen
+  of seventeen copies checked. What ran here instead is each changed
+  project's tests, the catalog's, lint and the registry check.
+
+Realm walk, a seventeenth blueprint, and the second kit (2026-12-03):
+
+- An open-world role-playing game seen from behind the hero, asked for
+  that day: an island about 250 metres across to walk, with a village,
+  four people who give nine quests between them, nine camps of enemies
+  and thirteen things to gather. A stick walks the way the camera looks
+  and a drag anywhere else looks around. The hero is saved where they
+  stand. Built in a day; it is a template for an open world, with one
+  small island's worth of things to do.
+- The island is made from a seed by arithmetic and drawn in squares of
+  32 metres, twenty-five at a time, built as the hero comes to them and
+  let go behind. Enemies exist only near the hero. A test walks a
+  hundred metres and checks the ground followed. Whether a phone builds
+  a square without a hitch has not been seen.
+- The quests are data: who gives each, what they say, and steps of four
+  kinds. The tracker, a beam of light where the quest leads, the marks
+  over people's heads and the journal all follow from that data.
+- Played by the automatic player a hundred times, every quest was done
+  every time, in eight minutes in the middle case and seventeen at most,
+  and it fell once in the hundred ([docs/balance](balance/realm-walk.md)).
+  It walks straight to everything and waits for its life to come back,
+  so that says the story can be walked, and little about how hard it is.
+- Found by that player before any test: an enemy asleep just out of
+  waking range of where its quest pointed, so nothing ever happened; and
+  a boss it could not beat without potions that walked home and healed
+  each time it backed off. Enemies now wake further out, a quest points
+  at an enemy that is out when there is one, and the player goes home
+  for potions.
+- The second kit, `gear`: the tables gear is made from, a thing made by
+  chance, a bag that wears, compares and sells, and the sheet that shows
+  it, with its own tests and Spanish. It was taken out of the relic
+  crawl, which now uses it; that game's 345 tests pass on it. The fight
+  rules are in both games and are not yet a kit.
+- The round pad under a thumb moved from the relic crawl into the ui
+  addon as `ThumbPad`, now that two games use it.
+- Headless: 327 tests in the project, with every quest taken and handed
+  in in Spanish, in a longer made-up language and at the largest text.
+- On macOS, by screenshot: a new hero in the village, and the hills a
+  minute into the story.
+- Found by a screenshot from the emulator and by no test: what a person
+  says was written to a label that was never shown, so the sheet had a
+  name and an OK and no words. The tests read the label's text and were
+  satisfied. They now read it only if it is on show, and the journal's
+  the same.
+- On the Android emulator: the checkout's game drew its menu within 5
+  seconds; someone speaking, the journal and the hills with a fight on
+  them were seen on the wide screen with nothing cut off. The build is
+  kept there as `com.example.realmwalk`, beside the other sixteen, and
+  the relic crawl was installed again on the kit. Nothing was touched on
+  that screen.
+- Generated copies of this game and of the relic crawl passed
+  acceptance, and built, installed and drew their menus on the same
+  emulator and on disposable iPhone 16 simulators (iOS 18.5), through
+  the session runner, which removed what it made. Only the menus were
+  seen there.
+- There is no map. Gold buys nothing. What is out on the island is not
+  saved.
+- Not tried by a person at all.
+
+Relic crawl, a sixteenth blueprint (2026-12-03):
+
+- A hack and slash action role-playing game, asked for that day: a hero
+  seen from above goes down a dungeon of five floors. A stick under the
+  left thumb walks; round pads under the right strike, use two skills on
+  cooldowns, drink a potion and open the bag. Enemies sleep in their
+  rooms until come upon, wind up every blow where it can be seen, and
+  leave gold and gear with random stats in three rarities. The hero and
+  all they carry are saved. Built in a day.
+- The pads are drawn and read by the game itself, because the engine's
+  buttons answer only the first finger on the screen and that finger is
+  on the stick. A test puts one finger on the stick and a second on
+  Attack. No two real fingers have tried it.
+- A floor is a chain of rooms laid out by chance. A test lays thirty
+  and checks each; the automatic player clears every floor with a hero
+  strong enough, so every room can be reached.
+- Played by the automatic player from nothing two hundred times, the
+  dungeon was always cleared, in about ten minutes with two deaths in
+  the middle case and twelve in the worst; four deaths in five were on
+  the last floor ([docs/balance](balance/relic-crawl.md)). That player
+  never sidesteps a shot, so a person should fare better; the numbers
+  were set by it and by nobody else.
+- Found by that player before any test: gold could fall where the hero
+  could not reach it and a floor could not be left; and a hero walking
+  straight at the wall beside a doorway stopped dead. Drops now land
+  where the hero can stand, and walking is eased through a doorway only
+  just missed.
+- The thumb stick moved from the arena survivor into the ui addon, now
+  that two games use it.
+- Headless: 337 tests in the project, with the whole game walked in
+  Spanish, in a longer made-up language and at the largest text.
+- On macOS, by screenshot: a floor being fought, and the bag.
+- On the Android emulator: the checkout's game drew its menu within 5
+  seconds; a new hero with the first tip, a floor being fought and the
+  bag were seen on the wide screen with nothing cut off. The build is
+  kept there as `com.example.reliccrawl`, beside the other fifteen. The
+  arena survivor and beat lanes were installed there again. Nothing was
+  touched on that screen.
+- A generated copy passed acceptance, and built, installed and drew its
+  menu on the same emulator and on a disposable iPhone 16 simulator (iOS
+  18.5), both through the session runner, which removed the acceptance
+  package and the simulator. Only the menu was seen there.
+- Gold buys nothing. There is one hero, with two skills and no classes.
+- Not tried by a person at all.
+
 Three loose ends, with every archetype built (2026-12-03):
 
 - Every slider in Settings now says what it is set to, as in "Music:
@@ -1550,6 +1682,37 @@ None. A kit is extracted when a second blueprint needs it.
 | merge-board | Merge game with energy and orders | Ready by the simulator bar: a generated copy built and ran on an iOS simulator and an Android emulator on 2026-12-01. Built that day; a pilot reaches level 7 or 8 in an hour, held up by energy. Never touched by a person, on a phone or off it |
 | branching-tale | Narrative choice game with several endings | Ready by the simulator bar: a generated copy built and ran on an iOS simulator and an Android emulator on 2026-12-02. Built that day; every way through the story is read by a test. Never read by anyone but its author |
 | beat-lanes | Rhythm game with songs charted in the data | Ready by the simulator bar: a generated copy built and ran on an iOS simulator and an Android emulator on 2026-12-02. Built that day; every note of every song is struck by a test. With the sound sent nowhere the notes kept to the music; it has never been heard by a person, and nobody has played it |
+| relic-crawl | Hack and slash action role-playing game | Ready by the simulator bar: a generated copy built and ran on an iOS simulator and an Android emulator on 2026-12-03. Built that day; its numbers were set by an automatic player. Two thumbs have never been on it |
+| realm-walk | Open-world role-playing game seen from behind the hero | Ready by the simulator bar: a generated copy built and ran on an iOS simulator and an Android emulator on 2026-12-03. Built that day; an automatic player walks every quest. Nobody has walked it |
+
+## Local backend (2026-12-03)
+
+- An independent Rust HTTP service now runs from `backend/rust`, started
+  with `make backend-run`. It holds configured boards in memory, accepts
+  results, keeps each test player's best, lists top scores and returns
+  player ranks. Higher and lower scoring boards are supported; ties share
+  rank and have a stable player ID order.
+- `make backend-test` passed on macOS with Cargo 1.100.0: formatting,
+  Clippy with warnings denied, two domain tests, one listener-address test
+  and thirteen in-process HTTP tests. These cover validation, retries,
+  ranking, ties, board isolation, concurrent submissions, configured bounds,
+  capacity, query limits, JSON errors and request body limits.
+- The binary was started through `make backend-run` with
+  `BLUEPRINTS_BACKEND_ADDR=127.0.0.1:0`. It served HTTP on `127.0.0.1:54514`.
+  Local curl requests read health and board definitions, submitted Alice's
+  42 and Bob's 100, retried Alice with 10 and observed her retained 42 at
+  rank 2 in both the top list and player endpoint. The owned process was
+  stopped afterward. The sandbox initially refused opening a socket; this
+  smoke run used an approved local listener.
+- `make ci` now includes the backend checks. The full game/generator CI
+  suite was not rerun for this backend-only slice. No GDScript, generator
+  or device behavior was changed by this slice.
+- Not done: persistent storage, authenticated identity, production score
+  validation, retention/deletion policy, game integration and consent UI,
+  leaderboard UI, generator packaging, cloud saves or deployment. No game
+  contacts the service. No generated-copy or mobile acceptance is claimed
+  for the backend. See [decision 0004](decisions/0004-local-backend-first.md)
+  and [the behavior contract](../contracts/behavior/backend.md).
 
 ## Tooling
 
@@ -1558,9 +1721,9 @@ None. A kit is extracted when a second blueprint needs it.
 | Registry and addon linking | Implemented |
 | Generator CLI | `list`, `check` and `init` implemented, with `--with` for optional modules |
 | Generated-copy acceptance | Implemented, release path included; device runs when a simulator or emulator is supplied |
-| `make ci` | Lint, registry check, generator tests, every project's tests, acceptance |
+| `make ci` | Lint, registry check, generator tests, Rust backend checks, every project's tests, acceptance |
 | iOS and Android export presets | In every blueprint, with placeholder identity |
 | iOS simulator smoke script | Run for the generated copy of every blueprint; Intel build under Rosetta on iOS 18 |
 | Android emulator smoke script | Run for the generated copy of every blueprint on the AVD `Automation_Blueprints`; see evidence |
 | Kits | One, `levels`, shared by block-topple, crate-push, tower-defence and circuit-racer |
-| Rust backend | Planned |
+| Rust backend | Local in-memory leaderboard service implemented and tested on macOS; no game client, persistence or deployment yet |

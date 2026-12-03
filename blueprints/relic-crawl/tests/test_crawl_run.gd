@@ -36,7 +36,7 @@ func _kinds(run: CrawlRun) -> Array:
 
 
 func _wear(stats: Dictionary, base: StringName = &"ring") -> void:
-	var slot: StringName = _hero.content.base(base)["slot"]
+	var slot: StringName = _hero.content.gear.base(base)["slot"]
 	_hero.worn[slot] = {"base": base, "slot": slot, "rarity": &"plain", "level": 1, "stats": stats}
 
 
@@ -328,7 +328,7 @@ func test_the_boss_dead_the_way_down_opens() -> void:
 
 func test_things_go_into_the_bag_until_it_is_full() -> void:
 	var run := _empty()
-	var item := CrawlItems.roll(_hero.content, SeededRng.new(1), 1)
+	var item := GearItems.roll(_hero.content.gear, SeededRng.new(1), 1)
 	for count in 4:
 		run.drops.append({"at": run.at, "gold": 0, "item": item})
 	run.step()

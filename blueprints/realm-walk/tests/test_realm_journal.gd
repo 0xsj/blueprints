@@ -1,0 +1,67 @@
+extends TestCase
+
+const Small := preload("res://tests/test_realm_definitions.gd")
+
+
+func _journal() -> RealmJournal:
+	return RealmJournal.create(Small.content())
+
+
+func test_a_quest_is_taken_counted_and_handed_in() -> void:
+	var journal := _journal()
+	check_eq(journal.tracked(), &"")
+	check(journal.is_open(&"first"))
+	check(not journal.is_open(&"second"), "it needs the first done")
+	check_eq(journal.offered_by(&"elder"), &"first")
+	check_eq(journal.offered_by(&"friend"), &"")
+	check(journal.take(&"first"))
+	check(not journal.take(&"first"), "once")
+	check_eq(journal.tracked(), &"first")
+	check_eq(journal.next_step(&"first"), 0)
+	check_eq(journal.note(&"gather", &"herb"), [&"first"] as Array[StringName])
+	check_eq(journal.progress(&"first", 0), 1)
+	check(journal.note(&"gather", &"ore").is_empty(), "what no step asks for moves nothing")
+	check(journal.note(&"kill", &"wolf").is_empty())
+	journal.note(&"gather", &"herb", 5)
+	check_eq(journal.progress(&"first", 0), 2, "never past what is asked")
+	check_eq(journal.next_step(&"first"), 1)
+	check(not journal.is_complete(&"first"))
+	check(not journal.hand_in(&"first"))
+	check_eq(journal.ready_for(&"elder"), &"")
+	journal.note(&"kill", &"dummy")
+	check(journal.is_complete(&"first"))
+	check_eq(journal.next_step(&"first"), -1)
+	check(journal.note(&"kill", &"dummy").is_empty(), "a step that is full does not move")
+	check_eq(journal.ready_for(&"elder"), &"first")
+	check_eq(journal.ready_for(&"friend"), &"", "only its giver takes it")
+	check(journal.hand_in(&"first"))
+	check(journal.is_done(&"first") and journal.active.is_empty())
+	check_eq(journal.offered_by(&"elder"), &"second", "which opens the next")
+	check(not journal.all_done())
+	journal.take(&"second")
+	journal.note(&"visit", &"tower")
+	journal.note(&"talk", &"friend")
+	check(journal.hand_in(&"second"))
+	check(journal.all_done())
+	check_eq(journal.offered_by(&"elder"), &"")
+
+
+func test_a_journal_is_saved_and_restored() -> void:
+	var journal := _journal()
+	journal.take(&"first")
+	journal.note(&"gather", &"herb")
+	var saved: Variant = JSON.parse_string(JSON.stringify(journal.to_dictionary()))
+	var back := _journal()
+	var reader := DefinitionReader.new()
+	back.restore(saved, reader)
+	check(not reader.has_problems(), str(reader.problems()))
+	check_eq(back.progress(&"first", 0), 1)
+	check_eq(back.to_dictionary(), journal.to_dictionary())
+	var bad := {"active": {"first": [1], "gone": [0], "second": [0, "x"]}, "done": ["gone", 4]}
+	reader = DefinitionReader.new()
+	back.restore(bad, reader)
+	var problems := "\n".join(reader.problems())
+	check(problems.contains("save.active.first: does not fit its quest"), problems)
+	check(problems.contains("save.active.second: does not fit its quest"), problems)
+	check(not problems.contains("gone"), "a quest the game no longer has is only dropped")
+	check(back.active.is_empty() and back.done.is_empty())

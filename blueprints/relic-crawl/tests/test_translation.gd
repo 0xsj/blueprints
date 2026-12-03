@@ -70,7 +70,7 @@ func _walk(language: String) -> Array[String]:
 	_scene.call(&"press", &"attack", true)
 	_scene.call(&"press", &"attack", false)
 	var hero: CrawlHero = SceneHarness.peek(_scene, &"_hero")
-	hero.take(CrawlItems.roll(content, SeededRng.new(3), 1))
+	hero.take(GearItems.roll(content.gear, SeededRng.new(3), 1))
 	_play(0.3)
 	_look(seen)
 	_scene.call(&"debug_bag")
@@ -120,7 +120,6 @@ func test_every_word_from_menu_to_the_last_level_is_translated() -> void:
 		"Level 12",
 		"The way down is open",
 		"Warden",
-		"Better",
 		"There is nothing in the bag.",
 		"Attack"
 	]:

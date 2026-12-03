@@ -140,3 +140,17 @@ Nothing was changed because of these. They are for a person to decide.
   three notes in a hundred go, is in time 64% to 88%: two stars in nine
   songs of ten, one in the rest, never three and never none. Whether
   that is fair to a thumb on glass is for a thumb to say.
+- **Relic crawl's last floor is where its player dies** (first recorded
+  2026-12-03, with `RUNS=200`). The pilot always cleared the dungeon: ten
+  minutes and two deaths in the middle case, twenty-two minutes and
+  twelve deaths in the worst. Of 2.4 deaths a game, 1.9 were on floor
+  five, 0.4 on four and almost none before. It ends at level 8 with
+  about 1,500 gold and nothing to spend it on. The pilot never sidesteps
+  a shot; whether floor five is a wall for a person is for one to say.
+- **Realm walk's story can always be walked, and its player almost never
+  falls** (first recorded 2026-12-03, with `RUNS=100`). Every quest done
+  in every game: eight minutes in the middle case, seventeen at most,
+  one fall in the hundred, level 9 at the end having felled about 46.
+  The pilot walks straight to everything, backs off when low and waits
+  for its life to come back, which the game lets anyone do. So nothing
+  here is steep; whether that is restful or dull is for a person to say.

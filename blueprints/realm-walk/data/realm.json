@@ -1,0 +1,838 @@
+{
+ "hero": {
+  "life": 130,
+  "damage": 12,
+  "speed": 6.4,
+  "radius": 0.45,
+  "reach": 2.3,
+  "arc": 120,
+  "attack_seconds": 0.42,
+  "life_per_level": 14,
+  "damage_per_level": 1.4,
+  "xp_base": 110,
+  "xp_growth": 1.32,
+  "most_level": 30,
+  "potions": 3,
+  "potion_heals": 0.45,
+  "bag": 12,
+  "pickup": 1.3,
+  "regen": 0.05,
+  "interact": 2.8
+ },
+ "world": {
+  "size": 320,
+  "seed": 7,
+  "sea": 0,
+  "start": "hearthcombe"
+ },
+ "skills": [
+  {
+   "id": "whirl",
+   "name": "Whirl",
+   "kind": "around",
+   "damage": 1.8,
+   "reach": 3.4,
+   "cooldown": 5
+  },
+  {
+   "id": "dash",
+   "name": "Dash",
+   "kind": "dash",
+   "damage": 1.3,
+   "distance": 6.5,
+   "cooldown": 4
+  }
+ ],
+ "enemies": [
+  {
+   "id": "wolf",
+   "name": "Wolf",
+   "kind": "melee",
+   "life": 45,
+   "damage": 13,
+   "speed": 5.0,
+   "radius": 0.4,
+   "reach": 1.2,
+   "windup": 0.35,
+   "rest": 0.8,
+   "xp": 10,
+   "gold_low": 0,
+   "gold_high": 2,
+   "color": "#8d8f94"
+  },
+  {
+   "id": "boar",
+   "name": "Boar",
+   "kind": "melee",
+   "life": 90,
+   "damage": 23,
+   "speed": 3.6,
+   "radius": 0.55,
+   "reach": 1.6,
+   "windup": 0.7,
+   "rest": 1.1,
+   "xp": 16,
+   "gold_low": 0,
+   "gold_high": 3,
+   "color": "#7a5a44"
+  },
+  {
+   "id": "bandit",
+   "name": "Bandit",
+   "kind": "melee",
+   "life": 75,
+   "damage": 18,
+   "speed": 3.6,
+   "radius": 0.45,
+   "reach": 1.5,
+   "windup": 0.45,
+   "rest": 0.9,
+   "xp": 16,
+   "gold_low": 3,
+   "gold_high": 9,
+   "color": "#a0503c"
+  },
+  {
+   "id": "archer",
+   "name": "Bandit archer",
+   "kind": "ranged",
+   "life": 51,
+   "damage": 17,
+   "speed": 3.2,
+   "radius": 0.42,
+   "reach": 9,
+   "windup": 0.6,
+   "rest": 1.7,
+   "xp": 16,
+   "gold_low": 3,
+   "gold_high": 9,
+   "shot_speed": 10,
+   "color": "#b07a3c"
+  },
+  {
+   "id": "wraith",
+   "name": "Wraith",
+   "kind": "melee",
+   "life": 105,
+   "damage": 26,
+   "speed": 4.0,
+   "radius": 0.5,
+   "reach": 1.8,
+   "windup": 0.55,
+   "rest": 1.0,
+   "xp": 26,
+   "gold_low": 4,
+   "gold_high": 10,
+   "color": "#7a6aa8"
+  },
+  {
+   "id": "hollow_king",
+   "name": "The Hollow King",
+   "kind": "melee",
+   "life": 1092,
+   "damage": 40,
+   "speed": 3.0,
+   "radius": 1.1,
+   "reach": 3.0,
+   "windup": 0.95,
+   "rest": 1.2,
+   "xp": 200,
+   "gold_low": 60,
+   "gold_high": 90,
+   "color": "#c9a23a"
+  }
+ ],
+ "bases": [
+  {
+   "id": "blade",
+   "slot": "weapon",
+   "name": "Blade",
+   "stat": "damage",
+   "value": 4,
+   "per_level": 1.3
+  },
+  {
+   "id": "axe",
+   "slot": "weapon",
+   "name": "Axe",
+   "stat": "damage",
+   "value": 5,
+   "per_level": 1.5
+  },
+  {
+   "id": "jerkin",
+   "slot": "armour",
+   "name": "Jerkin",
+   "stat": "armour",
+   "value": 10,
+   "per_level": 4
+  },
+  {
+   "id": "mail",
+   "slot": "armour",
+   "name": "Mail",
+   "stat": "life",
+   "value": 22,
+   "per_level": 7
+  },
+  {
+   "id": "ring",
+   "slot": "charm",
+   "name": "Ring",
+   "stat": "crit",
+   "value": 4,
+   "per_level": 0.4
+  },
+  {
+   "id": "feather",
+   "slot": "charm",
+   "name": "Feather",
+   "stat": "speed",
+   "value": 5,
+   "per_level": 0.4
+  }
+ ],
+ "affixes": [
+  {
+   "id": "keen",
+   "stat": "damage",
+   "low": 1,
+   "high": 3,
+   "per_level": 0.5
+  },
+  {
+   "id": "hale",
+   "stat": "life",
+   "low": 8,
+   "high": 18,
+   "per_level": 3
+  },
+  {
+   "id": "warded",
+   "stat": "armour",
+   "low": 4,
+   "high": 10,
+   "per_level": 2
+  },
+  {
+   "id": "lucky",
+   "stat": "crit",
+   "low": 2,
+   "high": 6
+  },
+  {
+   "id": "quick",
+   "stat": "haste",
+   "low": 3,
+   "high": 9
+  },
+  {
+   "id": "thirsting",
+   "stat": "leech",
+   "low": 1,
+   "high": 2,
+   "per_level": 0.15
+  },
+  {
+   "id": "fleet",
+   "stat": "speed",
+   "low": 3,
+   "high": 8
+  },
+  {
+   "id": "focused",
+   "stat": "cooldown",
+   "low": 4,
+   "high": 10
+  }
+ ],
+ "rarities": [
+  {
+   "id": "plain",
+   "name": "Plain",
+   "affixes": 0,
+   "weight": 60,
+   "worth": 1,
+   "color": "#d9dde3"
+  },
+  {
+   "id": "fine",
+   "name": "Fine",
+   "affixes": 1,
+   "weight": 30,
+   "worth": 2,
+   "color": "#4f9fe0"
+  },
+  {
+   "id": "rare",
+   "name": "Rare",
+   "affixes": 3,
+   "weight": 10,
+   "worth": 5,
+   "color": "#f2c230"
+  }
+ ],
+ "finds": {
+  "drop_chance": 0.14,
+  "regrow": 150
+ },
+ "scaling": {
+  "life": 0.4,
+  "damage": 0.3,
+  "xp": 0.3
+ },
+ "places": [
+  {
+   "id": "hearthcombe",
+   "name": "Hearthcombe",
+   "kind": "village",
+   "at": [
+    0,
+    90
+   ],
+   "radius": 18,
+   "safe": true,
+   "xp": 0
+  },
+  {
+   "id": "grove",
+   "name": "Whisper grove",
+   "kind": "grove",
+   "at": [
+    -90,
+    20
+   ],
+   "radius": 16,
+   "xp": 30
+  },
+  {
+   "id": "watch",
+   "name": "The old watch",
+   "kind": "ruin",
+   "at": [
+    85,
+    -70
+   ],
+   "radius": 16,
+   "xp": 50
+  },
+  {
+   "id": "stormcrown",
+   "name": "Stormcrown",
+   "kind": "peak",
+   "at": [
+    -20,
+    -25
+   ],
+   "radius": 14,
+   "xp": 80
+  },
+  {
+   "id": "cove",
+   "name": "Wreckers' cove",
+   "kind": "shore",
+   "at": [
+    95,
+    75
+   ],
+   "radius": 14,
+   "xp": 40
+  }
+ ],
+ "npcs": [
+  {
+   "id": "mara",
+   "name": "Elder Mara",
+   "at": [
+    3,
+    86
+   ],
+   "says": "Keep to the paths, and come back in one piece.",
+   "color": "#c96a6a"
+  },
+  {
+   "id": "bram",
+   "name": "Bram the hunter",
+   "at": [
+    -9,
+    93
+   ],
+   "says": "Quiet out there today. I do not trust it.",
+   "color": "#6a8f5a"
+  },
+  {
+   "id": "isolde",
+   "name": "Isolde",
+   "at": [
+    -87,
+    23
+   ],
+   "says": "The grove gives, if you ask it kindly.",
+   "color": "#5aa0a8"
+  },
+  {
+   "id": "tovin",
+   "name": "Tovin",
+   "at": [
+    77,
+    -62
+   ],
+   "says": "I watch the watch. Somebody has to.",
+   "color": "#8a7ac0"
+  }
+ ],
+ "camps": [
+  {
+   "at": [
+    -35,
+    60
+   ],
+   "radius": 8,
+   "danger": 1,
+   "pack": [
+    {
+     "enemy": "wolf",
+     "count": 3
+    }
+   ],
+   "respawn": 60
+  },
+  {
+   "at": [
+    32,
+    52
+   ],
+   "radius": 8,
+   "danger": 1,
+   "pack": [
+    {
+     "enemy": "wolf",
+     "count": 3
+    }
+   ],
+   "respawn": 60
+  },
+  {
+   "at": [
+    -62,
+    48
+   ],
+   "radius": 9,
+   "danger": 2,
+   "pack": [
+    {
+     "enemy": "boar",
+     "count": 2
+    },
+    {
+     "enemy": "wolf",
+     "count": 1
+    }
+   ],
+   "respawn": 70
+  },
+  {
+   "at": [
+    -104,
+    -2
+   ],
+   "radius": 9,
+   "danger": 2,
+   "pack": [
+    {
+     "enemy": "boar",
+     "count": 3
+    }
+   ],
+   "respawn": 70
+  },
+  {
+   "at": [
+    55,
+    20
+   ],
+   "radius": 9,
+   "danger": 3,
+   "pack": [
+    {
+     "enemy": "bandit",
+     "count": 3
+    },
+    {
+     "enemy": "archer",
+     "count": 1
+    }
+   ],
+   "respawn": 90
+  },
+  {
+   "at": [
+    62,
+    -22
+   ],
+   "radius": 9,
+   "danger": 3,
+   "pack": [
+    {
+     "enemy": "bandit",
+     "count": 2
+    },
+    {
+     "enemy": "archer",
+     "count": 2
+    }
+   ],
+   "respawn": 90
+  },
+  {
+   "at": [
+    100,
+    88
+   ],
+   "radius": 9,
+   "danger": 4,
+   "pack": [
+    {
+     "enemy": "bandit",
+     "count": 4
+    }
+   ],
+   "respawn": 90
+  },
+  {
+   "at": [
+    97,
+    -82
+   ],
+   "radius": 9,
+   "danger": 5,
+   "pack": [
+    {
+     "enemy": "wraith",
+     "count": 3
+    }
+   ],
+   "respawn": 90
+  },
+  {
+   "at": [
+    -22,
+    -44
+   ],
+   "radius": 10,
+   "danger": 6,
+   "pack": [
+    {
+     "enemy": "wraith",
+     "count": 2
+    },
+    {
+     "enemy": "archer",
+     "count": 2
+    }
+   ],
+   "boss": "hollow_king",
+   "respawn": 300
+  }
+ ],
+ "materials": [
+  {
+   "id": "herb",
+   "name": "Sunleaf",
+   "color": "#e8c84a"
+  },
+  {
+   "id": "ore",
+   "name": "Iron ore",
+   "color": "#9aa3ad"
+  }
+ ],
+ "nodes": [
+  {
+   "what": "herb",
+   "at": [
+    -80,
+    30
+   ]
+  },
+  {
+   "what": "herb",
+   "at": [
+    -96,
+    12
+   ]
+  },
+  {
+   "what": "herb",
+   "at": [
+    -72,
+    10
+   ]
+  },
+  {
+   "what": "herb",
+   "at": [
+    -84,
+    40
+   ]
+  },
+  {
+   "what": "herb",
+   "at": [
+    -62,
+    24
+   ]
+  },
+  {
+   "what": "herb",
+   "at": [
+    -20,
+    72
+   ]
+  },
+  {
+   "what": "herb",
+   "at": [
+    16,
+    76
+   ]
+  },
+  {
+   "what": "ore",
+   "at": [
+    -30,
+    -5
+   ]
+  },
+  {
+   "what": "ore",
+   "at": [
+    -8,
+    6
+   ]
+  },
+  {
+   "what": "ore",
+   "at": [
+    -42,
+    -18
+   ]
+  },
+  {
+   "what": "ore",
+   "at": [
+    12,
+    -14
+   ]
+  },
+  {
+   "what": "ore",
+   "at": [
+    70,
+    -50
+   ]
+  },
+  {
+   "what": "ore",
+   "at": [
+    42,
+    -40
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "to_the_grove",
+   "name": "A walk to the grove",
+   "giver": "mara",
+   "offer": "Isolde keeps the grove to the west and has not sent word in a week. Find her for me.",
+   "thanks": "She is well? Good. That is a weight off.",
+   "steps": [
+    {
+     "kind": "visit",
+     "place": "grove"
+    },
+    {
+     "kind": "talk",
+     "npc": "isolde"
+    }
+   ],
+   "reward": {
+    "xp": 60,
+    "gold": 10
+   }
+  },
+  {
+   "id": "wolves",
+   "name": "Wolves at the door",
+   "giver": "bram",
+   "offer": "The wolves have come down off the hills and they are not shy. Thin them out.",
+   "thanks": "That will keep the lambs alive. Take this; I have a better one.",
+   "steps": [
+    {
+     "kind": "kill",
+     "enemy": "wolf",
+     "count": 5
+    }
+   ],
+   "reward": {
+    "xp": 90,
+    "gold": 20,
+    "slot": "weapon",
+    "least": "fine"
+   }
+  },
+  {
+   "id": "sunleaf",
+   "name": "Sunleaf for the sick",
+   "giver": "isolde",
+   "needs": "to_the_grove",
+   "offer": "There is fever in the village. Bring me sunleaf; it grows yellow, low to the ground.",
+   "thanks": "Enough for a week of fevers. Thank you.",
+   "steps": [
+    {
+     "kind": "gather",
+     "what": "herb",
+     "count": 4
+    }
+   ],
+   "reward": {
+    "xp": 100,
+    "gold": 15
+   }
+  },
+  {
+   "id": "boars",
+   "name": "Rooted up",
+   "giver": "isolde",
+   "needs": "sunleaf",
+   "offer": "Boars are rooting up the grove faster than I can plant it. I would not ask if I could do it myself.",
+   "thanks": "Quiet again. Wear this; it was my brother's.",
+   "steps": [
+    {
+     "kind": "kill",
+     "enemy": "boar",
+     "count": 4
+    }
+   ],
+   "reward": {
+    "xp": 140,
+    "gold": 20,
+    "slot": "armour",
+    "least": "fine"
+   }
+  },
+  {
+   "id": "bandits",
+   "name": "Bandits on the road",
+   "giver": "mara",
+   "needs": "wolves",
+   "offer": "There are bandits camped along the east road, and archers with them. Nobody trades with us while they are there.",
+   "thanks": "The road is open. The whole village owes you.",
+   "steps": [
+    {
+     "kind": "kill",
+     "enemy": "bandit",
+     "count": 5
+    },
+    {
+     "kind": "kill",
+     "enemy": "archer",
+     "count": 2
+    }
+   ],
+   "reward": {
+    "xp": 220,
+    "gold": 60,
+    "slot": "charm",
+    "least": "fine"
+   }
+  },
+  {
+   "id": "the_watch",
+   "name": "The old watch",
+   "giver": "mara",
+   "needs": "bandits",
+   "offer": "Tovin went up to the old watch in the north-east to see what stirs there. Go and see that he still lives.",
+   "thanks": "Still at his post. Stubborn as his father.",
+   "steps": [
+    {
+     "kind": "visit",
+     "place": "watch"
+    },
+    {
+     "kind": "talk",
+     "npc": "tovin"
+    }
+   ],
+   "reward": {
+    "xp": 160,
+    "gold": 20
+   }
+  },
+  {
+   "id": "iron",
+   "name": "Iron for the watch",
+   "giver": "tovin",
+   "needs": "the_watch",
+   "offer": "I can mend the beacon if I have iron. There is ore in the hills, grey with a glint in it.",
+   "thanks": "That will do it. The beacon will burn again.",
+   "steps": [
+    {
+     "kind": "gather",
+     "what": "ore",
+     "count": 4
+    }
+   ],
+   "reward": {
+    "xp": 220,
+    "gold": 40
+   }
+  },
+  {
+   "id": "wraiths",
+   "name": "What walks the ruins",
+   "giver": "tovin",
+   "needs": "iron",
+   "offer": "The things in the ruins are not men any more. Put three of them down and I will sleep.",
+   "thanks": "I heard it from here. Take my blade; I am too old to swing it.",
+   "steps": [
+    {
+     "kind": "kill",
+     "enemy": "wraith",
+     "count": 3
+    }
+   ],
+   "reward": {
+    "xp": 300,
+    "gold": 60,
+    "slot": "weapon",
+    "least": "rare"
+   }
+  },
+  {
+   "id": "hollow_king",
+   "name": "The Hollow King",
+   "giver": "tovin",
+   "needs": "wraiths",
+   "offer": "They answer to something on Stormcrown, the peak in the middle of the island. Go up, and end it.",
+   "thanks": "Then it is over. The island is yours to walk.",
+   "steps": [
+    {
+     "kind": "visit",
+     "place": "stormcrown"
+    },
+    {
+     "kind": "kill",
+     "enemy": "hollow_king",
+     "count": 1
+    }
+   ],
+   "reward": {
+    "xp": 600,
+    "gold": 200,
+    "least": "rare"
+   }
+  }
+ ]
+}

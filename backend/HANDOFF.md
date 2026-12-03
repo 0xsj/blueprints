@@ -1,5 +1,11 @@
 # Backend handoff
 
+Update, 2026-12-03: the owner deferred the production decisions below and
+asked for a runnable local service first. See [decision 0004](../docs/decisions/0004-local-backend-first.md)
+and [the backend README](README.md) for the current implementation. The
+original handoff below remains the integration plan, not a current status
+report.
+
 Written on 2026-12-03 for whoever takes on the Rust backend. Nothing in this
 directory is built. This page says what the backend is for, what in the
 repository it must fit, what is already decided, what is not, and an order

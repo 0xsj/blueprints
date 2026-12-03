@@ -1,13 +1,14 @@
-class_name CrawlItems
+class_name GearItems
 extends RefCounted
 ## Making the things a hero finds, and saying what they are worth. A thing
 ## is a dictionary with base (StringName), slot (StringName), rarity
 ## (StringName), level (int) and stats (a Dictionary of stat to whole
-## number). Chance comes only from the generator handed in.
+## number). Chance comes only from the generator handed in. The contract
+## is contracts/behavior/gear.md.
 
 ## What a point of each stat counts for when two things are compared. It
-## is a rule of thumb for the automatic player and for the arrow the bag
-## shows, not a law.
+## is a rule of thumb for an automatic player and for what the bag says
+## is better, not a law.
 const WEIGHTS := {
 	&"damage": 4.0,
 	&"life": 0.5,
@@ -23,22 +24,18 @@ const WEIGHTS := {
 ## Makes a thing for [param level]. [param slot] and [param least] (a
 ## rarity it is at least as good as) are left to chance when empty.
 static func roll(
-	content: CrawlDefinitions,
-	rng: SeededRng,
-	level: int,
-	slot: StringName = &"",
-	least: StringName = &""
+	table: GearTable, rng: SeededRng, level: int, slot: StringName = &"", least: StringName = &""
 ) -> Dictionary:
-	var fitting: Array = content.bases.filter(
+	var fitting: Array = table.bases.filter(
 		func(described: Dictionary) -> bool: return slot == &"" or described["slot"] == slot
 	)
 	if fitting.is_empty():
-		fitting = content.bases
+		fitting = table.bases
 	var base: Dictionary = rng.pick(fitting)
-	var rarity := _rarity(content, rng, least)
+	var rarity := _rarity(table, rng, least)
 	var stats := {}
 	stats[base["stat"]] = _amount(base["value"], base["value"], base["per_level"], level, 0.0)
-	var spare: Array = content.affixes.duplicate()
+	var spare: Array = table.affixes.duplicate()
 	for count: int in rarity["affixes"]:
 		if spare.is_empty():
 			break
@@ -66,8 +63,8 @@ static func score(item: Dictionary) -> float:
 
 
 ## The gold a thing sells for.
-static func worth(content: CrawlDefinitions, item: Dictionary) -> int:
-	var rarity := content.rarity(item.get("rarity", &""))
+static func worth(table: GearTable, item: Dictionary) -> int:
+	var rarity := table.rarity(item.get("rarity", &""))
 	return maxi(int(round((4.0 + score(item) * 0.25) * float(rarity.get("worth", 1.0)))), 1)
 
 
@@ -88,13 +85,13 @@ static func to_saved(item: Dictionary) -> Dictionary:
 ## when it does not fit the game: a base or rarity there is not, a stat
 ## that is not one, or an amount that is not a whole number in range.
 static func from_saved(
-	content: CrawlDefinitions, data: Variant, where: String, reader: DefinitionReader
+	table: GearTable, data: Variant, where: String, reader: DefinitionReader
 ) -> Dictionary:
 	var source := reader.entry(data, where)
 	if source.is_empty():
 		return {}
-	var base := content.base(StringName(reader.text(source, "base", where)))
-	var rarity := content.rarity(StringName(reader.text(source, "rarity", where)))
+	var base := table.base(StringName(reader.text(source, "base", where)))
+	var rarity := table.rarity(StringName(reader.text(source, "rarity", where)))
 	if base.is_empty() or rarity.is_empty():
 		reader.problem(where, "is not a thing this game has")
 		return {}
@@ -102,7 +99,7 @@ static func from_saved(
 	var saved := reader.object(source, "stats", where)
 	for key: Variant in saved:
 		var stat := StringName(str(key))
-		if not CrawlDefinitions.STATS.has(stat):
+		if not GearTable.STATS.has(stat):
 			reader.problem(where, "'%s' is not a stat" % key)
 			return {}
 		stats[stat] = reader.whole(saved, str(key), where, 0, 1000000, 0)
@@ -115,17 +112,17 @@ static func from_saved(
 	}
 
 
-static func _rarity(content: CrawlDefinitions, rng: SeededRng, least: StringName) -> Dictionary:
-	var from := maxi(content.rarity_rank(least), 0)
+static func _rarity(table: GearTable, rng: SeededRng, least: StringName) -> Dictionary:
+	var from := maxi(table.rarity_rank(least), 0)
 	var total := 0.0
-	for index in range(from, content.rarities.size()):
-		total += float(content.rarities[index]["weight"])
+	for index in range(from, table.rarities.size()):
+		total += float(table.rarities[index]["weight"])
 	var drawn := rng.next_float() * total
-	for index in range(from, content.rarities.size()):
-		drawn -= float(content.rarities[index]["weight"])
+	for index in range(from, table.rarities.size()):
+		drawn -= float(table.rarities[index]["weight"])
 		if drawn < 0.0:
-			return content.rarities[index]
-	return content.rarities[from]
+			return table.rarities[index]
+	return table.rarities[from]
 
 
 static func _amount(low: float, high: float, per_level: float, level: int, share: float) -> int:

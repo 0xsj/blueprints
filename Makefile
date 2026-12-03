@@ -21,8 +21,10 @@ PROJECTS := $(shell python3 scripts/link_addons.py --paths)
 BLUEPRINTS := $(shell python3 scripts/link_addons.py --blueprints)
 
 BLENDER ?= /Applications/Blender.app/Contents/MacOS/Blender
+CARGO ?= cargo
+BACKEND_MANIFEST := backend/rust/Cargo.toml
 
-.PHONY: phone phone-remove help engine-check link check import test run lint format cli-check cli-test acceptance ci models balance balance-record language icon listen
+.PHONY: phone phone-remove help engine-check link check import test run lint format cli-check cli-test acceptance ci models balance balance-record language icon listen backend-toolchain-check backend-run backend-test
 
 help:
 	@echo "make link          create or repair addon links in registered projects"
@@ -38,6 +40,8 @@ help:
 	@echo "make lint          check GDScript formatting and lint rules"
 	@echo "make format        rewrite GDScript files in the standard format"
 	@echo "make cli-test      typecheck and test the generator (needs Node 24)"
+	@echo "make backend-run   run the local in-memory Rust leaderboard service"
+	@echo "make backend-test  check Rust formatting, lint and tests (needs Cargo, rustfmt, Clippy)"
 	@echo "make acceptance    generate BLUEPRINT outside the checkout and verify the copy;"
 	@echo "                   WITH=a,b adds optional modules, WITH_BUNDLE=1 builds the app bundle"
 	@echo "make ci            every check above for every registered project"
@@ -159,7 +163,18 @@ cli-test: cli-check
 acceptance: engine-check
 	@WITH="$(WITH)" WITH_BUNDLE="$(WITH_BUNDLE)" sh infra/testing/generated_copy_acceptance.sh $(BLUEPRINT)
 
-ci: check lint cli-test
+backend-toolchain-check:
+	@command -v "$(CARGO)" >/dev/null 2>&1 || { echo "Rust backend checks require Cargo. Install Rust with rustfmt and Clippy, or set CARGO=/path/to/cargo."; exit 1; }
+
+backend-run: backend-toolchain-check
+	@$(CARGO) run --locked --manifest-path $(BACKEND_MANIFEST)
+
+backend-test: backend-toolchain-check
+	@$(CARGO) fmt --manifest-path $(BACKEND_MANIFEST) --all --check
+	@$(CARGO) clippy --locked --manifest-path $(BACKEND_MANIFEST) --all-targets -- -D warnings
+	@$(CARGO) test --locked --manifest-path $(BACKEND_MANIFEST)
+
+ci: check lint cli-test backend-test
 	@for project in $(PROJECTS); do \
 	  echo "== test $$project"; \
 	  $(MAKE) --no-print-directory test PROJECT=$$project > .cache/ci-test.log 2>&1 || { cat .cache/ci-test.log; exit 1; }; \

@@ -20,6 +20,8 @@ in [readiness](../docs/READINESS.md).
 | [circuit-racer](circuit-racer/README.md) | Arcade racing: three rivals round a circuit, steered by holding either side of the screen |
 | [merge-board](merge-board/README.md) | Merge game: drag like onto like, spend energy on new things, fill orders |
 | [branching-tale](branching-tale/README.md) | Narrative choice game: a short story in passages, with conditions, consequences and endings to find |
+| [relic-crawl](relic-crawl/README.md) | Hack and slash action role-playing game: a dungeon from above, skills on cooldowns, gear with random stats |
+| [realm-walk](realm-walk/README.md) | Open-world role-playing game seen from behind the hero: an island to walk, quests, camps, gathering and gear |
 | [beat-lanes](beat-lanes/README.md) | Rhythm game: tap each of four lanes as its note reaches the line, for timing, runs and stars |
 
 Each blueprint is registered in `blueprints.starters.json` with the

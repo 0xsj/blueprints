@@ -97,7 +97,7 @@ scenario data and upgrade trees.
 | --- | --- | --- |
 | Registry options | M | Done: a blueprint lists the modules it offers, and `init --with` takes those and refuses any other |
 | Product hooks | M | Analytics done as the first module: off until the player agrees, a file on the device as its only sink, no vendor code. Purchases and rewarded adverts were added on 2026-11-25 as the `store` module, on a seam in the app addon, with a stand-in that works in debug builds only and the aquarium as its first user. A Restore purchases button, shown in the settings of any game that sells something once, followed on 2026-11-26. A real shop and advert network are yours to wrap: they need accounts and their makers' plugins |
-| Rust backend | L | Leaderboards and cloud saves as a generated, optional service. Not started, and not needed yet: on 2026-11-26 the games began keeping a player's own best on the device (`GameApp.bests`), which is the part of a leaderboard that needs no server, and it emits a signal a service could listen to. [A handoff](../backend/HANDOFF.md) for whoever builds it was written on 2026-12-03 |
+| Rust backend | L | Local leaderboard service built on 2026-12-03: in-memory scores, top lists and player ranks, with configurable boards and Rust tests. Run with `make backend-run`; see [the backend guide](../backend/README.md). Game integration, cloud saves, generated services and production decisions remain planned. The service will join games through the existing `GameApp.bests` signal and optional plugins |
 
 ## Milestone 7: the remaining blueprints
 
@@ -143,16 +143,16 @@ the chance to find out what the shared addons still lack.
 | Merge game (`merge-board`) | Rules, a pilot, two chains of eight, energy that comes back with time away, orders, levels, scene, tests and Spanish built on 2026-12-01. See readiness for what has run where. Still to come: a person playing it, pictures for the things, crates on the board, something said on coming back |
 | Narrative choice game (`branching-tale`) | Rules, an explorer that reads the story every way, a story of twenty passages and six endings, scene, tests and Spanish built on 2026-12-02. See readiness for what has run where. A list of the endings found followed on 2026-12-03. Still to come: a reader who is not its author, a longer story |
 | Rhythm game (`beat-lanes`) | Rules, three songs charted in the data, music made from the chart, scene, tests and Spanish built on 2026-12-02. See readiness for what has run where. Held notes, a tap timing setting and a silent run of the music against its own clock followed the same day. Still to come: the music heard by a person, allowance for sound heard late |
-| Open-world role-playing game, seen from behind the character | Planned, asked for on 2026-12-03. Not started |
-| Hack and slash action role-playing game, seen from above | Planned, asked for on 2026-12-03. Not started |
+| Open-world role-playing game, seen from behind the character (`realm-walk`) | Rules, a pilot, an island streamed in squares, nine quests from four people, nine camps, gathering, scene, tests and Spanish built on 2026-12-03, and with it the second kit, `gear`, shared with the relic crawl. See readiness for what has run where. The fight rules it shared with the relic crawl became the third kit, `fight`, the same day. Still to come: a person playing it, a map, more than one island's worth of things to do |
+| Hack and slash action role-playing game, seen from above (`relic-crawl`) | Rules, a pilot, five floors laid out by chance, five enemies, gear with random stats, a bag, a hero saved between floors, scene, tests and Spanish built on 2026-12-03. See readiness for what has run where. Still to come: a person playing it, a use for gold, classes and more skills, floors with more than a chain of rooms |
 
 What the runner already showed: a game steered by swipes needs no camera
 addon, and its swipe reader lives in the game until a second one wants it.
 
 ## Ongoing
 
-- `make ci` runs lint, the registry check, the generator's tests, every
-  project's tests and the generated-copy acceptance. Keep it complete.
+- `make ci` runs lint, the registry check, the generator's tests, Rust backend
+  checks, every project's tests and the generated-copy acceptance. Keep it complete.
 - Every blueprint's tests include `tests/test_scene.gd`, which plays the
   real scene from the menu to the end of a game. A change to a scene or a
   HUD is not done until that still passes, and a new screen or control gets

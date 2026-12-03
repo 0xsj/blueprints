@@ -12,9 +12,14 @@ var gold := 0
 ## dungeon has been cleared.
 var floor_index := 0
 var depth := 0
-## Slot to the thing worn there; a slot with nothing has no entry.
-var worn: Dictionary = {}
-var bag: Array[Dictionary] = []
+## What they wear and carry. [member worn] and [member bag] are its.
+var gear: GearBag
+var worn: Dictionary:
+	get:
+		return gear.worn
+var bag: Array[Dictionary]:
+	get:
+		return gear.held
 var kills := 0
 var deaths := 0
 
@@ -22,6 +27,7 @@ var deaths := 0
 static func create(definitions: CrawlDefinitions) -> CrawlHero:
 	var hero := CrawlHero.new()
 	hero.content = definitions
+	hero.gear = GearBag.create(definitions.gear, definitions.hero["bag"])
 	return hero
 
 
@@ -34,9 +40,7 @@ func stat(id: StringName) -> float:
 			total = content.hero["damage"] + content.hero["damage_per_level"] * (level - 1)
 		&"life":
 			total = content.hero["life"] + content.hero["life_per_level"] * (level - 1)
-	for slot: StringName in worn:
-		total += float((worn[slot]["stats"] as Dictionary).get(id, 0))
-	return total
+	return total + gear.total(id)
 
 
 func max_life() -> float:
@@ -72,50 +76,31 @@ func gain_xp(amount: int) -> int:
 
 
 func bag_is_full() -> bool:
-	return bag.size() >= int(content.hero["bag"])
+	return gear.is_full()
 
 
 ## Puts a thing in the bag. Returns false when there is no room.
 func take(item: Dictionary) -> bool:
-	if bag_is_full():
-		return false
-	bag.append(item)
-	return true
+	return gear.take(item)
 
 
 ## How much better or worse a thing in the bag is than what is worn in
-## its slot, by CrawlItems.score.
+## its slot.
 func compare(index: int) -> float:
-	if index < 0 or index >= bag.size():
-		return 0.0
-	var item := bag[index]
-	var held: Dictionary = worn.get(item["slot"], {})
-	return CrawlItems.score(item) - (CrawlItems.score(held) if not held.is_empty() else 0.0)
+	return gear.compare(index)
 
 
-## Wears a thing from the bag; what was worn there goes into the bag in
-## its place. Fails with [code]no_item[/code].
+## Wears a thing from the bag. Fails with [code]no_item[/code].
 func equip(index: int) -> Outcome:
-	if index < 0 or index >= bag.size():
-		return Outcome.failure(&"no_item", "There is nothing there.")
-	var item := bag[index]
-	var slot: StringName = item["slot"]
-	if worn.has(slot):
-		bag[index] = worn[slot]
-	else:
-		bag.remove_at(index)
-	worn[slot] = item
-	return Outcome.success(item)
+	return gear.equip(index)
 
 
 ## Sells a thing from the bag for gold. Fails with [code]no_item[/code].
 func sell(index: int) -> Outcome:
-	if index < 0 or index >= bag.size():
-		return Outcome.failure(&"no_item", "There is nothing there.")
-	var paid := CrawlItems.worth(content, bag[index])
-	bag.remove_at(index)
-	gold += paid
-	return Outcome.success(paid)
+	var sold := gear.sell(index)
+	if sold.is_ok():
+		gold += sold.value()
+	return sold
 
 
 ## Goes on to the next floor. Returns true when that was the last, and
@@ -142,20 +127,22 @@ func floors_down() -> int:
 
 ## The hero as JSON values, for saving.
 func to_dictionary() -> Dictionary:
-	var wearing := {}
-	for slot: StringName in worn:
-		wearing[String(slot)] = CrawlItems.to_saved(worn[slot])
-	return {
-		"level": level,
-		"xp": xp,
-		"gold": gold,
-		"floor": floor_index,
-		"depth": depth,
-		"kills": kills,
-		"deaths": deaths,
-		"worn": wearing,
-		"bag": bag.map(CrawlItems.to_saved),
-	}
+	var saved := gear.to_dictionary()
+	(
+		saved
+		. merge(
+			{
+				"level": level,
+				"xp": xp,
+				"gold": gold,
+				"floor": floor_index,
+				"depth": depth,
+				"kills": kills,
+				"deaths": deaths,
+			}
+		)
+	)
+	return saved
 
 
 ## Rebuilds a hero from [method to_dictionary] output. Anything that does
@@ -172,23 +159,7 @@ static func restore(definitions: CrawlDefinitions, data: Dictionary) -> Outcome:
 	hero.depth = reader.whole(data, "depth", "save", 0, 100000, 0)
 	hero.kills = reader.whole(data, "kills", "save", 0, 1000000000, 0, false)
 	hero.deaths = reader.whole(data, "deaths", "save", 0, 1000000000, 0, false)
-	var wearing := reader.object(data, "worn", "save")
-	for key: Variant in wearing:
-		var slot := StringName(str(key))
-		var item := CrawlItems.from_saved(definitions, wearing[key], "save.worn.%s" % key, reader)
-		if item.is_empty():
-			continue
-		if item["slot"] != slot:
-			reader.problem("save.worn.%s" % key, "is worn in the wrong place")
-			continue
-		hero.worn[slot] = item
-	var held := reader.list(data, "bag", "save", true, true)
-	if held.size() > int(definitions.hero["bag"]):
-		reader.problem("save.bag", "holds more than the bag can")
-	for index in held.size():
-		var item := CrawlItems.from_saved(definitions, held[index], "save.bag[%d]" % index, reader)
-		if not item.is_empty():
-			hero.bag.append(item)
+	hero.gear.restore(data, reader)
 	if reader.has_problems():
 		return Outcome.failure(
 			&"save_incompatible",

@@ -12,13 +12,16 @@ on its own. No code is shared with those repositories.
 
 ## Current state
 
-The foundation addons, a catalog that demonstrates them, the generator, one
-kit and fifteen blueprints, `placement-builder`, `crisis-map`,
+The foundation addons, a catalog that demonstrates them, the generator, three
+kits and seventeen blueprints, `placement-builder`, `crisis-map`,
 `board-heroes`, `aquarium`, `dungeon-run`, `lane-runner`, `block-topple`,
 `crate-push`, `tower-defence`, `arena-survivor`, `deck-delve`,
-`circuit-racer`, `merge-board`, `branching-tale` and `beat-lanes`, exist, all played with
-the phone held sideways. Generated copies of all fifteen have built and run on an Android emulator and, in one layout or
-another, an iOS simulator; none has run on a phone. No backend exists yet.
+`circuit-racer`, `merge-board`, `branching-tale`, `beat-lanes`,
+`relic-crawl` and `realm-walk`, exist, all played with
+the phone held sideways. Generated copies of all seventeen have built and run on an Android emulator and, in one layout or
+another, an iOS simulator; none has run on a phone. A local Rust leaderboard
+service now runs independently; no game connects to it yet. See [the backend
+guide](backend/README.md).
 [Readiness](docs/READINESS.md) tracks every piece and the [roadmap](docs/ROADMAP.md)
 lists what comes next.
 
