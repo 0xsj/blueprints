@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "set": "placement-builder-models",
+  "description": "Low-poly buildings, trees and a rock for the placement builder.",
+  "origin": "Made in this repository by a Blender script. No outside models or textures.",
+  "licence": "Same as this repository.",
+  "source": "assets/source/placement-builder/build_models.py, using assets/source/lowpoly.py",
+  "tool": "Blender 4.5.4 LTS, glTF binary export",
+  "rebuild": "make models",
+  "output": "blueprints/placement-builder/art/models",
+  "files": [
+    "house.glb",
+    "well.glb",
+    "field.glb",
+    "mill.glb",
+    "shed.glb",
+    "hut.glb",
+    "market.glb",
+    "tower.glb",
+    "tree_pine.glb",
+    "tree_round.glb",
+    "rock.glb"
+  ]
+}

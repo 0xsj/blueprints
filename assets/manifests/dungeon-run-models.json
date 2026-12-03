@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "set": "dungeon-run-models",
+  "description": "Low-poly heroes, enemies and bosses, a plain figure of each kind for any other, and scenery for the rooms.",
+  "origin": "Made in this repository by a Blender script. No outside models or textures.",
+  "licence": "Same as this repository.",
+  "source": "assets/source/dungeon-run/build_models.py, using assets/source/lowpoly.py",
+  "tool": "Blender 4.5.4 LTS, glTF binary export",
+  "rebuild": "make models",
+  "output": "blueprints/dungeon-run/art/models",
+  "files": [
+    "hero.glb", "warden.glb", "templar.glb", "mender.glb", "blade.glb", "pyre.glb", "ranger.glb",
+    "enemy.glb", "rat.glb", "skeleton.glb", "archer.glb", "cultist.glb", "brute.glb", "imp.glb",
+    "smith.glb", "golem.glb", "bone_warden.glb", "high_cultist.glb", "crypt_lord.glb",
+    "forge_master.glb", "crucible.glb", "pillar.glb", "torch.glb", "rubble.glb", "gate.glb"
+  ]
+}

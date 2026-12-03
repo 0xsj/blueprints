@@ -1,0 +1,23 @@
+# Spanish for the catalog's shell screen. Having this file is what makes the
+# catalog offer Spanish; have a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Shell demo"
+msgstr "Demostración del menú"
+
+msgid "Counter speed"
+msgstr "Velocidad del contador"
+
+msgid "Restart the counter?"
+msgstr "¿Reiniciar el contador?"
+
+msgid "Finish now"
+msgstr "Terminar ya"
+
+msgid "Back to catalog"
+msgstr "Volver al catálogo"

@@ -1,0 +1,226 @@
+# Spanish for the crisis map. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Budget %d"
+msgstr "Fondos %d"
+
+msgid "Crews %d of %d free"
+msgstr "Brigadas: %d de %d libres"
+
+msgid "Wind"
+msgstr "Viento"
+
+msgid "Worth %d"
+msgstr "Valor %d"
+
+msgid "Burned out"
+msgstr "Calcinado"
+
+msgid "On fire: heat %d%%, fuel %d%%"
+msgstr "En llamas: calor %d%%, combustible %d%%"
+
+msgid "%d crew here"
+msgstr "%d brigada aquí"
+
+msgid "%d crews here"
+msgstr "%d brigadas aquí"
+
+msgid "firebreak"
+msgstr "cortafuegos"
+
+msgid "Send crew"
+msgstr "Enviar brigada"
+
+msgid "Recall crew"
+msgstr "Retirar brigada"
+
+msgid "Firebreak  %d"
+msgstr "Cortafuegos  %d"
+
+msgid "Water drop  %d"
+msgstr "Lanzar agua  %d"
+
+msgid "Refilling  %d"
+msgstr "Recargando  %d"
+
+msgid "Season"
+msgstr "Temporada"
+
+msgid "Upgrades"
+msgstr "Mejoras"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "owned"
+msgstr "adquirida"
+
+msgid "needs %s"
+msgstr "requiere %s"
+
+msgid "Fire reported in %s."
+msgstr "Fuego detectado en %s."
+
+msgid "Fire has spread to %s."
+msgstr "El fuego se ha extendido a %s."
+
+msgid "%s has been lost."
+msgstr "Se ha perdido %s."
+
+msgid "%s has burned out."
+msgstr "%s ha quedado calcinado."
+
+msgid "The fire in %s is out."
+msgstr "El fuego de %s está apagado."
+
+msgid "%s is now in use."
+msgstr "%s ya está en uso."
+
+msgid "Out!"
+msgstr "¡Apagado!"
+
+msgid "Town lost"
+msgstr "Pueblo perdido"
+
+msgid "Start a new season? The current one will be lost."
+msgstr "¿Empezar una temporada nueva? Se perderá la actual."
+
+msgid "A fire has started. Tap the burning region."
+msgstr "Ha empezado un fuego. Toca la región en llamas."
+
+msgid "Send a crew to fight it. Crews are few, so choose where they go."
+msgstr "Envía una brigada a combatirlo. Hay pocas brigadas, así que elige adónde van."
+
+msgid "Time can be paused or sped up here."
+msgstr "Aquí puedes pausar o acelerar el tiempo."
+
+msgid "You can afford an upgrade."
+msgstr "Puedes permitirte una mejora."
+
+msgid "Value saved %d"
+msgstr "Valor salvado %d"
+
+msgid "Towns lost %d"
+msgstr "Pueblos perdidos %d"
+
+msgid "Season %d"
+msgstr "Temporada %d"
+
+msgid "Season survived"
+msgstr "Temporada superada"
+
+msgid "Too many towns lost"
+msgstr "Demasiados pueblos perdidos"
+
+msgid "Town"
+msgstr "Pueblo"
+
+msgid "Forest"
+msgstr "Bosque"
+
+msgid "Grassland"
+msgstr "Pradera"
+
+msgid "Farmland"
+msgstr "Cultivos"
+
+msgid "Lake"
+msgstr "Lago"
+
+msgid "Ridge"
+msgstr "Cresta"
+
+msgid "Second shift"
+msgstr "Segundo turno"
+
+msgid "One more crew."
+msgstr "Una brigada más."
+
+msgid "Third shift"
+msgstr "Tercer turno"
+
+msgid "Another crew."
+msgstr "Otra brigada."
+
+msgid "Better tools"
+msgstr "Mejores herramientas"
+
+msgid "Crews work 40% faster."
+msgstr "Las brigadas trabajan un 40% más rápido."
+
+msgid "Bulldozers"
+msgstr "Excavadoras"
+
+msgid "Firebreaks cost half as much and hold twice as well."
+msgstr "Los cortafuegos cuestan la mitad y aguantan el doble."
+
+msgid "Larger tanks"
+msgstr "Depósitos más grandes"
+
+msgid "Water drops cool a fire 50% more."
+msgstr "Las descargas de agua enfrían un 50% más."
+
+msgid "Regional funding"
+msgstr "Fondos regionales"
+
+msgid "Budget arrives 60% faster."
+msgstr "El presupuesto llega un 60% más rápido."
+
+msgid "A heatwave is drying everything out."
+msgstr "Una ola de calor lo está secando todo."
+
+msgid "Rain is slowing the fires."
+msgstr "La lluvia está frenando los fuegos."
+
+msgid "The wind has changed direction."
+msgstr "El viento ha cambiado de dirección."
+
+msgid "Strong winds are driving the fires."
+msgstr "Fuertes vientos avivan los fuegos."
+
+msgid "Relief funds have arrived."
+msgstr "Han llegado fondos de ayuda."
+
+# The dispatch season, where crews drive from a station.
+msgid "%d on the road"
+msgstr "%d en camino"
+
+msgid "A crew has reached %s."
+msgstr "Una brigada ha llegado a %s."
+
+msgid "%d crew coming, here in %d"
+msgstr "%d brigada en camino, llega en %d"
+
+msgid "%d crews coming, first in %d"
+msgstr "%d brigadas en camino, la primera en %d"
+
+msgid "a crew takes %d to get here"
+msgstr "una brigada tarda %d en llegar"
+
+msgid "crew station"
+msgstr "base de brigadas"
+
+msgid "Choose your crews"
+msgstr "Elige tus brigadas"
+
+msgid "By air"
+msgstr "Por aire"
+
+msgid "Crews reach any fire at once."
+msgstr "Las brigadas llegan a cualquier incendio al instante."
+
+msgid "By road"
+msgstr "Por carretera"
+
+msgid "Crews drive out from their station and back. Harder."
+msgstr "Las brigadas van y vuelven por carretera desde su base. Más difícil."
+
+msgid "Crew here"
+msgstr "Brigada aquí"

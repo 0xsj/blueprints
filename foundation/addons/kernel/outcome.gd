@@ -34,9 +34,7 @@ static func success(value: Variant = null) -> Outcome:
 
 ## An empty code is replaced with [code]unknown[/code] so a failure always
 ## has something to branch on.
-static func failure(
-	code: StringName, message: String = "", details: Dictionary = {}
-) -> Outcome:
+static func failure(code: StringName, message: String = "", details: Dictionary = {}) -> Outcome:
 	var admitted := code if code != &"" else &"unknown"
 	return Outcome.new(false, null, admitted, message, details)
 

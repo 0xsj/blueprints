@@ -1,0 +1,29 @@
+# Spanish for the text in this addon. Written as an example of how an addon
+# carries its own translations; have a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Levels"
+msgstr "Niveles"
+
+msgid "Stars: %d of %d"
+msgstr "Estrellas: %d de %d"
+
+msgid "Locked"
+msgstr "Bloqueado"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Level cleared"
+msgstr "Nivel superado"
+
+msgid "Next level"
+msgstr "Siguiente nivel"
+
+msgid "Try again"
+msgstr "Intentar otra vez"

@@ -1,0 +1,32 @@
+# Spanish for the text in this addon. Written as an example of how an addon
+# carries its own translations; have a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Show tips"
+msgstr "Mostrar consejos"
+
+msgid "Show frame time"
+msgstr "Mostrar tiempo de fotograma"
+
+msgid "Restore purchases"
+msgstr "Restaurar compras"
+
+msgid "Looking for purchases…"
+msgstr "Buscando compras…"
+
+msgid "Purchases restored"
+msgstr "Compras restauradas"
+
+msgid "Nothing new to restore"
+msgstr "Nada nuevo que restaurar"
+
+msgid "New best! It was %d"
+msgstr "¡Nuevo récord! Era %d"
+
+msgid "Your best is %d"
+msgstr "Tu récord es %d"

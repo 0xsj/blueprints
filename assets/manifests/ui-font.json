@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "set": "ui-font",
+  "description": "Fredoka, the typeface used by the shared UI theme.",
+  "origin": "https://github.com/google/fonts/tree/main/ofl/fredoka, downloaded 2026-11-24",
+  "copyright": "Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)",
+  "licence": "SIL Open Font License 1.1; the full text is beside the font.",
+  "output": "foundation/addons/ui/fonts",
+  "files": [
+    "Fredoka.ttf",
+    "Fredoka-OFL.txt"
+  ]
+}

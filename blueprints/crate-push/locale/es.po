@@ -1,0 +1,99 @@
+# Spanish for crate push. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Moves: %d"
+msgstr "Movimientos: %d"
+
+msgid "Three stars: %d"
+msgstr "Tres estrellas: %d"
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Start again"
+msgstr "Empezar de nuevo"
+
+msgid "Levels"
+msgstr "Niveles"
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Start again from the first level? The stars you have won will be lost."
+msgstr "¿Empezar de nuevo desde el primer nivel? Se perderán las estrellas que has ganado."
+
+msgid "Swipe anywhere, or press an arrow, to move."
+msgstr "Desliza el dedo, o pulsa una flecha, para moverte."
+
+msgid "Push every crate onto a red mark."
+msgstr "Empuja cada caja hasta una marca roja."
+
+msgid "Undo takes back a move."
+msgstr "Deshacer anula un movimiento."
+
+msgid "Ice is slippery: whatever goes onto it keeps going."
+msgstr "El hielo resbala: lo que entra en él sigue adelante."
+
+msgid "A crate pushed into a hole fills it."
+msgstr "Una caja empujada a un hoyo lo rellena."
+
+msgid "Level solved"
+msgstr "Nivel resuelto"
+
+msgid "Solved in %s."
+msgstr "Resuelto en %s."
+
+msgid "Three stars takes %s or fewer."
+msgstr "Para tres estrellas hacen falta %s o menos."
+
+msgid "That was the last level."
+msgstr "Ese era el último nivel."
+
+msgid "1 move"
+msgstr "1 movimiento"
+
+msgid "%d moves"
+msgstr "%d movimientos"
+
+msgid "First push"
+msgstr "Primer empujón"
+
+msgid "Round the corner"
+msgstr "A la vuelta de la esquina"
+
+msgid "Two crates"
+msgstr "Dos cajas"
+
+msgid "A tight fit"
+msgstr "Muy justo"
+
+msgid "Ice"
+msgstr "Hielo"
+
+msgid "Slippery"
+msgstr "Resbaladizo"
+
+msgid "Mind the gap"
+msgstr "Cuidado con el hueco"
+
+msgid "The crossing"
+msgstr "El cruce"
+
+msgid "Three of them"
+msgstr "Tres cajas"
+
+msgid "Storeroom"
+msgstr "Almacén"
+
+msgid "Frozen pond"
+msgstr "Estanque helado"
+
+msgid "All together"
+msgstr "Todo junto"

@@ -1,0 +1,362 @@
+{
+  "rules": {
+    "start_coins": 50,
+    "max_tanks": 4,
+    "sell_rate": 0.5,
+    "dirt_per_size": 0.00013,
+    "clean_cost": 8,
+    "sick_after": 120,
+    "leave_after": 480,
+    "young_share": 0.5,
+    "catch_up_limit": 7200,
+    "event_every": 90,
+    "event_chance": 0.5,
+    "away_share": 0.25
+  },
+  "tanks": [
+    {
+      "id": "glass",
+      "name": "Glass Tank",
+      "price": 80,
+      "capacity": 8,
+      "color": "#4aa3c7"
+    },
+    {
+      "id": "reef",
+      "name": "Reef Tank",
+      "price": 450,
+      "capacity": 14,
+      "color": "#2f8fa8"
+    },
+    {
+      "id": "deep",
+      "name": "Deep Tank",
+      "price": 1600,
+      "capacity": 24,
+      "color": "#23607f"
+    }
+  ],
+  "species": [
+    {
+      "id": "guppy",
+      "name": "Guppy",
+      "description": "Small and cheerful. Wants two friends.",
+      "color": "#f2a03d",
+      "price": 10,
+      "size": 1,
+      "appeal": 0.05,
+      "appetite": 0.002,
+      "food_cost": 2,
+      "school": 3,
+      "grow_ticks": 60
+    },
+    {
+      "id": "clownfish",
+      "name": "Clownfish",
+      "description": "Happier as a pair.",
+      "color": "#f26b3a",
+      "price": 30,
+      "size": 2,
+      "appeal": 0.13,
+      "appetite": 0.0015,
+      "food_cost": 4,
+      "school": 2,
+      "grow_ticks": 120,
+      "requires": "first_school"
+    },
+    {
+      "id": "angelfish",
+      "name": "Angelfish",
+      "description": "Calm, and content alone.",
+      "color": "#f4d35e",
+      "price": 60,
+      "size": 3,
+      "appeal": 0.24,
+      "appetite": 0.00125,
+      "food_cost": 8,
+      "school": 1,
+      "grow_ticks": 180,
+      "requires": "variety"
+    },
+    {
+      "id": "seahorse",
+      "name": "Seahorse",
+      "description": "Eats often. Wants a partner.",
+      "color": "#e86fa5",
+      "price": 90,
+      "size": 2,
+      "appeal": 0.22,
+      "appetite": 0.0025,
+      "food_cost": 12,
+      "school": 2,
+      "grow_ticks": 200,
+      "requires": "grown"
+    },
+    {
+      "id": "turtle",
+      "name": "Turtle",
+      "description": "Slow to grow, loved by visitors.",
+      "color": "#5fa35a",
+      "price": 220,
+      "size": 6,
+      "appeal": 0.9,
+      "appetite": 0.001,
+      "food_cost": 20,
+      "school": 1,
+      "grow_ticks": 400,
+      "requires": "second_tank"
+    },
+    {
+      "id": "ray",
+      "name": "Ray",
+      "description": "Needs a lot of room.",
+      "color": "#8d9198",
+      "price": 380,
+      "size": 8,
+      "appeal": 1.5,
+      "appetite": 0.00125,
+      "food_cost": 32,
+      "school": 1,
+      "grow_ticks": 400,
+      "requires": "earned_500"
+    },
+    {
+      "id": "octopus",
+      "name": "Octopus",
+      "description": "Clever, hungry and a star attraction.",
+      "color": "#9a6fb0",
+      "price": 560,
+      "size": 6,
+      "appeal": 2.0,
+      "appetite": 0.00175,
+      "food_cost": 48,
+      "school": 1,
+      "grow_ticks": 500,
+      "requires": "collector"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "filter",
+      "name": "Filter",
+      "description": "Water gets dirty 40% slower.",
+      "cost": 80,
+      "modifiers": [
+        {
+          "stat": "dirt_rate",
+          "op": "multiply",
+          "value": 0.6
+        }
+      ]
+    },
+    {
+      "id": "bulk_food",
+      "name": "Bulk Food",
+      "description": "Feeding costs a quarter less.",
+      "cost": 100,
+      "modifiers": [
+        {
+          "stat": "feed_cost",
+          "op": "multiply",
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "id": "auto_feeder",
+      "name": "Slow Feeder",
+      "description": "Creatures get hungry 30% slower.",
+      "cost": 140,
+      "requires": [
+        "bulk_food"
+      ],
+      "modifiers": [
+        {
+          "stat": "hunger_rate",
+          "op": "multiply",
+          "value": 0.7
+        }
+      ]
+    },
+    {
+      "id": "pumps",
+      "name": "Bigger Pumps",
+      "description": "Every tank holds 2 more.",
+      "cost": 160,
+      "requires": [
+        "filter"
+      ],
+      "modifiers": [
+        {
+          "stat": "capacity",
+          "op": "add",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "gift_shop",
+      "name": "Gift Shop",
+      "description": "Visitors spend 25% more.",
+      "cost": 240,
+      "modifiers": [
+        {
+          "stat": "income",
+          "op": "scale",
+          "value": 0.25
+        }
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "first_fish",
+      "text": "Welcome your first creature",
+      "kind": "creatures",
+      "target": 1,
+      "reward": 10
+    },
+    {
+      "id": "first_school",
+      "text": "Keep 3 creatures",
+      "kind": "creatures",
+      "target": 3,
+      "reward": 15
+    },
+    {
+      "id": "variety",
+      "text": "Keep 2 species",
+      "kind": "species",
+      "target": 2,
+      "reward": 25
+    },
+    {
+      "id": "grown",
+      "text": "Raise 5 creatures to full size",
+      "kind": "adults",
+      "target": 5,
+      "reward": 40
+    },
+    {
+      "id": "happy",
+      "text": "Have 8 content creatures at once",
+      "kind": "content",
+      "target": 8,
+      "reward": 60
+    },
+    {
+      "id": "second_tank",
+      "text": "Own 2 tanks",
+      "kind": "tanks",
+      "target": 2,
+      "reward": 80
+    },
+    {
+      "id": "earned_500",
+      "text": "Earn 500 from visitors",
+      "kind": "earned",
+      "target": 500,
+      "reward": 100
+    },
+    {
+      "id": "collector",
+      "text": "Keep 5 species",
+      "kind": "species",
+      "target": 5,
+      "reward": 200
+    },
+    {
+      "id": "earned_5000",
+      "text": "Earn 5000 from visitors",
+      "kind": "earned",
+      "target": 5000,
+      "reward": 500
+    }
+  ],
+  "events": [
+    {
+      "id": "school_trip",
+      "text": "A school trip arrives: visitors spend half as much again for a while.",
+      "weight": 3,
+      "modifiers": [
+        {
+          "stat": "income",
+          "op": "scale",
+          "value": 0.5,
+          "ticks": 60
+        }
+      ]
+    },
+    {
+      "id": "donation",
+      "text": "A visitor leaves a donation of 25.",
+      "weight": 2,
+      "coins": 25
+    },
+    {
+      "id": "algae",
+      "text": "Algae bloom: the water gets dirty twice as fast for a while.",
+      "weight": 2,
+      "modifiers": [
+        {
+          "stat": "dirt_rate",
+          "op": "multiply",
+          "value": 2,
+          "ticks": 60
+        }
+      ]
+    },
+    {
+      "id": "frenzy",
+      "text": "Something in the air: everyone is hungrier for a while.",
+      "weight": 2,
+      "modifiers": [
+        {
+          "stat": "hunger_rate",
+          "op": "multiply",
+          "value": 1.5,
+          "ticks": 40
+        }
+      ]
+    },
+    {
+      "id": "food_sale",
+      "text": "Food is half price for a while.",
+      "weight": 2,
+      "modifiers": [
+        {
+          "stat": "feed_cost",
+          "op": "multiply",
+          "value": 0.5,
+          "ticks": 90
+        }
+      ]
+    }
+  ],
+  "names": [
+    "Bubbles",
+    "Pebble",
+    "Finn",
+    "Coral",
+    "Dot",
+    "Splash",
+    "Ziggy",
+    "Mango",
+    "Pip",
+    "Sandy",
+    "Blue",
+    "Olive",
+    "Marble",
+    "Juno",
+    "Skipper",
+    "Pearl",
+    "Momo",
+    "Rusty",
+    "Wiggle",
+    "Noodle",
+    "Sunny",
+    "Comet",
+    "Biscuit",
+    "Tide"
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "rules": {
+    "start_cash": 150,
+    "lap_bonus": 20,
+    "max_rounds": 20,
+    "max_level": 3,
+    "dice": 2,
+    "die_sides": 6,
+    "sell_rate": 0.5,
+    "upgrade_cost_rate": 0.5,
+    "upgrade_rent_step": 1.0,
+    "district_bonus": 2.0
+  },
+  "districts": [
+    {
+      "id": "docks",
+      "name": "Docks",
+      "color": "#5fa8d3"
+    },
+    {
+      "id": "old_town",
+      "name": "Old Town",
+      "color": "#c8553d"
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "color": "#e0b84c"
+    },
+    {
+      "id": "gardens",
+      "name": "Gardens",
+      "color": "#6fae5c"
+    },
+    {
+      "id": "heights",
+      "name": "Heights",
+      "color": "#9a6fb0"
+    }
+  ],
+  "spaces": [
+    {
+      "kind": "start",
+      "name": "Town Gate"
+    },
+    {
+      "kind": "property",
+      "name": "Net Loft",
+      "district": "docks",
+      "price": 30,
+      "rent": 9
+    },
+    {
+      "kind": "property",
+      "name": "Fish Stall",
+      "district": "docks",
+      "price": 30,
+      "rent": 9
+    },
+    {
+      "kind": "event",
+      "name": "Notice Board"
+    },
+    {
+      "kind": "property",
+      "name": "Boat Shed",
+      "district": "docks",
+      "price": 36,
+      "rent": 11
+    },
+    {
+      "kind": "property",
+      "name": "Cooper's Yard",
+      "district": "old_town",
+      "price": 44,
+      "rent": 13
+    },
+    {
+      "kind": "rest",
+      "name": "Fountain"
+    },
+    {
+      "kind": "property",
+      "name": "Clock House",
+      "district": "old_town",
+      "price": 44,
+      "rent": 13
+    },
+    {
+      "kind": "event",
+      "name": "Notice Board"
+    },
+    {
+      "kind": "property",
+      "name": "Guild Hall",
+      "district": "old_town",
+      "price": 50,
+      "rent": 15
+    },
+    {
+      "kind": "property",
+      "name": "Spice Row",
+      "district": "market",
+      "price": 56,
+      "rent": 17
+    },
+    {
+      "kind": "tax",
+      "name": "Bridge Toll",
+      "amount": 15
+    },
+    {
+      "kind": "rest",
+      "name": "Bandstand"
+    },
+    {
+      "kind": "property",
+      "name": "Cloth Arcade",
+      "district": "market",
+      "price": 56,
+      "rent": 17
+    },
+    {
+      "kind": "property",
+      "name": "Corn Exchange",
+      "district": "market",
+      "price": 62,
+      "rent": 19
+    },
+    {
+      "kind": "event",
+      "name": "Notice Board"
+    },
+    {
+      "kind": "property",
+      "name": "Orchard Walk",
+      "district": "gardens",
+      "price": 68,
+      "rent": 20
+    },
+    {
+      "kind": "property",
+      "name": "Glasshouse",
+      "district": "gardens",
+      "price": 68,
+      "rent": 20
+    },
+    {
+      "kind": "tax",
+      "name": "Harbour Dues",
+      "amount": 25
+    },
+    {
+      "kind": "property",
+      "name": "Lily Pond",
+      "district": "gardens",
+      "price": 74,
+      "rent": 22
+    },
+    {
+      "kind": "property",
+      "name": "Bell Tower",
+      "district": "heights",
+      "price": 84,
+      "rent": 25
+    },
+    {
+      "kind": "event",
+      "name": "Notice Board"
+    },
+    {
+      "kind": "property",
+      "name": "Observatory",
+      "district": "heights",
+      "price": 84,
+      "rent": 25
+    },
+    {
+      "kind": "property",
+      "name": "Governor's House",
+      "district": "heights",
+      "price": 96,
+      "rent": 29
+    }
+  ],
+  "events": [
+    {
+      "id": "festival",
+      "text": "Festival takings: collect 20.",
+      "weight": 3,
+      "cash": 20
+    },
+    {
+      "id": "repairs",
+      "text": "Roof repairs: pay 15.",
+      "weight": 3,
+      "cash": -15
+    },
+    {
+      "id": "tailwind",
+      "text": "A lift from a passing cart: move ahead 3.",
+      "weight": 2,
+      "move": 3
+    },
+    {
+      "id": "detour",
+      "text": "Road closed: go back 2.",
+      "weight": 2,
+      "move": -2
+    },
+    {
+      "id": "busy_season",
+      "text": "Busy season: your rents are up by half for 3 turns.",
+      "weight": 2,
+      "modifiers": [
+        {
+          "stat": "rent_income",
+          "op": "scale",
+          "value": 0.5,
+          "ticks": 3
+        }
+      ]
+    },
+    {
+      "id": "sale",
+      "text": "Clearance: buying costs a quarter less for 2 turns.",
+      "weight": 2,
+      "modifiers": [
+        {
+          "stat": "buy_cost",
+          "op": "multiply",
+          "value": 0.75,
+          "ticks": 2
+        }
+      ]
+    },
+    {
+      "id": "windfall",
+      "text": "An old debt is repaid: collect 35.",
+      "weight": 1,
+      "cash": 35
+    }
+  ],
+  "heroes": [
+    {
+      "id": "merchant",
+      "name": "Merchant",
+      "description": "Buys property for 25% less.",
+      "color": "#f08a24",
+      "modifiers": [
+        {
+          "stat": "buy_cost",
+          "op": "multiply",
+          "value": 0.75
+        }
+      ],
+      "power": {
+        "name": "Haggle",
+        "description": "Pay half rent for 2 turns.",
+        "kind": "modifiers",
+        "cooldown": 4,
+        "modifiers": [
+          {
+            "stat": "rent_paid",
+            "op": "multiply",
+            "value": 0.5,
+            "ticks": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "courier",
+      "name": "Courier",
+      "description": "Collects 12 more at the Town Gate.",
+      "color": "#2f6fed",
+      "modifiers": [
+        {
+          "stat": "lap_bonus",
+          "op": "add",
+          "value": 12
+        }
+      ],
+      "power": {
+        "name": "Shortcut",
+        "description": "Instead of rolling, go to the next property nobody owns.",
+        "kind": "jump",
+        "cooldown": 4
+      }
+    },
+    {
+      "id": "landlord",
+      "name": "Landlord",
+      "description": "Collects 15% more rent.",
+      "color": "#d6336c",
+      "modifiers": [
+        {
+          "stat": "rent_income",
+          "op": "scale",
+          "value": 0.15
+        }
+      ],
+      "power": {
+        "name": "Collection Day",
+        "description": "Take 4 from every other player.",
+        "kind": "collect",
+        "cooldown": 6,
+        "amount": 4
+      }
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "description": "Upgrades cost a quarter less.",
+      "color": "#159a80",
+      "modifiers": [
+        {
+          "stat": "upgrade_cost",
+          "op": "multiply",
+          "value": 0.75
+        }
+      ],
+      "power": {
+        "name": "Safe Passage",
+        "description": "The next rent you owe is waived.",
+        "kind": "shield",
+        "cooldown": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+# Spanish for deck delve. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Stage %d of %d  ·  %s"
+msgstr "Etapa %d de %d  ·  %s"
+
+msgid "Fight"
+msgstr "Combate"
+
+msgid "Hard fight"
+msgstr "Combate duro"
+
+msgid "Rest"
+msgstr "Descanso"
+
+msgid "Last fight"
+msgstr "Combate final"
+
+msgid "Energy: %d of %d"
+msgstr "Energía: %d de %d"
+
+msgid "Draw: %d  ·  Discard: %d"
+msgstr "Robo: %d  ·  Descarte: %d"
+
+msgid "Deck"
+msgstr "Mazo"
+
+msgid "End turn"
+msgstr "Fin de turno"
+
+msgid "Take a card"
+msgstr "Elige una carta"
+
+msgid "Take none"
+msgstr "Ninguna"
+
+msgid "A place to rest"
+msgstr "Un lugar de descanso"
+
+msgid "Rest  ·  %d health back"
+msgstr "Descansar  ·  recuperas %d de salud"
+
+msgid "Forget a card"
+msgstr "Olvidar una carta"
+
+msgid "Your deck"
+msgstr "Tu mazo"
+
+msgid "%d cards"
+msgstr "%d cartas"
+
+msgid "Attacks: %d, %d times"
+msgstr "Ataca: %d, %d veces"
+
+msgid "Attacks: %d"
+msgstr "Ataca: %d"
+
+msgid "Blocks: %d"
+msgstr "Bloquea: %d"
+
+msgid "Weakens you"
+msgstr "Te debilita"
+
+msgid "Exposes you"
+msgstr "Te deja expuesto"
+
+msgid "Block %d"
+msgstr "Bloqueo %d"
+
+msgid "Weak %d"
+msgstr "Débil %d"
+
+msgid "Exposed %d"
+msgstr "Expuesto %d"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Furthest stage"
+msgstr "Etapa más lejana"
+
+msgid "Most health left at the end"
+msgstr "Más salud al terminar"
+
+msgid "Start a new delve? The one you are on will be lost."
+msgstr "¿Empezar una nueva incursión? Se perderá la que tienes en marcha."
+
+msgid "Tap a card to play it. Each one costs energy."
+msgstr "Toca una carta para jugarla. Cada una cuesta energía."
+
+msgid "Each enemy shows what it will do next. Tap one to aim at it."
+msgstr "Cada enemigo muestra lo que hará después. Toca uno para apuntarle."
+
+msgid "End the turn when there is no more you want to play."
+msgstr "Termina el turno cuando no quieras jugar nada más."
+
+msgid "Every stage cleared, with %d health left."
+msgstr "Todas las etapas superadas, con %d de salud."
+
+msgid "You fell at stage %d of %d."
+msgstr "Caíste en la etapa %d de %d."
+
+msgid "%d fights won with a deck of %d cards."
+msgstr "%d combates ganados con un mazo de %d cartas."
+
+msgid "Delve %d"
+msgstr "Incursión %d"
+
+msgid "The delve is done"
+msgstr "Incursión completada"
+
+msgid "You fell"
+msgstr "Has caído"
+
+msgid "Strike"
+msgstr "Golpe"
+
+msgid "Deal 6 damage."
+msgstr "Inflige 6 de daño."
+
+msgid "Guard"
+msgstr "Guardia"
+
+msgid "Gain 5 block."
+msgstr "Ganas 5 de bloqueo."
+
+msgid "Shove"
+msgstr "Empujón"
+
+msgid "Deal 4 damage. Expose for 2 turns."
+msgstr "Inflige 4 de daño. Expone durante 2 turnos."
+
+msgid "Cleave"
+msgstr "Tajo"
+
+msgid "Deal 5 damage to every enemy."
+msgstr "Inflige 5 de daño a todos los enemigos."
+
+msgid "Twin cut"
+msgstr "Doble corte"
+
+msgid "Deal 4 damage twice."
+msgstr "Inflige 4 de daño dos veces."
+
+msgid "Lunge"
+msgstr "Estocada"
+
+msgid "Deal 9 damage."
+msgstr "Inflige 9 de daño."
+
+msgid "Heavy blow"
+msgstr "Golpe pesado"
+
+msgid "Deal 14 damage."
+msgstr "Inflige 14 de daño."
+
+msgid "Brace"
+msgstr "Afianzarse"
+
+msgid "Gain 8 block."
+msgstr "Ganas 8 de bloqueo."
+
+msgid "Quick step"
+msgstr "Paso rápido"
+
+msgid "Gain 3 block. Draw a card."
+msgstr "Ganas 3 de bloqueo. Roba una carta."
+
+msgid "Unnerve"
+msgstr "Intimidar"
+
+msgid "Weaken for 2 turns. Gain 4 block."
+msgstr "Debilita durante 2 turnos. Ganas 4 de bloqueo."
+
+msgid "Second wind"
+msgstr "Segundo aliento"
+
+msgid "Draw 2 cards."
+msgstr "Roba 2 cartas."
+
+msgid "Whirlwind"
+msgstr "Torbellino"
+
+msgid "Deal 9 damage to every enemy."
+msgstr "Inflige 9 de daño a todos los enemigos."
+
+msgid "Iron wall"
+msgstr "Muro de hierro"
+
+msgid "Gain 16 block."
+msgstr "Ganas 16 de bloqueo."
+
+msgid "Focus"
+msgstr "Concentración"
+
+msgid "Gain 2 energy. Used once a fight."
+msgstr "Ganas 2 de energía. Se usa una vez por combate."
+
+msgid "Finisher"
+msgstr "Remate"
+
+msgid "Deal 22 damage."
+msgstr "Inflige 22 de daño."
+
+msgid "Crushing blow"
+msgstr "Golpe aplastante"
+
+msgid "Deal 10 damage. Expose for 3 turns and weaken for 2."
+msgstr "Inflige 10 de daño. Expone durante 3 turnos y debilita durante 2."
+
+msgid "Rat"
+msgstr "Rata"
+
+msgid "Bat"
+msgstr "Murciélago"
+
+msgid "Slime"
+msgstr "Limo"
+
+msgid "Bandit"
+msgstr "Bandido"
+
+msgid "Ogre"
+msgstr "Ogro"
+
+msgid "Knight"
+msgstr "Caballero"
+
+msgid "Warden"
+msgstr "Guardián"
+
+msgid "Close"
+msgstr "Cerrar"

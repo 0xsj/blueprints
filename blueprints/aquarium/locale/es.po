@@ -1,0 +1,393 @@
+# Spanish for the aquarium. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Add a creature"
+msgstr "Añadir una criatura"
+
+msgid "Residents"
+msgstr "Residentes"
+
+msgid "Move to"
+msgstr "Mover a"
+
+msgid "Tanks"
+msgstr "Tanques"
+
+msgid "Upgrades"
+msgstr "Mejoras"
+
+msgid "Goals"
+msgstr "Metas"
+
+msgid "Welcome back"
+msgstr "Bienvenido de nuevo"
+
+msgid "%d coins"
+msgstr "%d monedas"
+
+msgid "+%s a minute"
+msgstr "+%s por minuto"
+
+msgid "unwell"
+msgstr "enfermo"
+
+msgid "hungry"
+msgstr "con hambre"
+
+msgid "lonely"
+msgstr "solo"
+
+msgid "unhappy"
+msgstr "triste"
+
+msgid "growing"
+msgstr "creciendo"
+
+msgid "content"
+msgstr "contento"
+
+msgid "dirty"
+msgstr "sucia"
+
+msgid "cloudy"
+msgstr "turbia"
+
+msgid "clean"
+msgstr "limpia"
+
+msgid "Add"
+msgstr "Añadir"
+
+msgid "Rebuild"
+msgstr "Reformar"
+
+msgid "Choose a tank"
+msgstr "Elige un tanque"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Every goal is met."
+msgstr "Todas las metas cumplidas."
+
+msgid "Goal: %s  ·  reward %d"
+msgstr "Meta: %s  ·  premio %d"
+
+msgid "Empty spot"
+msgstr "Sitio vacío"
+
+msgid "There is room here for another tank."
+msgstr "Aquí cabe otro tanque."
+
+msgid "Room %d of %d"
+msgstr "Espacio %d de %d"
+
+msgid "water %s"
+msgstr "agua %s"
+
+msgid "%d hungry"
+msgstr "%d con hambre"
+
+msgid "%d unwell"
+msgstr "%d enfermos"
+
+msgid "Nobody lives here yet. Press Add to welcome a creature."
+msgstr "Aquí aún no vive nadie. Pulsa Añadir para recibir una criatura."
+
+msgid "Feed  %d"
+msgstr "Alimentar  %d"
+
+msgid "All fed"
+msgstr "Todos comidos"
+
+msgid "Clean  %d"
+msgstr "Limpiar  %d"
+
+msgid "Clean"
+msgstr "Limpiar"
+
+msgid "Residents  %d"
+msgstr "Residentes  %d"
+
+msgid "%s a minute grown"
+msgstr "%s por minuto de adulto"
+
+msgid "%s  ·  %d coins\n%s\nRoom %d  ·  %s"
+msgstr "%s  ·  %d monedas\n%s\nOcupa %d  ·  %s"
+
+msgid "%s  ·  locked\nFirst: %s"
+msgstr "%s  ·  bloqueado\nAntes: %s"
+
+msgid "no room"
+msgstr "no cabe"
+
+msgid "%s the %s\n%s  ·  %s a minute"
+msgstr "%s, %s\n%s  ·  %s por minuto"
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Sell  %d"
+msgstr "Vender  %d"
+
+msgid "%s  ·  tank %d\nRoom %d of %d, water %s"
+msgstr "%s  ·  tanque %d\nEspacio %d de %d, agua %s"
+
+msgid "Holds %d"
+msgstr "Caben %d"
+
+msgid "This is what stands here"
+msgstr "Es el que hay aquí"
+
+msgid "too small for who lives here"
+msgstr "pequeño para quienes viven aquí"
+
+msgid "%s  ·  %d coins\n%s"
+msgstr "%s  ·  %d monedas\n%s"
+
+msgid "Yours"
+msgstr "Tuyo"
+
+msgid "fitted"
+msgstr "instalada"
+
+msgid "needs %s"
+msgstr "requiere %s"
+
+msgid "done"
+msgstr "hecha"
+
+msgid "%d of %d  ·  reward %d"
+msgstr "%d de %d  ·  premio %d"
+
+msgid "unlocks %s"
+msgstr "desbloquea %s"
+
+msgid "Room for a tank"
+msgstr "Sitio para un tanque"
+
+msgid "Sick"
+msgstr "Enfermo"
+
+msgid "Hungry"
+msgstr "Hambre"
+
+msgid "Dirty"
+msgstr "Sucio"
+
+msgid "under a minute"
+msgstr "menos de un minuto"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d days"
+msgstr "%d días"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "You were away for %s."
+msgstr "Has estado fuera %s."
+
+msgid "The aquarium kept going for the first %s."
+msgstr "El acuario siguió en marcha las primeras %s."
+
+msgid "A gold sign\nVisitors pay a quarter more, for good."
+msgstr "Un cartel dorado\nLos visitantes pagan un cuarto más, para siempre."
+
+msgid "A sack of %d coins"
+msgstr "Un saco de %d monedas"
+
+msgid "Double it  ·  %s"
+msgstr "Duplicarlo  ·  %s"
+
+msgid "A gold sign goes up."
+msgstr "Se cuelga un cartel dorado."
+
+msgid "Visitors' takings are doubled."
+msgstr "Se duplica lo recaudado de los visitantes."
+
+msgid "A sack of coins arrives."
+msgstr "Llega un saco de monedas."
+
+msgid "Start a new aquarium? This one will be lost."
+msgstr "¿Empezar un acuario nuevo? Este se perderá."
+
+msgid "Tap a tank to look after it."
+msgstr "Toca un tanque para cuidarlo."
+
+msgid "Press Add to welcome your first creature."
+msgstr "Pulsa Añadir para recibir a tu primera criatura."
+
+msgid "Someone is hungry. Open their tank and press Feed."
+msgstr "Alguien tiene hambre. Abre su tanque y pulsa Alimentar."
+
+msgid "This water is getting dirty. Open the tank and press Clean."
+msgstr "Esta agua se está ensuciando. Abre el tanque y pulsa Limpiar."
+
+msgid "Goals pay coins and unlock new creatures."
+msgstr "Las metas dan monedas y desbloquean criaturas nuevas."
+
+msgid "Goal met!"
+msgstr "¡Meta cumplida!"
+
+msgid "%s the %s moves in."
+msgstr "Llega %s, %s."
+
+msgid "%s is sold for %d."
+msgstr "%s se vende por %d."
+
+msgid "A new %s is installed."
+msgstr "Se instala un nuevo %s."
+
+msgid "A tank is rebuilt as a %s."
+msgstr "Un tanque se reforma como %s."
+
+msgid "%s is fitted."
+msgstr "Se instala: %s."
+
+msgid "%s is unwell."
+msgstr "%s está enfermo."
+
+msgid "%s is better."
+msgstr "%s está mejor."
+
+msgid "%s has been rehomed by the vet."
+msgstr "El veterinario ha buscado otro hogar a %s."
+
+msgid "Done: %s"
+msgstr "Hecho: %s"
+
+msgid "Glass Tank"
+msgstr "Tanque de cristal"
+
+msgid "Reef Tank"
+msgstr "Tanque de arrecife"
+
+msgid "Deep Tank"
+msgstr "Tanque profundo"
+
+msgid "Guppy"
+msgstr "Guppy"
+
+msgid "Small and cheerful. Wants two friends."
+msgstr "Pequeño y alegre. Quiere dos amigos."
+
+msgid "Clownfish"
+msgstr "Pez payaso"
+
+msgid "Happier as a pair."
+msgstr "Más feliz en pareja."
+
+msgid "Angelfish"
+msgstr "Pez ángel"
+
+msgid "Calm, and content alone."
+msgstr "Tranquilo, y contento solo."
+
+msgid "Seahorse"
+msgstr "Caballito de mar"
+
+msgid "Eats often. Wants a partner."
+msgstr "Come a menudo. Quiere pareja."
+
+msgid "Turtle"
+msgstr "Tortuga"
+
+msgid "Slow to grow, loved by visitors."
+msgstr "Crece despacio; encanta a los visitantes."
+
+msgid "Ray"
+msgstr "Raya"
+
+msgid "Needs a lot of room."
+msgstr "Necesita mucho espacio."
+
+msgid "Octopus"
+msgstr "Pulpo"
+
+msgid "Clever, hungry and a star attraction."
+msgstr "Listo, hambriento y la estrella del acuario."
+
+msgid "Filter"
+msgstr "Filtro"
+
+msgid "Water gets dirty 40% slower."
+msgstr "El agua se ensucia un 40% más despacio."
+
+msgid "Bulk Food"
+msgstr "Comida a granel"
+
+msgid "Feeding costs a quarter less."
+msgstr "Alimentar cuesta un cuarto menos."
+
+msgid "Slow Feeder"
+msgstr "Comedero lento"
+
+msgid "Creatures get hungry 30% slower."
+msgstr "Las criaturas tardan un 30% más en tener hambre."
+
+msgid "Bigger Pumps"
+msgstr "Bombas más grandes"
+
+msgid "Every tank holds 2 more."
+msgstr "En cada tanque caben 2 más."
+
+msgid "Gift Shop"
+msgstr "Tienda de regalos"
+
+msgid "Visitors spend 25% more."
+msgstr "Los visitantes gastan un 25% más."
+
+msgid "Welcome your first creature"
+msgstr "Recibe a tu primera criatura"
+
+msgid "Keep 3 creatures"
+msgstr "Ten 3 criaturas"
+
+msgid "Keep 2 species"
+msgstr "Ten 2 especies"
+
+msgid "Raise 5 creatures to full size"
+msgstr "Cría 5 criaturas hasta adultas"
+
+msgid "Have 8 content creatures at once"
+msgstr "Ten 8 criaturas contentas a la vez"
+
+msgid "Own 2 tanks"
+msgstr "Ten 2 tanques"
+
+msgid "Earn 500 from visitors"
+msgstr "Gana 500 de los visitantes"
+
+msgid "Keep 5 species"
+msgstr "Ten 5 especies"
+
+msgid "Earn 5000 from visitors"
+msgstr "Gana 5000 de los visitantes"
+
+msgid "A school trip arrives: visitors spend half as much again for a while."
+msgstr "Llega una excursión escolar: los visitantes gastan la mitad más durante un rato."
+
+msgid "A visitor leaves a donation of 25."
+msgstr "Un visitante deja un donativo de 25."
+
+msgid "Algae bloom: the water gets dirty twice as fast for a while."
+msgstr "Brote de algas: el agua se ensucia el doble de rápido durante un rato."
+
+msgid "Something in the air: everyone is hungrier for a while."
+msgstr "Algo en el ambiente: todos tienen más hambre durante un rato."
+
+msgid "Food is half price for a while."
+msgstr "La comida está a mitad de precio durante un rato."
+
+msgid "Visitors paid %d coins."
+msgstr "Los visitantes han pagado %d monedas."

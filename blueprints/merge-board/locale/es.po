@@ -1,0 +1,114 @@
+# Spanish for merge board. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Level %d"
+msgstr "Nivel %d"
+
+msgid "Coins: %d"
+msgstr "Monedas: %d"
+
+msgid "Energy: %d of %d"
+msgstr "Energía: %d de %d"
+
+msgid "One more in %s"
+msgstr "Una más en %s"
+
+msgid "%s  ·  %d of %d"
+msgstr "%s  ·  %d de %d"
+
+msgid "Sell  ·  %d"
+msgstr "Vender  ·  %d"
+
+msgid "Sell"
+msgstr "Vender"
+
+msgid "%s  ·  level %d"
+msgstr "%s  ·  nivel %d"
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Highest level"
+msgstr "Nivel más alto"
+
+msgid "Start a new board? The one you have will be lost."
+msgstr "¿Empezar un tablero nuevo? Se perderá el que tienes."
+
+msgid "Tap a crate to take something from it. Each one costs energy."
+msgstr "Toca una caja para sacar algo de ella. Cada cosa cuesta energía."
+
+msgid "Drag a thing onto another just like it to make the next one up."
+msgstr "Arrastra una cosa sobre otra igual para crear la siguiente."
+
+msgid "Make what an order asks for, then hand it over for coins."
+msgstr "Crea lo que pide un pedido y entrégalo a cambio de monedas."
+
+msgid "Seed box"
+msgstr "Caja de semillas"
+
+msgid "Flour sack"
+msgstr "Saco de harina"
+
+msgid "Seed"
+msgstr "Semilla"
+
+msgid "Sprout"
+msgstr "Brote"
+
+msgid "Sapling"
+msgstr "Plantón"
+
+msgid "Bush"
+msgstr "Arbusto"
+
+msgid "Flower"
+msgstr "Flor"
+
+msgid "Bouquet"
+msgstr "Ramo"
+
+msgid "Tree"
+msgstr "Árbol"
+
+msgid "Orchard"
+msgstr "Huerto"
+
+msgid "Flour"
+msgstr "Harina"
+
+msgid "Dough"
+msgstr "Masa"
+
+msgid "Roll"
+msgstr "Panecillo"
+
+msgid "Loaf"
+msgstr "Hogaza"
+
+msgid "Pie"
+msgstr "Empanada"
+
+msgid "Cake"
+msgstr "Tarta"
+
+msgid "Tiered cake"
+msgstr "Tarta de pisos"
+
+msgid "Feast"
+msgstr "Banquete"
+
+msgid "Hand over  ·  %d"
+msgstr "Entregar  ·  %d"
+
+msgid "+%d energy"
+msgstr "+%d de energía"
+
+msgid "%d coins"
+msgstr "%d monedas"

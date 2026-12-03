@@ -1,0 +1,469 @@
+{
+ "hero": {
+  "life": 120,
+  "damage": 12,
+  "speed": 6.2,
+  "radius": 0.45,
+  "reach": 2.3,
+  "arc": 120,
+  "attack_seconds": 0.42,
+  "life_per_level": 12,
+  "damage_per_level": 1.2,
+  "xp_base": 90,
+  "xp_growth": 1.42,
+  "most_level": 40,
+  "potions": 3,
+  "potion_heals": 0.45,
+  "bag": 12,
+  "pickup": 1.3
+ },
+ "skills": [
+  {
+   "id": "whirl",
+   "name": "Whirl",
+   "kind": "around",
+   "damage": 1.8,
+   "reach": 3.4,
+   "cooldown": 5
+  },
+  {
+   "id": "dash",
+   "name": "Dash",
+   "kind": "dash",
+   "damage": 1.3,
+   "distance": 6.5,
+   "cooldown": 4
+  }
+ ],
+ "enemies": [
+  {
+   "id": "rat",
+   "name": "Tunnel rat",
+   "kind": "melee",
+   "life": 26,
+   "damage": 8,
+   "speed": 4.6,
+   "radius": 0.35,
+   "reach": 1.1,
+   "windup": 0.3,
+   "rest": 0.7,
+   "xp": 5,
+   "gold_low": 0,
+   "gold_high": 3,
+   "color": "#8b7a6a"
+  },
+  {
+   "id": "husk",
+   "name": "Husk",
+   "kind": "melee",
+   "life": 61,
+   "damage": 14,
+   "speed": 3.2,
+   "radius": 0.45,
+   "reach": 1.4,
+   "windup": 0.45,
+   "rest": 0.9,
+   "xp": 9,
+   "gold_low": 1,
+   "gold_high": 5,
+   "color": "#6f8a5a"
+  },
+  {
+   "id": "spitter",
+   "name": "Spitter",
+   "kind": "ranged",
+   "life": 37,
+   "damage": 12,
+   "speed": 3.0,
+   "radius": 0.4,
+   "reach": 9,
+   "windup": 0.55,
+   "rest": 1.6,
+   "xp": 10,
+   "gold_low": 1,
+   "gold_high": 6,
+   "shot_speed": 9,
+   "volley": 1,
+   "color": "#7a5aa0"
+  },
+  {
+   "id": "brute",
+   "name": "Brute",
+   "kind": "melee",
+   "life": 190,
+   "damage": 34,
+   "speed": 2.6,
+   "radius": 0.7,
+   "reach": 2.2,
+   "windup": 0.85,
+   "rest": 1.3,
+   "xp": 24,
+   "gold_low": 4,
+   "gold_high": 12,
+   "color": "#a0503c"
+  },
+  {
+   "id": "warden",
+   "name": "Warden",
+   "kind": "boss",
+   "life": 1092,
+   "damage": 36,
+   "speed": 3.0,
+   "radius": 1.0,
+   "reach": 2.8,
+   "windup": 0.9,
+   "rest": 1.2,
+   "xp": 90,
+   "gold_low": 25,
+   "gold_high": 40,
+   "shot_speed": 8,
+   "volley": 3,
+   "color": "#c9a23a"
+  }
+ ],
+ "bases": [
+  {
+   "id": "blade",
+   "slot": "weapon",
+   "name": "Blade",
+   "stat": "damage",
+   "value": 4,
+   "per_level": 1.3
+  },
+  {
+   "id": "maul",
+   "slot": "weapon",
+   "name": "Maul",
+   "stat": "damage",
+   "value": 5,
+   "per_level": 1.5
+  },
+  {
+   "id": "jerkin",
+   "slot": "armour",
+   "name": "Jerkin",
+   "stat": "armour",
+   "value": 10,
+   "per_level": 4
+  },
+  {
+   "id": "mail",
+   "slot": "armour",
+   "name": "Mail",
+   "stat": "life",
+   "value": 22,
+   "per_level": 7
+  },
+  {
+   "id": "ring",
+   "slot": "charm",
+   "name": "Ring",
+   "stat": "crit",
+   "value": 4,
+   "per_level": 0.4
+  },
+  {
+   "id": "token",
+   "slot": "charm",
+   "name": "Token",
+   "stat": "haste",
+   "value": 6,
+   "per_level": 0.5
+  }
+ ],
+ "affixes": [
+  {
+   "id": "keen",
+   "stat": "damage",
+   "low": 1,
+   "high": 3,
+   "per_level": 0.5
+  },
+  {
+   "id": "hale",
+   "stat": "life",
+   "low": 8,
+   "high": 18,
+   "per_level": 3
+  },
+  {
+   "id": "warded",
+   "stat": "armour",
+   "low": 4,
+   "high": 10,
+   "per_level": 2
+  },
+  {
+   "id": "lucky",
+   "stat": "crit",
+   "low": 2,
+   "high": 6
+  },
+  {
+   "id": "quick",
+   "stat": "haste",
+   "low": 3,
+   "high": 9
+  },
+  {
+   "id": "thirsting",
+   "stat": "leech",
+   "low": 1,
+   "high": 2,
+   "per_level": 0.15
+  },
+  {
+   "id": "fleet",
+   "stat": "speed",
+   "low": 3,
+   "high": 8
+  },
+  {
+   "id": "focused",
+   "stat": "cooldown",
+   "low": 4,
+   "high": 10
+  }
+ ],
+ "rarities": [
+  {
+   "id": "plain",
+   "name": "Plain",
+   "affixes": 0,
+   "weight": 60,
+   "worth": 1,
+   "color": "#d9dde3"
+  },
+  {
+   "id": "fine",
+   "name": "Fine",
+   "affixes": 1,
+   "weight": 30,
+   "worth": 2,
+   "color": "#4f9fe0"
+  },
+  {
+   "id": "rare",
+   "name": "Rare",
+   "affixes": 3,
+   "weight": 10,
+   "worth": 5,
+   "color": "#f2c230"
+  }
+ ],
+ "finds": {
+  "drop_chance": 0.16,
+  "boss_drops": 2
+ },
+ "scaling": {
+  "life": 0.45,
+  "damage": 0.22,
+  "xp": 0.3,
+  "deeper": 5
+ },
+ "floors": [
+  {
+   "id": "cellars",
+   "name": "The cellars",
+   "rooms": 5,
+   "danger": 1,
+   "boss": "brute",
+   "packs": [
+    [
+     {
+      "enemy": "rat",
+      "count": 4
+     }
+    ],
+    [
+     {
+      "enemy": "husk",
+      "count": 2
+     },
+     {
+      "enemy": "rat",
+      "count": 2
+     }
+    ]
+   ],
+   "guard": [
+    {
+     "enemy": "rat",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "crypt",
+   "name": "The crypt",
+   "rooms": 6,
+   "danger": 2,
+   "boss": "brute",
+   "packs": [
+    [
+     {
+      "enemy": "husk",
+      "count": 3
+     }
+    ],
+    [
+     {
+      "enemy": "spitter",
+      "count": 2
+     },
+     {
+      "enemy": "rat",
+      "count": 3
+     }
+    ],
+    [
+     {
+      "enemy": "husk",
+      "count": 2
+     },
+     {
+      "enemy": "spitter",
+      "count": 1
+     }
+    ]
+   ],
+   "guard": [
+    {
+     "enemy": "spitter",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "cisterns",
+   "name": "The cisterns",
+   "rooms": 6,
+   "danger": 3,
+   "boss": "warden",
+   "packs": [
+    [
+     {
+      "enemy": "husk",
+      "count": 4
+     }
+    ],
+    [
+     {
+      "enemy": "spitter",
+      "count": 3
+     },
+     {
+      "enemy": "husk",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "enemy": "brute",
+      "count": 1
+     },
+     {
+      "enemy": "rat",
+      "count": 4
+     }
+    ]
+   ],
+   "guard": [
+    {
+     "enemy": "husk",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "forge",
+   "name": "The old forge",
+   "rooms": 7,
+   "danger": 4,
+   "boss": "warden",
+   "packs": [
+    [
+     {
+      "enemy": "brute",
+      "count": 1
+     },
+     {
+      "enemy": "husk",
+      "count": 3
+     }
+    ],
+    [
+     {
+      "enemy": "spitter",
+      "count": 4
+     }
+    ],
+    [
+     {
+      "enemy": "husk",
+      "count": 3
+     },
+     {
+      "enemy": "spitter",
+      "count": 2
+     }
+    ]
+   ],
+   "guard": [
+    {
+     "enemy": "brute",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "vault",
+   "name": "The vault",
+   "rooms": 7,
+   "danger": 5,
+   "boss": "warden",
+   "packs": [
+    [
+     {
+      "enemy": "brute",
+      "count": 1
+     },
+     {
+      "enemy": "husk",
+      "count": 2
+     }
+    ],
+    [
+     {
+      "enemy": "spitter",
+      "count": 3
+     },
+     {
+      "enemy": "husk",
+      "count": 2
+     }
+    ],
+    [
+     {
+      "enemy": "brute",
+      "count": 1
+     },
+     {
+      "enemy": "spitter",
+      "count": 1
+     },
+     {
+      "enemy": "rat",
+      "count": 4
+     }
+    ]
+   ],
+   "guard": [
+    {
+     "enemy": "spitter",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "set": "aquarium-models",
+  "description": "Low-poly sea creatures, one for each species and a plain fish for any other, and furniture for the tanks.",
+  "origin": "Made in this repository by a Blender script. No outside models or textures.",
+  "licence": "Same as this repository.",
+  "source": "assets/source/aquarium/build_models.py, using assets/source/lowpoly.py",
+  "tool": "Blender 4.5.4 LTS, glTF binary export",
+  "rebuild": "make models",
+  "output": "blueprints/aquarium/art/models",
+  "files": [
+    "fish.glb",
+    "guppy.glb",
+    "clownfish.glb",
+    "angelfish.glb",
+    "seahorse.glb",
+    "turtle.glb",
+    "ray.glb",
+    "octopus.glb",
+    "plant.glb",
+    "rock.glb",
+    "coral.glb",
+    "arch.glb"
+  ]
+}

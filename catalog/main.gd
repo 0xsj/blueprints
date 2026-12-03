@@ -1,8 +1,8 @@
 extends Control
 ## Catalog entry screen.
 ##
-## For now this only shows that the linked kernel addon loads and runs. Each
-## new foundation addon and kit adds its own screen here.
+## Shows the kernel addon running and links to a screen for each addon that
+## has something to look at. Each new foundation addon and kit adds one.
 
 const SEED := 2026
 
@@ -19,6 +19,28 @@ func _ready() -> void:
 	_add_line(column, "Seed %d rolls: %s" % [SEED, ", ".join(_sample_rolls())])
 	_tick_label = _add_line(column, "")
 	_show_tick()
+
+	var screens: Array[Array] = [
+		["Camera", "camera_demo"],
+		["Save", "save_demo"],
+		["Parts", "ui_demo"],
+		["Shell", "shell_demo"],
+		["Feel", "feel_demo"],
+		["Look", "look_demo"],
+		["Data", "data_demo"],
+		["Modifiers", "modifiers_demo"],
+		["Analytics", "analytics_demo"],
+		["Store", "store_demo"],
+	]
+	for screen in screens:
+		var button := Button.new()
+		button.text = screen[0]
+		button.custom_minimum_size = Vector2(240, 72)
+		button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		button.pressed.connect(
+			get_tree().change_scene_to_file.bind("res://screens/%s.tscn" % screen[1])
+		)
+		column.add_child(button)
 
 
 func _process(delta: float) -> void:

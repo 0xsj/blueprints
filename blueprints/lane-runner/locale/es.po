@@ -1,0 +1,99 @@
+# Spanish for the lane runner. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "%d m"
+msgstr "%d metros"
+
+msgid "%d coins"
+msgstr "%d monedas"
+
+msgid "Shield"
+msgstr "Escudo"
+
+msgid "Magnet"
+msgstr "Imán"
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Highest score"
+msgstr "Mejor puntuación"
+
+msgid "Longest run"
+msgstr "Carrera más larga"
+
+msgid "Swipe left or right to change lane."
+msgstr "Desliza a la izquierda o a la derecha para cambiar de carril."
+
+msgid "Swipe up to jump a low bar."
+msgstr "Desliza hacia arriba para saltar una barra baja."
+
+msgid "Swipe down to slide under a high one."
+msgstr "Desliza hacia abajo para pasar por debajo de una alta."
+
+msgid "Score %d"
+msgstr "Puntos %d"
+
+msgid "You ran %d m and picked up %d coins."
+msgstr "Has corrido %d metros y recogido %d monedas."
+
+msgid "Track %d"
+msgstr "Pista %d"
+
+msgid "Run over"
+msgstr "Fin de la carrera"
+
+msgid "%d coins in the bank."
+msgstr "%d monedas en el banco."
+
+msgid "Get ready"
+msgstr "Prepárate"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Bank: %d coins"
+msgstr "Banco: %d monedas"
+
+msgid "Run"
+msgstr "Correr"
+
+msgid "%s  ·  level %d of %d"
+msgstr "%s  ·  nivel %d de %d"
+
+msgid "Full"
+msgstr "Completo"
+
+msgid "Buy  ·  %d"
+msgstr "Comprar  ·  %d"
+
+msgid "Thicker Shield"
+msgstr "Escudo más grueso"
+
+msgid "A shield lasts 2 seconds longer."
+msgstr "Un escudo dura 2 segundos más."
+
+msgid "Stronger Magnet"
+msgstr "Imán más fuerte"
+
+msgid "A magnet lasts 2 seconds longer."
+msgstr "Un imán dura 2 segundos más."
+
+msgid "Richer Coins"
+msgstr "Monedas más ricas"
+
+msgid "Each coin scores 1 point more."
+msgstr "Cada moneda vale 1 punto más."
+
+msgid "Head Start"
+msgstr "Ventaja inicial"
+
+msgid "Every run begins with 3 more seconds of shield."
+msgstr "Cada carrera empieza con 3 segundos más de escudo."

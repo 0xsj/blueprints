@@ -9,6 +9,7 @@ android/build/
 .cache/
 __pycache__/
 node_modules/
+cli/dist/
 target/
 
 # Signing material never belongs in the repository
@@ -19,3 +20,4 @@ target/
 
 # macOS
 .DS_Store
+/listen/

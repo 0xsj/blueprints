@@ -1,0 +1,414 @@
+# Spanish for the dungeon run. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "%s  ·  key %d"
+msgstr "%s  ·  llave %d"
+
+msgid "Forces %d of %d"
+msgstr "Fuerzas: %d de %d"
+
+msgid "%d boss left"
+msgstr "Queda %d jefe"
+
+msgid "%d bosses left"
+msgstr "Quedan %d jefes"
+
+msgid "%d death, +%s"
+msgstr "%d muerte, +%s"
+
+msgid "%d deaths, +%s"
+msgstr "%d muertes, +%s"
+
+msgid "%d of %d"
+msgstr "%d de %d"
+
+msgid "Tap a pack to pull it."
+msgstr "Toca un grupo de enemigos para atraerlo."
+
+msgid "Move on"
+msgstr "Avanzar"
+
+msgid "Give up"
+msgstr "Rendirse"
+
+msgid "Really give up?"
+msgstr "¿Rendirse de verdad?"
+
+msgid "fallen"
+msgstr "caído"
+
+msgid "Choose a run"
+msgstr "Elige una incursión"
+
+msgid "not yet timed"
+msgstr "sin tiempo aún"
+
+msgid "best: key %d in %s"
+msgstr "mejor: llave %d en %s"
+
+msgid "Key level %d"
+msgstr "Llave de nivel %d"
+
+msgid "Time limit %s. Your key is level %d."
+msgstr "Tiempo límite %s. Tu llave es de nivel %d."
+
+msgid "Party  %d of %d"
+msgstr "Grupo  %d de %d"
+
+msgid "Start"
+msgstr "Empezar"
+
+msgid "Choose a hero"
+msgstr "Elige un héroe"
+
+msgid "Upgrades  ·  %d valor"
+msgstr "Mejoras  ·  %d de valor"
+
+msgid "%d valor"
+msgstr "%d de valor"
+
+msgid "owned"
+msgstr "en uso"
+
+msgid "needs %s"
+msgstr "requiere %s"
+
+msgid "Back"
+msgstr "Volver"
+
+msgid "%s joins the fight."
+msgstr "%s entra en combate."
+
+msgid "%s joins the fight, with a champion."
+msgstr "%s entra en combate, con un campeón."
+
+msgid "%s stops %s."
+msgstr "%s corta %s."
+
+msgid "The party reaches %s."
+msgstr "El grupo llega a %s."
+
+msgid "%s is defeated."
+msgstr "El grupo vence a %s."
+
+msgid "%s begins %s."
+msgstr "%s prepara %s."
+
+msgid "%s lands %s."
+msgstr "%s lanza %s."
+
+msgid "%s falls."
+msgstr "%s cae."
+
+msgid "The party leaves the dungeon."
+msgstr "El grupo abandona la mazmorra."
+
+msgid "The party is beaten and starts the fight again."
+msgstr "El grupo cae derrotado y vuelve a empezar el combate."
+
+msgid "The dungeon is cleared."
+msgstr "La mazmorra queda despejada."
+
+msgid "Stopped!"
+msgstr "¡Cortado!"
+
+msgid "Down!"
+msgstr "¡Ha caído!"
+
+msgid "Given up"
+msgstr "Rendición"
+
+msgid "In time!"
+msgstr "¡A tiempo!"
+
+msgid "Out of time"
+msgstr "Fuera de tiempo"
+
+msgid "Cleared in %s with %d death."
+msgstr "Despejada en %s con %d muerte."
+
+msgid "Cleared in %s with %d deaths."
+msgstr "Despejada en %s con %d muertes."
+
+msgid "Your key goes up to level %d."
+msgstr "Tu llave sube al nivel %d."
+
+msgid "Your key drops to level %d."
+msgstr "Tu llave baja al nivel %d."
+
+msgid "Your key stays at level %d."
+msgstr "Tu llave sigue en el nivel %d."
+
+msgid "You earn %d valor."
+msgstr "Ganas %d de valor."
+
+msgid "Start again from key level 1? Your key, valor and upgrades will be lost."
+msgstr "¿Empezar de nuevo con la llave en el nivel 1? Perderás tu llave, tu valor y tus mejoras."
+
+msgid "Kill every boss and fill the forces bar before the clock runs out."
+msgstr "Mata a todos los jefes y llena la barra de fuerzas antes de que se acabe el tiempo."
+
+msgid "Tap a pack of enemies to pull it into a fight."
+msgstr "Toca un grupo de enemigos para atraerlo al combate."
+
+msgid "Each hero has one ability. Press it when it will help most."
+msgstr "Cada héroe tiene una habilidad. Úsala cuando más ayude."
+
+msgid "A yellow bar is a cast you can stop. Tap the caster, then the lit button."
+msgstr "Una barra amarilla es un hechizo que puedes cortar. Toca a quien lo lanza y luego el botón iluminado."
+
+msgid "Nothing bars the way now. Move on when the party is ready."
+msgstr "Ya nada cierra el paso. Avanza cuando el grupo esté listo."
+
+msgid "Warden"
+msgstr "Guardián"
+
+msgid "Templar"
+msgstr "Templario"
+
+msgid "Mender"
+msgstr "Sanadora"
+
+msgid "Blade"
+msgstr "Espada"
+
+msgid "Pyre"
+msgstr "Pira"
+
+msgid "Ranger"
+msgstr "Montaraz"
+
+msgid "tank"
+msgstr "tanque"
+
+msgid "healer"
+msgstr "curación"
+
+msgid "damage"
+msgstr "daño"
+
+msgid "Shield Wall"
+msgstr "Muro de escudos"
+
+msgid "Takes much less damage for a while."
+msgstr "Recibe mucho menos daño durante un rato."
+
+msgid "Lay on Hands"
+msgstr "Imposición de manos"
+
+msgid "Heals the whole party a little."
+msgstr "Cura un poco a todo el grupo."
+
+msgid "Renewal"
+msgstr "Renovación"
+
+msgid "Heals the whole party."
+msgstr "Cura a todo el grupo."
+
+msgid "Kick"
+msgstr "Patada"
+
+msgid "Stops the target's cast."
+msgstr "Corta el hechizo del objetivo."
+
+msgid "Combustion"
+msgstr "Combustión"
+
+msgid "Deals double damage for a while."
+msgstr "Hace el doble de daño durante un rato."
+
+msgid "Counter Shot"
+msgstr "Contradisparo"
+
+msgid "Crypt Rat"
+msgstr "Rata de cripta"
+
+msgid "Skeleton"
+msgstr "Esqueleto"
+
+msgid "Bone Archer"
+msgstr "Arquero de hueso"
+
+msgid "Volley"
+msgstr "Descarga"
+
+msgid "Cultist"
+msgstr "Sectario"
+
+msgid "Shadow Bolt"
+msgstr "Rayo de sombra"
+
+msgid "Crypt Brute"
+msgstr "Bruto de cripta"
+
+msgid "Crush"
+msgstr "Aplastar"
+
+msgid "Bone Warden"
+msgstr "Guardián de hueso"
+
+msgid "Bone Storm"
+msgstr "Tormenta de huesos"
+
+msgid "High Cultist"
+msgstr "Gran sectario"
+
+msgid "Dark Ritual"
+msgstr "Ritual oscuro"
+
+msgid "Crypt Lord"
+msgstr "Señor de la cripta"
+
+msgid "Reap"
+msgstr "Siega"
+
+msgid "Ember Imp"
+msgstr "Diablillo de ascuas"
+
+msgid "Firebolt"
+msgstr "Rayo de fuego"
+
+msgid "Forge Hand"
+msgstr "Peón de forja"
+
+msgid "Slag Golem"
+msgstr "Gólem de escoria"
+
+msgid "Slam"
+msgstr "Mazazo"
+
+msgid "Forge Master"
+msgstr "Maestro de forja"
+
+msgid "Molten Wave"
+msgstr "Ola fundida"
+
+msgid "The Crucible"
+msgstr "El Crisol"
+
+msgid "Overflow"
+msgstr "Desbordamiento"
+
+msgid "Sunken Crypt"
+msgstr "Cripta hundida"
+
+msgid "Flooded Hall"
+msgstr "Sala inundada"
+
+msgid "Skeleton Patrol"
+msgstr "Patrulla de esqueletos"
+
+msgid "Rat Nest"
+msgstr "Nido de ratas"
+
+msgid "Hall Guard"
+msgstr "Guardia de la sala"
+
+msgid "Ossuary"
+msgstr "Osario"
+
+msgid "Chanters"
+msgstr "Salmodiantes"
+
+msgid "Brute and Rats"
+msgstr "Bruto y ratas"
+
+msgid "Inner Circle"
+msgstr "Círculo interior"
+
+msgid "Lord's Vault"
+msgstr "Cámara del señor"
+
+msgid "Vault Door"
+msgstr "Puerta de la cámara"
+
+msgid "Honor Guard"
+msgstr "Guardia de honor"
+
+msgid "Ember Foundry"
+msgstr "Fundición de ascuas"
+
+msgid "Smelting Floor"
+msgstr "Nave de fundición"
+
+msgid "Imp Swarm"
+msgstr "Enjambre de diablillos"
+
+msgid "Day Shift"
+msgstr "Turno de día"
+
+msgid "The Heart"
+msgstr "El Corazón"
+
+msgid "Night Shift"
+msgstr "Turno de noche"
+
+msgid "Twin Golems"
+msgstr "Gólems gemelos"
+
+msgid "Fortified"
+msgstr "Fortificada"
+
+msgid "Enemies that are not bosses have more health and hit harder."
+msgstr "Los enemigos que no son jefes tienen más vida y pegan más fuerte."
+
+msgid "Bursting"
+msgstr "Explosiva"
+
+msgid "Each enemy that dies hurts the whole party."
+msgstr "Cada enemigo que muere daña a todo el grupo."
+
+msgid "Tyrannical"
+msgstr "Tiránica"
+
+msgid "Bosses have more health and hit harder."
+msgstr "Los jefes tienen más vida y pegan más fuerte."
+
+msgid "Bolstering"
+msgstr "Enardecida"
+
+msgid "Each enemy that dies makes the others in the fight hit harder."
+msgstr "Cada enemigo que muere hace que los demás del combate peguen más fuerte."
+
+msgid "Field Rations"
+msgstr "Raciones de campaña"
+
+msgid "The party recovers twice as fast between fights."
+msgstr "El grupo se recupera el doble de rápido entre combates."
+
+msgid "Sharpened Blades"
+msgstr "Hojas afiladas"
+
+msgid "Heroes deal 10% more damage."
+msgstr "Los héroes hacen un 10% más de daño."
+
+msgid "Blessed Bandages"
+msgstr "Vendas benditas"
+
+msgid "Healing is 15% stronger."
+msgstr "Las curas son un 15% más fuertes."
+
+msgid "Thick Plate"
+msgstr "Coraza gruesa"
+
+msgid "Heroes take 10% less damage."
+msgstr "Los héroes reciben un 10% menos de daño."
+
+msgid "Vigor"
+msgstr "Vigor recio"
+
+msgid "Heroes have 10% more health."
+msgstr "Los héroes tienen un 10% más de vida."
+
+msgid "Battle Drills"
+msgstr "Instrucción de combate"
+
+msgid "Abilities are ready 15% sooner."
+msgstr "Las habilidades están listas un 15% antes."

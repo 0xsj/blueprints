@@ -1,0 +1,168 @@
+{
+  "scenario": {
+    "radius": 3,
+    "towns": 4,
+    "season_ticks": 240,
+    "ignition_ticks": [5, 40, 75, 110, 150, 190, 225],
+    "start_budget": 20,
+    "crews": 2,
+    "crew_travel": 2,
+    "event_interval": 30,
+    "lose_towns": 2,
+    "firebreak_cost": 8,
+    "drop_cost": 6,
+    "drop_cooldown": 12
+  },
+  "stats": {
+    "growth": 0.05,
+    "crew_power": 0.08,
+    "spread": 0.1,
+    "burn_rate": 3.0,
+    "income": 0.4,
+    "firebreak": 0.2,
+    "drop_power": 0.5,
+    "wind_bonus": 1.0
+  },
+  "terrains": [
+    {
+      "id": "town",
+      "name": "Town",
+      "town": true,
+      "fuel": 60,
+      "flammability": 0.8,
+      "value": 30,
+      "color": "#d9c9a0"
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "fuel": 90,
+      "flammability": 1.4,
+      "value": 6,
+      "weight": 5,
+      "color": "#3f7d4e"
+    },
+    {
+      "id": "grassland",
+      "name": "Grassland",
+      "fuel": 35,
+      "flammability": 1.1,
+      "value": 3,
+      "weight": 4,
+      "color": "#a9c96b"
+    },
+    {
+      "id": "farmland",
+      "name": "Farmland",
+      "fuel": 45,
+      "flammability": 0.7,
+      "value": 8,
+      "weight": 3,
+      "color": "#e0b84c"
+    },
+    {
+      "id": "lake",
+      "name": "Lake",
+      "fuel": 0,
+      "flammability": 0,
+      "value": 2,
+      "weight": 2,
+      "color": "#5fb4dc"
+    },
+    {
+      "id": "ridge",
+      "name": "Ridge",
+      "fuel": 20,
+      "flammability": 0.3,
+      "value": 1,
+      "weight": 2,
+      "color": "#9a9ea6"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "second_shift",
+      "name": "Second shift",
+      "description": "One more crew.",
+      "cost": 18,
+      "modifiers": [{ "stat": "crews", "op": "add", "value": 1 }]
+    },
+    {
+      "id": "third_shift",
+      "name": "Third shift",
+      "description": "Another crew.",
+      "cost": 30,
+      "requires": ["second_shift"],
+      "modifiers": [{ "stat": "crews", "op": "add", "value": 1 }]
+    },
+    {
+      "id": "better_tools",
+      "name": "Better tools",
+      "description": "Crews work 40% faster.",
+      "cost": 14,
+      "modifiers": [{ "stat": "crew_power", "op": "scale", "value": 0.4 }]
+    },
+    {
+      "id": "bulldozers",
+      "name": "Bulldozers",
+      "description": "Firebreaks cost half as much and hold twice as well.",
+      "cost": 16,
+      "modifiers": [
+        { "stat": "firebreak_cost", "op": "multiply", "value": 0.5 },
+        { "stat": "firebreak", "op": "multiply", "value": 0.5 }
+      ]
+    },
+    {
+      "id": "larger_tanks",
+      "name": "Larger tanks",
+      "description": "Water drops cool a fire 50% more.",
+      "cost": 12,
+      "modifiers": [{ "stat": "drop_power", "op": "scale", "value": 0.5 }]
+    },
+    {
+      "id": "regional_funding",
+      "name": "Regional funding",
+      "description": "Budget arrives 60% faster.",
+      "cost": 20,
+      "modifiers": [{ "stat": "income", "op": "scale", "value": 0.6 }]
+    }
+  ],
+  "events": [
+    {
+      "id": "heatwave",
+      "text": "A heatwave is drying everything out.",
+      "weight": 3,
+      "modifiers": [
+        { "stat": "growth", "op": "multiply", "value": 1.6, "ticks": 20 },
+        { "stat": "spread", "op": "multiply", "value": 1.5, "ticks": 20 }
+      ]
+    },
+    {
+      "id": "rain",
+      "text": "Rain is slowing the fires.",
+      "weight": 2,
+      "modifiers": [
+        { "stat": "growth", "op": "multiply", "value": 0.4, "ticks": 12 },
+        { "stat": "spread", "op": "multiply", "value": 0.3, "ticks": 12 }
+      ]
+    },
+    {
+      "id": "wind_shift",
+      "text": "The wind has changed direction.",
+      "weight": 3,
+      "wind_shift": true
+    },
+    {
+      "id": "strong_wind",
+      "text": "Strong winds are driving the fires.",
+      "weight": 2,
+      "modifiers": [{ "stat": "wind_bonus", "op": "add", "value": 1.0, "ticks": 15 }]
+    },
+    {
+      "id": "relief_funds",
+      "text": "Relief funds have arrived.",
+      "weight": 1,
+      "modifiers": [{ "stat": "income", "op": "add", "value": 1.5, "ticks": 10 }]
+    }
+  ]
+}

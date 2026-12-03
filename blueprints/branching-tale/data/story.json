@@ -1,0 +1,107 @@
+{
+  "title": "Signal fire",
+  "start": "dusk",
+  "stats": [
+    {"id": "fuel", "name": "Fuel", "start": 0, "least": 0, "most": 5},
+    {"id": "trust", "name": "Trust", "start": 0, "least": -2, "most": 3, "shown": false}
+  ],
+  "passages": [
+    {"id": "dusk", "scene": "cottage", "mood": "golden", "cast": ["maren"],
+     "text": "The glass has been falling all afternoon. Maren, the keeper, stands at the cottage door watching the sea. 'The Wren went out at noon,' she says. 'She is not back.' The first gusts are already pulling at the thatch.",
+     "choices": [
+       {"text": "Ask what needs doing.", "to": "orders", "do": [{"stat": "trust", "add": 1}]},
+       {"text": "Go down to the shore to look for the boat.", "to": "shore"}
+     ]},
+    {"id": "orders", "scene": "cottage", "mood": "golden", "cast": ["maren"],
+     "text": "'Wood for the signal fire, and plenty of it,' Maren says. 'The oil ran out last winter and nobody sent more. And stay off the old tower. A light there points ships onto the reef.' She presses a ring of keys into your hand.",
+     "choices": [
+       {"text": "Fetch wood from the shed.", "to": "shed", "do": [{"stat": "fuel", "add": 1}]},
+       {"text": "Ask about the reef.", "to": "reef_talk", "do": [{"set_flag": "knows_reef"}, {"stat": "trust", "add": 1}]}
+     ]},
+    {"id": "reef_talk", "scene": "cottage", "mood": "golden", "cast": ["maren"],
+     "text": "'Two fingers of rock, east of the old tower,' she says, drawing in the ash with a stick. 'A light on the north headland brings a boat in between them. A light anywhere else brings her onto them.' She looks at you a moment longer than she needs to.",
+     "choices": [
+       {"text": "Fetch wood from the shed.", "to": "shed", "do": [{"stat": "fuel", "add": 1}]}
+     ]},
+    {"id": "shore", "scene": "shore", "mood": "dusk", "cast": ["tobias"],
+     "text": "The tide is going out fast. No sail, no hull, only a tangle of net at the waterline, and beside it a man, face down, one hand still closed on an oar.",
+     "choices": [
+       {"text": "Turn him over and help him.", "to": "stranger", "do": [{"set_flag": "helped"}]},
+       {"text": "Run back for Maren.", "to": "orders"}
+     ]},
+    {"id": "stranger", "scene": "shore", "mood": "dusk", "cast": ["tobias"],
+     "text": "He coughs up seawater and a name: Tobias. His skiff went over off the point, he says. He has seen the Wren, dismasted, drifting, a lantern in her bows. 'She will steer for the first light she sees,' he says. 'Any light.'",
+     "choices": [
+       {"text": "Bring him up to the cottage.", "to": "cottage_three", "do": [{"stat": "trust", "add": -1}]},
+       {"text": "Tell him to rest here, and go for wood.", "to": "shed", "do": [{"stat": "fuel", "add": 1}]}
+     ]},
+    {"id": "cottage_three", "scene": "cottage", "mood": "dusk", "cast": ["maren", "tobias"],
+     "text": "Maren looks at Tobias the way she looks at weather. 'Wreckers used to wash ashore half drowned too,' she says, but she puts the kettle on. To you, quietly: 'Wood. The north headland. Nowhere else.'",
+     "choices": [
+       {"text": "Fetch wood from the shed.", "to": "shed", "do": [{"stat": "fuel", "add": 1}]},
+       {"text": "Ask her what she means.", "to": "reef_talk", "do": [{"set_flag": "knows_reef"}]}
+     ]},
+    {"id": "shed", "scene": "cottage", "mood": "dusk",
+     "text": "The woodshed is half empty. You load the barrow with what is dry. Rain has started, thin and sideways. There is time for one more thing before dark.",
+     "choices": [
+       {"text": "Load a second barrow.", "to": "climb", "do": [{"stat": "fuel", "add": 1}]},
+       {"text": "Try the old radio in the loft.", "to": "radio"},
+       {"text": "Go back for the line from the stranger's skiff.", "to": "skiff", "if": [{"flag": "helped"}]}
+     ]},
+    {"id": "radio", "scene": "cottage", "mood": "night",
+     "text": "The set hums, crackles, and for a moment a voice comes through the storm: 'Wren. No mast. We see no light.' Then the valve dies. They are out there, and they are looking.",
+     "choices": [
+       {"text": "Take the barrow up to the headland.", "to": "climb"}
+     ]},
+    {"id": "skiff", "scene": "shore", "mood": "night", "cast": ["tobias"],
+     "text": "The skiff lies on her side above the tide line, sound enough. Tobias helps you right her. 'She would carry two off this rock,' he says, not quite looking at you. 'Before it gets worse.'",
+     "choices": [
+       {"text": "Leave with him now.", "to": "away"},
+       {"text": "Take the line and go up to the headland.", "to": "climb", "do": [{"set_flag": "has_line"}]}
+     ]},
+    {"id": "climb", "scene": "headland", "mood": "night",
+     "text": "The path forks where the island narrows. North, the bare headland, a hard push into the wind. East, the old tower, close and sheltered, its lamp room still glazed.",
+     "choices": [
+       {"text": "Push on to the north headland.", "to": "headland"},
+       {"text": "Go to the old tower.", "to": "tower"}
+     ]},
+    {"id": "tower", "scene": "tower", "mood": "night",
+     "text": "Inside the tower it is almost quiet. The great lamp is still there under its dust sheet. A fire lit here would be seen for miles, and you would be dry.",
+     "choices": [
+       {"text": "Remember the reef, and turn back for the headland.", "to": "headland", "if": [{"flag": "knows_reef"}], "do": [{"stat": "fuel", "add": -1}]},
+       {"text": "Light the fire here.", "to": "wrong_light"},
+       {"text": "Search the lamp room.", "to": "lamp_room"}
+     ]},
+    {"id": "lamp_room", "scene": "tower", "mood": "night",
+     "text": "In a locker under the lamp you find a stoppered can, heavy, sloshing. Lamp oil, years old but sweet. Somebody hid it and never came back for it.",
+     "choices": [
+       {"text": "Carry it to the north headland.", "to": "headland", "do": [{"stat": "fuel", "add": 2}]},
+       {"text": "Light the lamp here with it.", "to": "wrong_light"}
+     ]},
+    {"id": "headland", "scene": "headland", "mood": "storm",
+     "text": "The headland is all wind. You wedge the barrow between two rocks and build the fire the way Maren builds hers: small, then larger. Out in the dark, low on the water, a spark that might be a lantern.",
+     "choices": [
+       {"text": "Light it and keep it fed.", "to": "vigil", "if": [{"stat": "fuel", "at_least": 2}]},
+       {"text": "Light it with what you have.", "to": "dark_coast", "if": [{"stat": "fuel", "at_most": 1}]}
+     ]},
+    {"id": "vigil", "scene": "headland", "mood": "storm",
+     "text": "The fire catches and holds. The lantern turns towards it. She is coming in, slowly, crabwise, with no mast to steady her, and the gap between the rocks is narrow.",
+     "choices": [
+       {"text": "Stay and feed the fire until she is in.", "to": "keeper", "if": [{"stat": "trust", "at_least": 2}]},
+       {"text": "Stay and feed the fire until she is in.", "to": "safe_harbour", "if": [{"stat": "trust", "at_most": 1}]},
+       {"text": "Go down to the rocks with the line.", "to": "line", "if": [{"flag": "has_line"}]}
+     ]},
+    {"id": "away", "scene": "shore", "mood": "night", "cast": ["tobias"], "ending": "Two in a skiff",
+     "text": "You do not look back until the island is a shape and then nothing. Tobias rows well. Nobody lights a fire on the north headland that night."},
+    {"id": "wrong_light", "scene": "tower", "mood": "storm", "ending": "The wrong light",
+     "text": "The flame leaps up behind the old glass, bright as a promise. Out on the water the lantern swings towards it at once. You hear the reef take her before you see it."},
+    {"id": "dark_coast", "scene": "headland", "mood": "storm", "ending": "Dark coast",
+     "text": "The fire burns bright, then low, then it is a handful of embers the rain puts out. The lantern drifts on past the island, and you watch it until you cannot."},
+    {"id": "safe_harbour", "scene": "shore", "mood": "golden", "cast": ["maren"], "ending": "Safe harbour",
+     "text": "She grounds on the shingle below the headland at first light, and four people climb out of her on their own legs. Maren counts them twice. She says nothing to you, but she wheels the barrow home herself."},
+    {"id": "keeper", "scene": "headland", "mood": "golden", "cast": ["maren"], "ending": "Keeper",
+     "text": "She grounds on the shingle at first light, all hands alive. Maren finds you asleep by the ashes. When you wake, the ring of keys is still in your pocket, and she does not ask for it back."},
+    {"id": "line", "scene": "shore", "mood": "storm", "cast": ["tobias"], "ending": "Hand over hand",
+     "text": "Your line reaches her on the third throw. They haul themselves in hand over hand through the surf, while the fire burns down untended above you. Nobody on that boat will ever let you buy your own drink."}
+  ]
+}

@@ -1,0 +1,50 @@
+# Spanish for the text in this addon. Written as an example of how an addon
+# carries its own translations; have a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "New game"
+msgstr "Nueva partida"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Paused"
+msgstr "En pausa"
+
+msgid "Resume"
+msgstr "Reanudar"
+
+msgid "Main menu"
+msgstr "Menú principal"
+
+msgid "Done"
+msgstr "Listo"
+
+msgid "Play again"
+msgstr "Jugar otra vez"
+
+msgid "Start new game"
+msgstr "Empezar partida nueva"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "This game has no settings yet."
+msgstr "Este juego aún no tiene ajustes."
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Automatic"
+msgstr "Automático"

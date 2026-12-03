@@ -1,0 +1,136 @@
+{
+  "economy": {"refund": 0.7, "wave_bonus": 20, "three_star_lives": 0.8, "two_star_lives": 0.4},
+  "towers": [
+    {"id": "arrow", "name": "Arrow tower", "color": "#b97a3c",
+     "description": "Quick shots at one enemy.",
+     "levels": [
+       {"cost": 50, "range": 2.6, "damage": 8, "cooldown": 0.5},
+       {"cost": 40, "range": 2.6, "damage": 13, "cooldown": 0.5},
+       {"cost": 70, "range": 3.0, "damage": 20, "cooldown": 0.45}
+     ]},
+    {"id": "cannon", "name": "Cannon", "color": "#4d5661",
+     "description": "Slow shots that hurt everything near where they land.",
+     "levels": [
+       {"cost": 90, "range": 2.2, "damage": 18, "cooldown": 1.4, "splash": 1.0},
+       {"cost": 70, "range": 2.2, "damage": 28, "cooldown": 1.4, "splash": 1.0},
+       {"cost": 110, "range": 2.5, "damage": 42, "cooldown": 1.3, "splash": 1.3}
+     ]},
+    {"id": "frost", "name": "Frost tower", "color": "#3a86d9",
+     "description": "Hurts little, but slows what it hits.",
+     "levels": [
+       {"cost": 70, "range": 2.0, "damage": 2, "cooldown": 1.0, "slow": 0.5, "slow_seconds": 1.5},
+       {"cost": 50, "range": 2.4, "damage": 3, "cooldown": 1.0, "slow": 0.4, "slow_seconds": 1.5},
+       {"cost": 80, "range": 2.4, "damage": 5, "cooldown": 0.8, "slow": 0.3, "slow_seconds": 2.0}
+     ]}
+  ],
+  "enemies": [
+    {"id": "runner", "name": "Runner", "health": 22, "speed": 2.2, "bounty": 5, "size": 0.3, "color": "#f2c230"},
+    {"id": "grunt", "name": "Grunt", "health": 45, "speed": 1.3, "bounty": 7, "size": 0.4, "color": "#7fb069"},
+    {"id": "brute", "name": "Brute", "health": 160, "speed": 0.8, "bounty": 15, "lives": 2, "size": 0.55, "color": "#d1495b"},
+    {"id": "boss", "name": "Warlord", "health": 900, "speed": 0.6, "bounty": 60, "lives": 5, "size": 0.75, "color": "#6d597a"}
+  ],
+  "levels": [
+    {"id": "bend", "name": "The bend", "gold": 150, "lives": 20,
+     "rows": [
+       "..............",
+       "S#####........",
+       ".....#...xx...",
+       ".....#........",
+       ".....#........",
+       ".....########E",
+       "..x...........",
+       ".............."
+     ],
+     "waves": [
+       [{"enemy": "grunt", "count": 6, "gap": 1.2}],
+       [{"enemy": "grunt", "count": 8, "gap": 1.0}, {"enemy": "runner", "count": 4, "gap": 0.6, "delay": 6}],
+       [{"enemy": "runner", "count": 10, "gap": 0.5}, {"enemy": "grunt", "count": 6, "gap": 1.0, "delay": 3}],
+       [{"enemy": "brute", "count": 2, "gap": 3.0}, {"enemy": "grunt", "count": 10, "gap": 0.8, "delay": 2}],
+       [{"enemy": "grunt", "count": 12, "gap": 0.7}, {"enemy": "runner", "count": 8, "gap": 0.4, "delay": 5}, {"enemy": "brute", "count": 2, "gap": 2.5, "delay": 8}],
+       [{"enemy": "brute", "count": 4, "gap": 2.0}, {"enemy": "grunt", "count": 12, "gap": 0.6, "delay": 3}]
+     ]},
+    {"id": "zigzag", "name": "Back and forth", "gold": 140, "lives": 20,
+     "rows": [
+       "..............",
+       "...#####......",
+       ".x.#...#...##E",
+       "...#...#.x.#..",
+       "...#.x.#...#..",
+       "...#...#...#..",
+       "S###...#####..",
+       ".............."
+     ],
+     "waves": [
+       [{"enemy": "grunt", "count": 8, "gap": 1.1}],
+       [{"enemy": "runner", "count": 10, "gap": 0.5}, {"enemy": "grunt", "count": 6, "gap": 1.0, "delay": 4}],
+       [{"enemy": "grunt", "count": 12, "gap": 0.8}, {"enemy": "brute", "count": 1, "gap": 1.0, "delay": 6}],
+       [{"enemy": "brute", "count": 3, "gap": 2.5}, {"enemy": "runner", "count": 10, "gap": 0.4, "delay": 4}],
+       [{"enemy": "grunt", "count": 16, "gap": 0.6}, {"enemy": "brute", "count": 2, "gap": 3.0, "delay": 5}],
+       [{"enemy": "runner", "count": 16, "gap": 0.35}, {"enemy": "brute", "count": 4, "gap": 2.0, "delay": 4}],
+       [{"enemy": "boss", "count": 1, "gap": 1.0}, {"enemy": "grunt", "count": 14, "gap": 0.7, "delay": 4}]
+     ]},
+    {"id": "long", "name": "The long way", "gold": 150, "lives": 20,
+     "rows": [
+       "...........x..",
+       ".....#####....",
+       ".....#...#..#E",
+       "S##..#...#..#.",
+       "..#..#.x.#..#.",
+       "..#..#...####.",
+       "..####........",
+       "x............."
+     ],
+     "waves": [
+       [{"enemy": "grunt", "count": 10, "gap": 1.0}],
+       [{"enemy": "runner", "count": 12, "gap": 0.45}, {"enemy": "grunt", "count": 8, "gap": 0.9, "delay": 4}],
+       [{"enemy": "brute", "count": 3, "gap": 2.5}, {"enemy": "grunt", "count": 10, "gap": 0.8, "delay": 2}],
+       [{"enemy": "grunt", "count": 18, "gap": 0.55}, {"enemy": "runner", "count": 10, "gap": 0.4, "delay": 6}],
+       [{"enemy": "brute", "count": 5, "gap": 2.0}, {"enemy": "runner", "count": 12, "gap": 0.4, "delay": 5}],
+       [{"enemy": "grunt", "count": 20, "gap": 0.5, "tough": 1.3}, {"enemy": "brute", "count": 3, "gap": 2.5, "delay": 6}],
+       [{"enemy": "boss", "count": 1, "gap": 1.0}, {"enemy": "brute", "count": 4, "gap": 2.5, "delay": 5}, {"enemy": "runner", "count": 14, "gap": 0.4, "delay": 8}],
+       [{"enemy": "boss", "count": 2, "gap": 8.0}, {"enemy": "grunt", "count": 20, "gap": 0.5, "delay": 3, "tough": 1.4}]
+     ]},
+    {"id": "spiral", "name": "Spiral", "gold": 150, "lives": 20,
+     "rows": [
+       "S############.",
+       ".....x......#.",
+       "............#.",
+       "..#######E..#.",
+       "..#.........#.",
+       "..#...x.....#.",
+       "..###########.",
+       ".............x"
+     ],
+     "waves": [
+       [{"enemy": "grunt", "count": 10, "gap": 0.9}],
+       [{"enemy": "runner", "count": 14, "gap": 0.4}, {"enemy": "grunt", "count": 8, "gap": 0.9, "delay": 4}],
+       [{"enemy": "brute", "count": 4, "gap": 2.2}, {"enemy": "grunt", "count": 10, "gap": 0.7, "delay": 3}],
+       [{"enemy": "grunt", "count": 20, "gap": 0.5, "tough": 1.2}, {"enemy": "runner", "count": 12, "gap": 0.35, "delay": 6}],
+       [{"enemy": "brute", "count": 6, "gap": 1.8}, {"enemy": "runner", "count": 14, "gap": 0.35, "delay": 5}],
+       [{"enemy": "boss", "count": 1, "gap": 1.0}, {"enemy": "grunt", "count": 18, "gap": 0.5, "delay": 3, "tough": 1.4}],
+       [{"enemy": "brute", "count": 8, "gap": 1.6, "tough": 1.3}, {"enemy": "runner", "count": 20, "gap": 0.3, "delay": 6}],
+       [{"enemy": "boss", "count": 2, "gap": 7.0}, {"enemy": "brute", "count": 6, "gap": 2.0, "delay": 4, "tough": 1.3}, {"enemy": "grunt", "count": 20, "gap": 0.45, "delay": 8, "tough": 1.5}]
+     ]},
+    {"id": "gauntlet", "name": "The gauntlet", "gold": 200, "lives": 15,
+     "rows": [
+       "..............",
+       "..............",
+       "..............",
+       "...x.....x....",
+       "S############E",
+       "....x.x....x..",
+       "..............",
+       ".............."
+     ],
+     "waves": [
+       [{"enemy": "grunt", "count": 10, "gap": 0.9}],
+       [{"enemy": "runner", "count": 14, "gap": 0.4}],
+       [{"enemy": "brute", "count": 3, "gap": 2.0}, {"enemy": "grunt", "count": 10, "gap": 0.7, "delay": 2}],
+       [{"enemy": "grunt", "count": 18, "gap": 0.5, "tough": 1.3}, {"enemy": "runner", "count": 10, "gap": 0.35, "delay": 5}],
+       [{"enemy": "brute", "count": 6, "gap": 1.6, "tough": 1.2}],
+       [{"enemy": "boss", "count": 1, "gap": 1.0}, {"enemy": "runner", "count": 18, "gap": 0.3, "delay": 4}],
+       [{"enemy": "brute", "count": 8, "gap": 1.4, "tough": 1.4}, {"enemy": "grunt", "count": 20, "gap": 0.4, "delay": 5, "tough": 1.5}],
+       [{"enemy": "boss", "count": 2, "gap": 6.0, "tough": 1.2}, {"enemy": "brute", "count": 6, "gap": 1.6, "delay": 3, "tough": 1.4}]
+     ]}
+  ]
+}

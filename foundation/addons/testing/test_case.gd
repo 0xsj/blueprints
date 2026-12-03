@@ -23,15 +23,9 @@ func check_eq(actual: Variant, expected: Variant, label: String = "") -> void:
 	if typeof(actual) == typeof(expected) and actual == expected:
 		return
 	var prefix := "" if label.is_empty() else label + ": "
-	_failures.append(
-		"%sexpected %s (%s), got %s (%s)" % [
-			prefix,
-			var_to_str(expected),
-			type_string(typeof(expected)),
-			var_to_str(actual),
-			type_string(typeof(actual)),
-		]
-	)
+	var wanted := "%s (%s)" % [var_to_str(expected), type_string(typeof(expected))]
+	var got := "%s (%s)" % [var_to_str(actual), type_string(typeof(actual))]
+	_failures.append("%sexpected %s, got %s" % [prefix, wanted, got])
 
 
 func check_near(

@@ -1,0 +1,23 @@
+{
+  "car": {"max_speed": 32, "acceleration": 11, "braking": 28, "turn_rate": 1.6, "corner_drag": 5,
+          "grass_speed": 0.4, "grass_drag": 30, "radius": 1.3, "countdown": 3},
+  "rivals": [
+    {"id": "amber", "name": "Amber", "pace": 0.85, "color": "#f2a13a"},
+    {"id": "jade", "name": "Jade", "pace": 0.9, "color": "#39c7a5"},
+    {"id": "violet", "name": "Violet", "pace": 0.95, "color": "#8e6fd8"}
+  ],
+  "tracks": [
+    {"id": "oval", "name": "The oval", "laps": 3, "width": 12,
+     "rivals": ["violet", "jade", "amber"],
+     "points": [[-60, -28], [60, -28], [88, 0], [60, 28], [-60, 28], [-88, 0]]},
+    {"id": "bean", "name": "The bean", "laps": 3, "width": 11,
+     "rivals": ["violet", "jade", "amber"],
+     "points": [[-70, -20], [-20, -36], [30, -16], [70, -30], [88, 5], [42, 30], [0, 10], [-40, 36], [-86, 12]]},
+    {"id": "hairpins", "name": "Hairpins", "laps": 3, "width": 11,
+     "rivals": ["violet", "jade", "amber"],
+     "points": [[-80, -40], [70, -40], [92, -20], [70, 0], [-10, 0], [-28, 16], [-10, 32], [70, 32], [92, 52], [70, 72], [-80, 72], [-102, 50], [-102, -18]]},
+    {"id": "twister", "name": "The twister", "laps": 3, "width": 10,
+     "rivals": ["violet", "jade", "amber"],
+     "points": [[-90, 0], [-60, -36], [-20, -10], [20, -42], [60, -16], [96, -36], [112, 10], [70, 36], [30, 14], [-10, 46], [-50, 20], [-86, 46], [-112, 26]]}
+  ]
+}

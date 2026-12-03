@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "set": "crisis-map-models",
+  "description": "Low-poly scenery for each kind of region, burned ground and a crew vehicle.",
+  "origin": "Made in this repository by a Blender script. No outside models or textures.",
+  "licence": "Same as this repository.",
+  "source": "assets/source/crisis-map/build_models.py, using assets/source/lowpoly.py",
+  "tool": "Blender 4.5.4 LTS, glTF binary export",
+  "rebuild": "make models",
+  "output": "blueprints/crisis-map/art/models",
+  "files": [
+    "town.glb",
+    "forest.glb",
+    "grassland.glb",
+    "farmland.glb",
+    "ridge.glb",
+    "lake.glb",
+    "burned.glb",
+    "crew.glb"
+  ]
+}

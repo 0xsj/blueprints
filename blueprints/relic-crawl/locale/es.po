@@ -1,0 +1,211 @@
+# Spanish for relic crawl. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping. A thing's rarity is not made
+# to agree with its kind here ("Hoja Raro"); a shipped game would want that.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Attack"
+msgstr "Atacar"
+
+msgid "Bag"
+msgstr "Bolsa"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Wear"
+msgstr "Usar"
+
+msgid "Sell  ·  %d"
+msgstr "Vender  ·  %d"
+
+msgid "Better"
+msgstr "Mejor"
+
+msgid "Worse"
+msgstr "Peor"
+
+msgid "The same"
+msgstr "Igual"
+
+msgid "nothing"
+msgstr "nada"
+
+msgid "Weapon"
+msgstr "Arma"
+
+msgid "Armour"
+msgstr "Armadura"
+
+msgid "Charm"
+msgstr "Amuleto"
+
+msgid "+%d damage"
+msgstr "+%d de daño"
+
+msgid "+%d life"
+msgstr "+%d de vida"
+
+msgid "+%d armour"
+msgstr "+%d de armadura"
+
+msgid "+%d%% crit"
+msgstr "+%d%% de crítico"
+
+msgid "+%d%% haste"
+msgstr "+%d%% de rapidez"
+
+msgid "+%d life a hit"
+msgstr "+%d de vida por golpe"
+
+msgid "+%d%% speed"
+msgstr "+%d%% de velocidad"
+
+msgid "-%d%% cooldown"
+msgstr "-%d%% de espera"
+
+msgid "{rarity} {base}"
+msgstr "{base} {rarity}"
+
+msgid "Floor %d  ·  %s"
+msgstr "Piso %d  ·  %s"
+
+msgid "Level %d  ·  Gold: %d"
+msgstr "Nivel %d  ·  Oro: %d"
+
+msgid "Potion: %d"
+msgstr "Poción: %d"
+
+msgid "Bag: %d"
+msgstr "Bolsa: %d"
+
+msgid "Gold: %d"
+msgstr "Oro: %d"
+
+msgid "There is nothing in the bag."
+msgstr "No hay nada en la bolsa."
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Start again with a new hero? The one you have will be lost."
+msgstr "¿Empezar de nuevo con otro héroe? Perderás el que tienes."
+
+msgid "Drag on the left of the screen to walk."
+msgstr "Arrastra en la izquierda de la pantalla para andar."
+
+msgid "Hold Attack to strike what is near. The other pads are skills."
+msgstr "Mantén Atacar para golpear lo que esté cerca. Los otros botones son habilidades."
+
+msgid "You found something. Open the bag to wear it."
+msgstr "Has encontrado algo. Abre la bolsa para usarlo."
+
+msgid "The bag is full"
+msgstr "La bolsa está llena"
+
+msgid "Level %d"
+msgstr "Nivel %d"
+
+msgid "The way down is open"
+msgstr "La bajada está abierta"
+
+msgid "You fell"
+msgstr "Has caído"
+
+msgid "The floor will be as you first found it. Everything you carry is kept."
+msgstr "El piso estará como lo encontraste. Conservas todo lo que llevas."
+
+msgid "Try again"
+msgstr "Reintentar"
+
+msgid "Time %d:%02d"
+msgstr "Tiempo %d:%02d"
+
+msgid "Felled: %d  ·  Gold found: %d"
+msgstr "Abatidos: %d  ·  Oro hallado: %d"
+
+msgid "Things found: %d"
+msgstr "Objetos hallados: %d"
+
+msgid "That was the last floor. The dungeon begins again, deeper."
+msgstr "Ese era el último piso. La mazmorra empieza de nuevo, más profunda."
+
+msgid "The dungeon is cleared"
+msgstr "Mazmorra superada"
+
+msgid "Floor cleared"
+msgstr "Piso superado"
+
+msgid "Go down"
+msgstr "Bajar"
+
+msgid "Deepest floor"
+msgstr "Piso más profundo"
+
+msgid "Whirl"
+msgstr "Torbellino"
+
+msgid "Dash"
+msgstr "Embestida"
+
+msgid "Tunnel rat"
+msgstr "Rata de túnel"
+
+msgid "Husk"
+msgstr "Cascarón"
+
+msgid "Spitter"
+msgstr "Escupidor"
+
+msgid "Brute"
+msgstr "Bruto"
+
+msgid "Warden"
+msgstr "Guardián"
+
+msgid "The cellars"
+msgstr "Las bodegas"
+
+msgid "The crypt"
+msgstr "La cripta"
+
+msgid "The cisterns"
+msgstr "Las cisternas"
+
+msgid "The old forge"
+msgstr "La vieja forja"
+
+msgid "The vault"
+msgstr "La cámara"
+
+msgid "Blade"
+msgstr "Hoja"
+
+msgid "Maul"
+msgstr "Mazo"
+
+msgid "Jerkin"
+msgstr "Jubón"
+
+msgid "Mail"
+msgstr "Cota"
+
+msgid "Ring"
+msgstr "Anillo"
+
+msgid "Token"
+msgstr "Talismán"
+
+msgid "Plain"
+msgstr "Simple"
+
+msgid "Fine"
+msgstr "Fino"
+
+msgid "Rare"
+msgstr "Raro"

@@ -1,0 +1,15 @@
+{
+  "board": {"columns": 7, "rows": 5},
+  "energy": {"most": 40, "seconds": 30, "spawn_cost": 1, "refill_cost": 40, "refill_energy": 10,
+             "level_energy": 15},
+  "spawning": {"second_tier_chance": 0.18, "third_tier_chance": 0.02},
+  "orders": {"slots": 3, "two_item_chance": 0.35, "least_tier": 2, "tiers_above_level": 2, "most_tier": 6,
+             "coins": 1, "xp": 1},
+  "levels": {"xp_first": 12, "xp_step": 14, "most": 12},
+  "chains": [
+    {"id": "garden", "name": "Seed box", "color": "#5fae57", "level": 1,
+     "items": ["Seed", "Sprout", "Sapling", "Bush", "Flower", "Bouquet", "Tree", "Orchard"]},
+    {"id": "bakery", "name": "Flour sack", "color": "#e0a458", "level": 3,
+     "items": ["Flour", "Dough", "Roll", "Loaf", "Pie", "Cake", "Tiered cake", "Feast"]}
+  ]
+}

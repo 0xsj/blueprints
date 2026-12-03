@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "set": "board-heroes-models",
+  "description": "Low-poly buildings, playing pieces, space markers, a tree and a die for the board game.",
+  "origin": "Made in this repository by a Blender script. No outside models or textures.",
+  "licence": "Same as this repository.",
+  "source": "assets/source/board-heroes/build_models.py, using assets/source/lowpoly.py",
+  "tool": "Blender 4.5.4 LTS, glTF binary export",
+  "rebuild": "make models",
+  "output": "blueprints/board-heroes/art/models",
+  "files": [
+    "stake.glb",
+    "building_1.glb",
+    "building_2.glb",
+    "building_3.glb",
+    "piece.glb",
+    "piece_merchant.glb",
+    "piece_courier.glb",
+    "piece_landlord.glb",
+    "piece_guardian.glb",
+    "space_start.glb",
+    "space_event.glb",
+    "space_rest.glb",
+    "space_tax.glb",
+    "tree.glb",
+    "die.glb"
+  ]
+}

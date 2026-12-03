@@ -57,9 +57,17 @@ def closure(wanted: list[str], addons: dict[str, dict]) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="report only")
+    parser.add_argument("--paths", action="store_true", help="print project paths and exit")
+    parser.add_argument("--blueprints", action="store_true", help="print blueprint ids and exit")
     args = parser.parse_args()
 
     addons, projects, problems = load_registry()
+    if args.blueprints:
+        print(" ".join(p["id"] for p in projects if p.get("kind") == "blueprint"))
+        return 0
+    if args.paths:
+        print(" ".join(project["path"] for project in projects))
+        return 0
     changed: list[str] = []
 
     for project in projects:

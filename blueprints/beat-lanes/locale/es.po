@@ -1,0 +1,99 @@
+# Spanish for beat lanes. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Score: %d"
+msgstr "Puntos: %d"
+
+msgid "Run: %d  ·  x%d"
+msgstr "Racha: %d  ·  x%d"
+
+msgid "Ready"
+msgstr "Listo"
+
+msgid "Perfect"
+msgstr "Perfecto"
+
+msgid "Good"
+msgstr "Bien"
+
+msgid "Missed"
+msgstr "Fallo"
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Start again from the first song? The stars you have won will be lost."
+msgstr "¿Empezar de nuevo desde la primera canción? Perderás las estrellas que has ganado."
+
+msgid "Tap a lane as its note reaches the line. Any height will do."
+msgstr "Toca un carril cuando su nota llegue a la línea. Vale a cualquier altura."
+
+msgid "Out of time"
+msgstr "Fuera de compás"
+
+msgid "Got through it"
+msgstr "Superada"
+
+msgid "Well played"
+msgstr "Bien tocada"
+
+msgid "Spot on"
+msgstr "Clavada"
+
+msgid "In time: %d%%  ·  Score: %d"
+msgstr "A tiempo: %d%%  ·  Puntos: %d"
+
+msgid "Perfect %d  ·  Good %d  ·  Missed %d"
+msgstr "Perfectas %d  ·  Bien %d  ·  Fallos %d"
+
+msgid "Longest run: %d"
+msgstr "Racha más larga: %d"
+
+msgid "Half the notes in time wins a star."
+msgstr "Con la mitad de las notas a tiempo se gana una estrella."
+
+msgid "That was the last song."
+msgstr "Esa era la última canción."
+
+msgid "First steps"
+msgstr "Primeros pasos"
+
+msgid "Side to side"
+msgstr "De lado a lado"
+
+msgid "Both hands"
+msgstr "A dos manos"
+
+msgid "Held"
+msgstr "Mantenida"
+
+msgid "Let go"
+msgstr "Soltada"
+
+msgid "Songs"
+msgstr "Canciones"
+
+msgid "Next song"
+msgstr "Siguiente canción"
+
+msgid "Tap timing"
+msgstr "Ritmo del toque"
+
+msgid "Held to the end: %d of %d"
+msgstr "Mantenidas hasta el final: %d de %d"
+
+msgid "Taps came %d ms late: see Tap timing in Settings."
+msgstr "Toques %d ms tarde: mira Ritmo del toque en Ajustes."
+
+msgid "Taps came %d ms early: see Tap timing in Settings."
+msgstr "Toques %d ms pronto: mira Ritmo del toque en Ajustes."
+
+msgid "Hold on"
+msgstr "Aguanta"

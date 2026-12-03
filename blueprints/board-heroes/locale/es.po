@@ -1,0 +1,288 @@
+# Spanish for the board game. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Round %d of %d"
+msgstr "Ronda %d de %d"
+
+msgid "%s  ·  costs %d"
+msgstr "%s  ·  cuesta %d"
+
+msgid "For sale. Rent %d."
+msgstr "En venta. Alquiler %d."
+
+msgid "%s owns it, level %d of %d. Rent %d."
+msgstr "Es de %s, nivel %d de %d. Alquiler %d."
+
+msgid "whole district"
+msgstr "distrito completo"
+
+msgid "Pay %d to the bank."
+msgstr "Paga %d al banco."
+
+msgid "Something happens: money, a move, or a bonus for a few turns."
+msgstr "Pasa algo: dinero, un movimiento o una ventaja durante unos turnos."
+
+msgid "Collect %d each time you pass."
+msgstr "Cobra %d cada vez que pasas."
+
+msgid "Nothing happens here."
+msgstr "Aquí no pasa nada."
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Choose your hero"
+msgstr "Elige tu héroe"
+
+msgid "Opponents"
+msgstr "Rivales"
+
+msgid "Start"
+msgstr "Empezar"
+
+msgid "%s (you)"
+msgstr "%s (tú)"
+
+msgid "out"
+msgstr "fuera"
+
+msgid "safe"
+msgstr "salvo"
+
+msgid "The game is over."
+msgstr "La partida ha terminado."
+
+msgid "%s is playing…"
+msgstr "%s está jugando…"
+
+msgid "Buy %s? Rent %d."
+msgstr "¿Comprar %s? Alquiler %d."
+
+msgid "Buy  %d"
+msgstr "Comprar  %d"
+
+msgid "Upgrade %s? Its base rent goes up by %d."
+msgstr "¿Mejorar %s? Su alquiler base sube %d."
+
+msgid "Upgrade  %d"
+msgstr "Mejorar  %d"
+
+msgid "Pass"
+msgstr "Pasar"
+
+msgid "Your turn, %s. %s: %s"
+msgstr "Tu turno, %s. %s: %s"
+
+msgid "%s in %d"
+msgstr "%s en %d"
+
+msgid "Roll"
+msgstr "Tirar"
+
+msgid "%s uses %s."
+msgstr "%s usa %s."
+
+msgid "%s buys %s."
+msgstr "%s compra %s."
+
+msgid "%s upgrades %s."
+msgstr "%s mejora %s."
+
+msgid "%s collects %d."
+msgstr "%s cobra %d."
+
+msgid "%s cannot afford %s."
+msgstr "%s no puede pagar %s."
+
+msgid "%s pays %d at %s."
+msgstr "%s paga %d en %s."
+
+msgid "%s pays no rent at %s."
+msgstr "%s no paga alquiler en %s."
+
+msgid "%s pays %s %d for %s."
+msgstr "%s paga a %s %d por %s."
+
+msgid "%s sells %s for %d."
+msgstr "%s vende %s por %d."
+
+msgid "%s is out of the game."
+msgstr "%s queda fuera de la partida."
+
+msgid "%s wins."
+msgstr "Gana %s."
+
+msgid "You win"
+msgstr "Has ganado"
+
+msgid "%s wins"
+msgstr "Gana %s"
+
+msgid "Out!"
+msgstr "¡Fuera!"
+
+msgid "Start a new game? The current one will be lost."
+msgstr "¿Empezar una partida nueva? Se perderá la actual."
+
+msgid "Roll to move round the board."
+msgstr "Tira para avanzar por el tablero."
+
+msgid "Buy property and the others pay you rent when they land on it."
+msgstr "Compra propiedades y los demás te pagarán alquiler al caer en ellas."
+
+msgid "Your hero's power is ready. Use it instead of waiting for luck."
+msgstr "El poder de tu héroe está listo. Úsalo en vez de esperar a la suerte."
+
+msgid "Docks"
+msgstr "Muelles"
+
+msgid "Old Town"
+msgstr "Casco viejo"
+
+msgid "Market"
+msgstr "Mercado"
+
+msgid "Gardens"
+msgstr "Jardines"
+
+msgid "Heights"
+msgstr "Altos"
+
+msgid "Town Gate"
+msgstr "Puerta de la villa"
+
+msgid "Net Loft"
+msgstr "Altillo de redes"
+
+msgid "Fish Stall"
+msgstr "Puesto de pescado"
+
+msgid "Notice Board"
+msgstr "Tablón de avisos"
+
+msgid "Boat Shed"
+msgstr "Cobertizo de botes"
+
+msgid "Cooper's Yard"
+msgstr "Patio del tonelero"
+
+msgid "Fountain"
+msgstr "Fuente"
+
+msgid "Clock House"
+msgstr "Casa del reloj"
+
+msgid "Guild Hall"
+msgstr "Casa del gremio"
+
+msgid "Spice Row"
+msgstr "Calle de las especias"
+
+msgid "Bridge Toll"
+msgstr "Peaje del puente"
+
+msgid "Bandstand"
+msgstr "Quiosco de música"
+
+msgid "Cloth Arcade"
+msgstr "Soportal de los paños"
+
+msgid "Corn Exchange"
+msgstr "Lonja del grano"
+
+msgid "Orchard Walk"
+msgstr "Paseo del huerto"
+
+msgid "Glasshouse"
+msgstr "Invernadero"
+
+msgid "Harbour Dues"
+msgstr "Tasas del puerto"
+
+msgid "Lily Pond"
+msgstr "Estanque de nenúfares"
+
+msgid "Bell Tower"
+msgstr "Campanario"
+
+msgid "Observatory"
+msgstr "Observatorio"
+
+msgid "Governor's House"
+msgstr "Casa del gobernador"
+
+msgid "Festival takings: collect 20."
+msgstr "Recaudación de la fiesta: cobra 20."
+
+msgid "Roof repairs: pay 15."
+msgstr "Arreglo del tejado: paga 15."
+
+msgid "A lift from a passing cart: move ahead 3."
+msgstr "Te lleva un carro que pasa: avanza 3."
+
+msgid "Road closed: go back 2."
+msgstr "Camino cortado: retrocede 2."
+
+msgid "Busy season: your rents are up by half for 3 turns."
+msgstr "Temporada alta: tus alquileres suben la mitad durante 3 turnos."
+
+msgid "Clearance: buying costs a quarter less for 2 turns."
+msgstr "Liquidación: comprar cuesta un cuarto menos durante 2 turnos."
+
+msgid "An old debt is repaid: collect 35."
+msgstr "Te devuelven una vieja deuda: cobra 35."
+
+msgid "Merchant"
+msgstr "Mercader"
+
+msgid "Buys property for 25% less."
+msgstr "Compra propiedades un 25% más baratas."
+
+msgid "Haggle"
+msgstr "Regateo"
+
+msgid "Pay half rent for 2 turns."
+msgstr "Paga medio alquiler durante 2 turnos."
+
+msgid "Courier"
+msgstr "Mensajero"
+
+msgid "Collects 12 more at the Town Gate."
+msgstr "Cobra 12 más en la Puerta de la villa."
+
+msgid "Shortcut"
+msgstr "Atajo"
+
+msgid "Instead of rolling, go to the next property nobody owns."
+msgstr "En vez de tirar, ve a la siguiente propiedad sin dueño."
+
+msgid "Landlord"
+msgstr "Casero"
+
+msgid "Collects 15% more rent."
+msgstr "Cobra un 15% más de alquiler."
+
+msgid "Collection Day"
+msgstr "Día de cobro"
+
+msgid "Take 4 from every other player."
+msgstr "Quita 4 a cada uno de los demás jugadores."
+
+msgid "Guardian"
+msgstr "Guardiana"
+
+msgid "Upgrades cost a quarter less."
+msgstr "Las mejoras cuestan un cuarto menos."
+
+msgid "Safe Passage"
+msgstr "Paso seguro"
+
+msgid "The next rent you owe is waived."
+msgstr "Se te perdona el próximo alquiler que debas."

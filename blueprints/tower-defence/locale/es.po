@@ -1,0 +1,123 @@
+# Spanish for tower defence. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Gold: %d"
+msgstr "Oro: %d"
+
+msgid "Lives: %d"
+msgstr "Vidas: %d"
+
+msgid "Wave %d of %d"
+msgstr "Oleada %d de %d"
+
+msgid "Start wave"
+msgstr "Lanzar oleada"
+
+msgid "Fast: on"
+msgstr "Rápido: sí"
+
+msgid "Fast: off"
+msgstr "Rápido: no"
+
+msgid "%s  ·  level %d of %d"
+msgstr "%s  ·  nivel %d de %d"
+
+msgid "Full"
+msgstr "Completo"
+
+msgid "Upgrade"
+msgstr "Mejorar"
+
+msgid "Sell"
+msgstr "Vender"
+
+msgid "Upgrade  ·  %d"
+msgstr "Mejorar  ·  %d"
+
+msgid "Sell  ·  %d"
+msgstr "Vender  ·  %d"
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Start again from the first level? The stars you have won will be lost."
+msgstr "¿Empezar de nuevo desde el primer nivel? Se perderán las estrellas que has ganado."
+
+msgid "Tap the grass beside the path to choose where a tower goes."
+msgstr "Toca la hierba junto al camino para elegir dónde va una torre."
+
+msgid "Pick a tower to build there."
+msgstr "Elige una torre para construirla ahí."
+
+msgid "Press Start wave when you are ready."
+msgstr "Pulsa Lanzar oleada cuando estés listo."
+
+msgid "Tap a tower to upgrade it or sell it."
+msgstr "Toca una torre para mejorarla o venderla."
+
+msgid "The keep fell"
+msgstr "Cayó la fortaleza"
+
+msgid "It fell to wave %d of %d."
+msgstr "Cayó en la oleada %d de %d."
+
+msgid "Level held"
+msgstr "Nivel defendido"
+
+msgid "%d of %d lives left."
+msgstr "Quedan %d de %d vidas."
+
+msgid "That was the last level."
+msgstr "Ese era el último nivel."
+
+msgid "Arrow tower"
+msgstr "Torre de flechas"
+
+msgid "Quick shots at one enemy."
+msgstr "Disparos rápidos a un solo enemigo."
+
+msgid "Cannon"
+msgstr "Cañón"
+
+msgid "Slow shots that hurt everything near where they land."
+msgstr "Disparos lentos que dañan todo lo que hay cerca de donde caen."
+
+msgid "Frost tower"
+msgstr "Torre de escarcha"
+
+msgid "Hurts little, but slows what it hits."
+msgstr "Hace poco daño, pero frena a quien alcanza."
+
+msgid "Runner"
+msgstr "Corredor"
+
+msgid "Grunt"
+msgstr "Soldado"
+
+msgid "Brute"
+msgstr "Bruto"
+
+msgid "Warlord"
+msgstr "Caudillo"
+
+msgid "The bend"
+msgstr "El recodo"
+
+msgid "The long way"
+msgstr "El camino largo"
+
+msgid "Spiral"
+msgstr "Espiral"
+
+msgid "The gauntlet"
+msgstr "El pasillo"
+
+msgid "Back and forth"
+msgstr "Ida y vuelta"

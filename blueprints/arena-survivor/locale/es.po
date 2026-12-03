@@ -1,0 +1,108 @@
+# Spanish for arena survivor. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Level %d"
+msgstr "Nivel %d"
+
+msgid "Stopped: %d"
+msgstr "Abatidos: %d"
+
+msgid "Level up"
+msgstr "Subes de nivel"
+
+msgid "%s  ·  level %d of %d"
+msgstr "%s  ·  nivel %d de %d"
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Longest run"
+msgstr "Partida más larga"
+
+msgid "Most stopped"
+msgstr "Más abatidos"
+
+msgid "Drag anywhere to move. Your weapons fire by themselves."
+msgstr "Arrastra el dedo para moverte. Tus armas disparan solas."
+
+msgid "Walk over the green gems. Enough of them gains a level."
+msgstr "Pasa por encima de las gemas verdes. Con suficientes subes de nivel."
+
+msgid "You lasted the whole %s."
+msgstr "Aguantaste los %s enteros."
+
+msgid "You lasted %s of %s."
+msgstr "Aguantaste %s de %s."
+
+msgid "Level %d, with %d stopped."
+msgstr "Nivel %d, con %d abatidos."
+
+msgid "Arena %d"
+msgstr "Arena número %d"
+
+msgid "You made it"
+msgstr "Lo lograste"
+
+msgid "Overrun"
+msgstr "Te arrollaron"
+
+msgid "Bolt"
+msgstr "Dardo"
+
+msgid "Fires at the nearest enemy."
+msgstr "Dispara al enemigo más cercano."
+
+msgid "Blades"
+msgstr "Cuchillas"
+
+msgid "Blades that circle you and cut what they touch."
+msgstr "Cuchillas que giran a tu alrededor y cortan lo que tocan."
+
+msgid "Pulse"
+msgstr "Pulso"
+
+msgid "A burst that hurts everything close to you."
+msgstr "Un estallido que daña todo lo que tienes cerca."
+
+msgid "Vigour"
+msgstr "Vigor"
+
+msgid "More health, and some back now."
+msgstr "Más salud, y recuperas algo ahora."
+
+msgid "Swift feet"
+msgstr "Pies ligeros"
+
+msgid "Move a little faster."
+msgstr "Te mueves un poco más rápido."
+
+msgid "Long reach"
+msgstr "Largo alcance"
+
+msgid "Pick gems up from further away."
+msgstr "Recoges gemas desde más lejos."
+
+msgid "Mend"
+msgstr "Curar"
+
+msgid "A third of your health back."
+msgstr "Recuperas un tercio de la salud."
+
+msgid "Crawler"
+msgstr "Reptador"
+
+msgid "Dasher"
+msgstr "Veloz"
+
+msgid "Hulk"
+msgstr "Mole"
+
+msgid "Titan"
+msgstr "Titán"

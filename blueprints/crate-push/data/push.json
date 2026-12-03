@@ -1,0 +1,127 @@
+{
+  "levels": [
+    {"id": "first", "name": "First push", "par": 4,
+     "solution": "RR",
+     "rows": [
+       "#######",
+       "#.....#",
+       "#.pc.x#",
+       "#.....#",
+       "#######"
+     ]},
+    {"id": "corner", "name": "Round the corner", "par": 8,
+     "solution": "DRURDD",
+     "rows": [
+       "#######",
+       "#p....#",
+       "#.c...#",
+       "#...#.#",
+       "#..x..#",
+       "#######"
+     ]},
+    {"id": "two", "name": "Two crates", "par": 14,
+     "solution": "ULURDDRRURD",
+     "rows": [
+       "########",
+       "#..x...#",
+       "#.c....#",
+       "#.p.c..#",
+       "#....x.#",
+       "########"
+     ]},
+    {"id": "tight", "name": "A tight fit", "par": 26,
+     "solution": "DRRRULRUULLDDLLUURURD",
+     "rows": [
+       "_####__",
+       "##..###",
+       "#.c...#",
+       "#.#x#.#",
+       "#.p.c.#",
+       "#..x..#",
+       "#######"
+     ]},
+    {"id": "ice", "name": "Ice", "par": 7,
+     "solution": "RRURD",
+     "rows": [
+       "#########",
+       "#.......#",
+       "#.pc~~~.#",
+       "#......x#",
+       "#.......#",
+       "#########"
+     ]},
+    {"id": "slippery", "name": "Slippery", "par": 21,
+     "solution": "RDDDLDRURURDDULDR",
+     "rows": [
+       "#########",
+       "#p......#",
+       "#.c~~~~.#",
+       "#..~~~~.#",
+       "#..~~c~.#",
+       "#..x..x.#",
+       "#########"
+     ]},
+    {"id": "gap", "name": "Mind the gap", "par": 20,
+     "solution": "DRURRDDLULURRRRR",
+     "rows": [
+       "##########",
+       "#....#...#",
+       "#p.c.o..x#",
+       "#.c..#...#",
+       "#....#...#",
+       "##########"
+     ]},
+    {"id": "crossing", "name": "The crossing", "par": 12,
+     "solution": "DRRRRDDLUU",
+     "rows": [
+       "##########",
+       "#p..#..x.#",
+       "#.c.~~~o.#",
+       "#.c.#..c.#",
+       "#...#....#",
+       "##########"
+     ]},
+    {"id": "three", "name": "Three of them", "par": 24,
+     "solution": "LURURRDRDLLULDLLULUR",
+     "rows": [
+       "#########",
+       "#..x.x..#",
+       "#.c.c.c.#",
+       "#...p...#",
+       "#...x...#",
+       "#########"
+     ]},
+    {"id": "storeroom", "name": "Storeroom", "par": 21,
+     "solution": "RRUULULDULLLDRURD",
+     "rows": [
+       "########",
+       "#......#",
+       "#.c..c.#",
+       "#.#xx#.#",
+       "#...p..#",
+       "########"
+     ]},
+    {"id": "pond", "name": "Frozen pond", "par": 20,
+     "solution": "DRRDRRLURRDLLDRR",
+     "rows": [
+       "##########",
+       "#p..~~~..#",
+       "#.c.~~~.x#",
+       "#...~c~..#",
+       "#.#.~~~.x#",
+       "#...~~~..#",
+       "##########"
+     ]},
+    {"id": "last", "name": "All together", "par": 30,
+     "solution": "DRRRDDLULURRRRRURDDULDDRU",
+     "rows": [
+       "###########",
+       "#p...#..x.#",
+       "#.c..o.~~.#",
+       "#..c.#.~c.#",
+       "#....#.~~x#",
+       "#....#....#",
+       "###########"
+     ]}
+  ]
+}

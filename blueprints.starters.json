@@ -16,6 +16,78 @@
       "layer": "foundation",
       "path": "foundation/addons/testing",
       "requires": []
+    },
+    {
+      "id": "camera",
+      "layer": "foundation",
+      "path": "foundation/addons/camera",
+      "requires": []
+    },
+    {
+      "id": "save",
+      "layer": "foundation",
+      "path": "foundation/addons/save",
+      "requires": ["kernel"]
+    },
+    {
+      "id": "ui",
+      "layer": "foundation",
+      "path": "foundation/addons/ui",
+      "requires": []
+    },
+    {
+      "id": "shell",
+      "layer": "foundation",
+      "path": "foundation/addons/shell",
+      "requires": ["kernel", "save", "ui"]
+    },
+    {
+      "id": "feel",
+      "layer": "foundation",
+      "path": "foundation/addons/feel",
+      "requires": ["kernel"]
+    },
+    {
+      "id": "look",
+      "layer": "foundation",
+      "path": "foundation/addons/look",
+      "requires": []
+    },
+    {
+      "id": "data",
+      "layer": "foundation",
+      "path": "foundation/addons/data",
+      "requires": ["kernel"]
+    },
+    {
+      "id": "modifiers",
+      "layer": "foundation",
+      "path": "foundation/addons/modifiers",
+      "requires": ["kernel"]
+    },
+    {
+      "id": "app",
+      "layer": "foundation",
+      "path": "foundation/addons/app",
+      "requires": ["kernel", "save", "ui", "shell", "feel", "look"]
+    },
+    {
+      "id": "analytics",
+      "layer": "module",
+      "path": "modules/addons/analytics",
+      "requires": ["app"]
+    },
+    {
+      "id": "store",
+      "layer": "module",
+      "path": "modules/addons/store",
+      "requires": ["app"]
+    },
+    {
+      "id": "levels",
+      "layer": "kit",
+      "path": "kits/addons/levels",
+      "requires": ["kernel", "data", "ui"]
     }
   ],
   "projects": [
@@ -23,7 +95,151 @@
       "id": "catalog",
       "kind": "catalog",
       "path": "catalog",
-      "addons": ["kernel", "testing"]
+      "addons": ["kernel", "data", "modifiers", "camera", "save", "ui", "shell", "feel", "look", "app", "analytics", "store", "testing"]
+    },
+    {
+      "id": "placement-builder",
+      "kind": "blueprint",
+      "path": "blueprints/placement-builder",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Placement Builder",
+      "summary": "Place buildings on a small island and score from what is nearby.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "crisis-map",
+      "kind": "blueprint",
+      "path": "blueprints/crisis-map",
+      "addons": ["kernel", "data", "modifiers", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Crisis Map",
+      "summary": "Hold back a fire season across a map of regions with crews, firebreaks and upgrades.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "board-heroes",
+      "kind": "blueprint",
+      "path": "blueprints/board-heroes",
+      "addons": ["kernel", "data", "modifiers", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Board Heroes",
+      "summary": "Race around a property board with heroes whose powers bend the rules.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "aquarium",
+      "kind": "blueprint",
+      "path": "blueprints/aquarium",
+      "addons": ["kernel", "data", "modifiers", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Aquarium",
+      "summary": "Look after tanks of sea creatures and grow an aquarium visitors love.",
+      "options": ["analytics", "store"]
+    },
+    {
+      "id": "dungeon-run",
+      "kind": "blueprint",
+      "path": "blueprints/dungeon-run",
+      "addons": ["kernel", "data", "modifiers", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Dungeon Run",
+      "summary": "Lead a party through a timed dungeon, pulling packs and stopping casts.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "lane-runner",
+      "kind": "blueprint",
+      "path": "blueprints/lane-runner",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Lane Runner",
+      "summary": "Run down an endless track, changing lanes, jumping and sliding past whatever comes.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "block-topple",
+      "kind": "blueprint",
+      "path": "blueprints/block-topple",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing", "levels"],
+      "name": "Block Topple",
+      "summary": "Throw balls to knock the gold blocks off a table, level by level, with the engine's physics.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "crate-push",
+      "kind": "blueprint",
+      "path": "blueprints/crate-push",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing", "levels"],
+      "name": "Crate Push",
+      "summary": "Push every crate onto its mark on a small board, level by level, over ice and across holes.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "tower-defence",
+      "kind": "blueprint",
+      "path": "blueprints/tower-defence",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing", "levels"],
+      "name": "Tower Defence",
+      "summary": "Build and upgrade towers beside a path to stop waves of enemies before they reach its end.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "arena-survivor",
+      "kind": "blueprint",
+      "path": "blueprints/arena-survivor",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Arena Survivor",
+      "summary": "Move through a swarm while your weapons fire by themselves, and pick what to improve with every level gained.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "deck-delve",
+      "kind": "blueprint",
+      "path": "blueprints/deck-delve",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Deck Delve",
+      "summary": "Fight through a run of card battles, adding a card after each win and resting where you can.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "circuit-racer",
+      "kind": "blueprint",
+      "path": "blueprints/circuit-racer",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing", "levels"],
+      "name": "Circuit Racer",
+      "summary": "Race three rivals round a circuit, steering by holding either side of the screen, and place to open the next track.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "merge-board",
+      "kind": "blueprint",
+      "path": "blueprints/merge-board",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Merge Board",
+      "summary": "Drag things onto their like to make the next one up, spend energy on new ones, and fill orders for coins.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "branching-tale",
+      "kind": "blueprint",
+      "path": "blueprints/branching-tale",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Branching Tale",
+      "summary": "Read a short story, choose what to do at each turn, and find its different endings.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "beat-lanes",
+      "kind": "blueprint",
+      "path": "blueprints/beat-lanes",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing", "levels"],
+      "name": "Beat Lanes",
+      "summary": "Tap each lane as its note reaches the line, in time with the song, for accuracy and a run of hits.",
+      "options": ["analytics"]
+    },
+    {
+      "id": "relic-crawl",
+      "kind": "blueprint",
+      "path": "blueprints/relic-crawl",
+      "addons": ["kernel", "data", "camera", "save", "ui", "shell", "feel", "look", "app", "testing"],
+      "name": "Relic Crawl",
+      "summary": "Fight through a dungeon floor by floor from above, with skills on cooldowns and gear that drops with random stats.",
+      "options": ["analytics"]
     }
   ]
 }

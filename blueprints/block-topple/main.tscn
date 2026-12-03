@@ -1,0 +1,33 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://game/topple_world.gd" id="2_view"]
+[ext_resource type="Script" path="res://game/hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://addons/shell/app_shell.gd" id="4_shell"]
+[ext_resource type="Script" path="res://addons/feel/feel.gd" id="5_feel"]
+[ext_resource type="Script" path="res://addons/look/lighting_rig.gd" id="6_lighting"]
+[ext_resource type="Script" path="res://addons/app/game_app.gd" id="7_app"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Camera" type="Camera3D" parent="."]
+fov = 42.0
+
+[node name="Lighting" type="Node3D" parent="."]
+script = ExtResource("6_lighting")
+
+[node name="World" type="Node3D" parent="."]
+script = ExtResource("2_view")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="Shell" type="CanvasLayer" parent="."]
+script = ExtResource("4_shell")
+
+[node name="Feel" type="Node" parent="."]
+script = ExtResource("5_feel")
+
+[node name="App" type="Node" parent="."]
+script = ExtResource("7_app")

@@ -12,9 +12,15 @@ on its own. No code is shared with those repositories.
 
 ## Current state
 
-The repository skeleton, the `kernel` and `testing` foundation addons, and a
-placeholder catalog exist. No blueprint, kit, generator or backend exists yet.
-[Readiness](docs/READINESS.md) tracks every piece.
+The foundation addons, a catalog that demonstrates them, the generator, one
+kit and fifteen blueprints, `placement-builder`, `crisis-map`,
+`board-heroes`, `aquarium`, `dungeon-run`, `lane-runner`, `block-topple`,
+`crate-push`, `tower-defence`, `arena-survivor`, `deck-delve`,
+`circuit-racer`, `merge-board`, `branching-tale` and `beat-lanes`, exist, all played with
+the phone held sideways. Generated copies of all fifteen have built and run on an Android emulator and, in one layout or
+another, an iOS simulator; none has run on a phone. No backend exists yet.
+[Readiness](docs/READINESS.md) tracks every piece and the [roadmap](docs/ROADMAP.md)
+lists what comes next.
 
 ## Layout
 
@@ -22,6 +28,7 @@ placeholder catalog exist. No blueprint, kit, generator or backend exists yet.
 blueprints/
   foundation/addons/   addons every blueprint uses
   kits/addons/         addons some blueprints share
+  modules/addons/      optional addons a generated game can ask for
   blueprints/          one complete Godot project per game archetype
   catalog/             Godot project that exercises every addon
   contracts/behavior/  what each addon and blueprint promises
@@ -37,15 +44,32 @@ blueprints/
 
 [Architecture](ARCHITECTURE.md) explains the layers and rules.
 
+## Generate a game
+
+```sh
+bin/blueprints list
+bin/blueprints init island-town --output ~/games
+```
+
+The new directory is an independent Godot project with its own README. See
+[the CLI guide](cli/README.md) for options.
+
 ## Requirements
 
-- Godot 4.7.2, the version in `.godot-version`. Commands refuse another
-  version unless `ALLOW_ENGINE_MISMATCH=1` is set.
+- Godot 4.7.2, the version in `.godot-version`, with its export templates.
+  Commands refuse another version unless `ALLOW_ENGINE_MISMATCH=1` is set.
 - Python 3.9 or newer for repository scripts.
-- Git LFS before committing any model, texture or audio file.
+- Node 24 or newer for the generator, and pnpm for its development tools.
+- gdtoolkit (`uv tool install gdtoolkit`) for `make lint` and `make format`.
+- Git LFS, enabled in the clone with `git lfs install --local`, before
+  committing any model, texture or audio file.
+- For Android exports: JDK 17, Android build-tools 36.1.0, platform 36 and
+  NDK 29.0.14206865, with both paths set in Godot's editor settings.
 
-Set `GODOT=/path/to/godot` if the editor is neither on `PATH` nor at
-`/Applications/Godot.app`.
+The commands look for Godot at `/Applications/Godot_<version>.app` first, so
+the pinned version can sit beside another install, then for `godot` on
+`PATH`, then `/Applications/Godot.app`. Set `GODOT=/path/to/godot` to
+override.
 
 ## Commands
 
@@ -54,6 +78,11 @@ make link     # create or repair addon links in registered projects
 make check    # check the registry, links and local tools
 make test     # run headless tests for the catalog
 make run      # open the catalog in a window
+make test PROJECT=blueprints/placement-builder
+make run PROJECT=blueprints/placement-builder
+make lint     # check GDScript formatting and lint rules
+make format   # rewrite GDScript in the standard format
+make ci       # all of the above, the generator's tests and a generated copy
 ```
 
 Addons have one source directory each. Registered projects reach them through

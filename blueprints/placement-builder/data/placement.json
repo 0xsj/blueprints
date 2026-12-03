@@ -1,0 +1,152 @@
+{
+  "map": { "width": 24, "height": 24 },
+  "thresholds": { "first": 14, "growth": 8 },
+  "starting_pack": "settlers",
+  "buildings": [
+    {
+      "id": "cottage",
+      "name": "Cottage",
+      "terrains": ["grass", "sand"],
+      "base": 2,
+      "radius": 2,
+      "color": "#c8553d",
+      "shape": "house",
+      "bonuses": [
+        { "kind": "building", "target": "cottage", "points": 1 },
+        { "kind": "building", "target": "well", "points": 3 },
+        { "kind": "building", "target": "market", "points": 2 },
+        { "kind": "building", "target": "sawmill", "points": -3 }
+      ]
+    },
+    {
+      "id": "well",
+      "name": "Well",
+      "terrains": ["grass"],
+      "base": 3,
+      "radius": 2,
+      "color": "#6c8ea4",
+      "shape": "well",
+      "bonuses": [
+        { "kind": "building", "target": "cottage", "points": 2 },
+        { "kind": "building", "target": "well", "points": -6 }
+      ]
+    },
+    {
+      "id": "farm",
+      "name": "Farm",
+      "terrains": ["grass"],
+      "base": 2,
+      "radius": 2,
+      "color": "#e0b84c",
+      "shape": "field",
+      "bonuses": [
+        { "kind": "building", "target": "farm", "points": 1 },
+        { "kind": "building", "target": "windmill", "points": 4 },
+        { "kind": "terrain", "target": "forest", "points": -1, "limit": 4 }
+      ]
+    },
+    {
+      "id": "windmill",
+      "name": "Windmill",
+      "terrains": ["grass", "rock"],
+      "base": 4,
+      "radius": 3,
+      "color": "#b5651d",
+      "shape": "mill",
+      "bonuses": [
+        { "kind": "building", "target": "farm", "points": 3 },
+        { "kind": "building", "target": "windmill", "points": -5 }
+      ]
+    },
+    {
+      "id": "sawmill",
+      "name": "Sawmill",
+      "terrains": ["grass"],
+      "base": 1,
+      "radius": 3,
+      "color": "#8a5a3c",
+      "shape": "shed",
+      "bonuses": [
+        { "kind": "terrain", "target": "forest", "points": 1, "limit": 10 },
+        { "kind": "building", "target": "sawmill", "points": -6 },
+        { "kind": "building", "target": "cottage", "points": -2 }
+      ]
+    },
+    {
+      "id": "fishing_hut",
+      "name": "Fishing hut",
+      "terrains": ["sand"],
+      "base": 2,
+      "radius": 2,
+      "color": "#3d7ea6",
+      "shape": "hut",
+      "bonuses": [
+        { "kind": "terrain", "target": "water", "points": 1, "limit": 7 },
+        { "kind": "building", "target": "fishing_hut", "points": -4 }
+      ]
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "terrains": ["grass", "sand"],
+      "base": 3,
+      "radius": 3,
+      "color": "#d98c2b",
+      "shape": "market",
+      "bonuses": [
+        { "kind": "building", "target": "cottage", "points": 2 },
+        { "kind": "building", "target": "farm", "points": 1 },
+        { "kind": "building", "target": "fishing_hut", "points": 3 },
+        { "kind": "building", "target": "market", "points": -10 }
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "name": "Lighthouse",
+      "terrains": ["rock", "sand"],
+      "base": 5,
+      "radius": 4,
+      "color": "#d94f4f",
+      "shape": "tower",
+      "bonuses": [
+        { "kind": "building", "target": "fishing_hut", "points": 3 },
+        { "kind": "building", "target": "lighthouse", "points": -15 }
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "id": "settlers",
+      "name": "Settlers",
+      "offered": false,
+      "contents": { "cottage": 4, "well": 1, "farm": 2 }
+    },
+    {
+      "id": "village",
+      "name": "Village",
+      "contents": { "cottage": 4, "well": 1 }
+    },
+    {
+      "id": "fields",
+      "name": "Fields",
+      "contents": { "farm": 4, "windmill": 1 }
+    },
+    {
+      "id": "timber",
+      "name": "Timber",
+      "contents": { "sawmill": 2, "cottage": 2 }
+    },
+    {
+      "id": "harbour",
+      "name": "Harbour",
+      "min_level": 1,
+      "contents": { "fishing_hut": 3, "lighthouse": 1 }
+    },
+    {
+      "id": "trade",
+      "name": "Trade",
+      "min_level": 2,
+      "contents": { "market": 1, "cottage": 3, "farm": 1 }
+    }
+  ]
+}

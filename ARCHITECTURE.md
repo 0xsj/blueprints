@@ -8,14 +8,19 @@ Everything else is implemented and checked by `make test`.
 | Layer | Location | May depend on |
 | --- | --- | --- |
 | Foundation | `foundation/addons/<id>` | `kernel` and other foundation addons |
-| Kit (planned) | `kits/addons/<id>` | foundation |
-| Blueprint (planned) | `blueprints/<id>` | foundation and kits |
+| Kit | `kits/addons/<id>` | foundation |
+| Module | `modules/addons/<id>` | foundation |
+| Blueprint | `blueprints/<id>` | foundation and kits |
 | Catalog | `catalog` | foundation and kits |
 
 Nothing depends on a blueprint or on the catalog. Each addon lists the addons
 it needs under `requires` in `blueprints.starters.json`.
 
 A foundation addon is something every blueprint uses. A kit is shared by some.
+A module is optional: a generated game has it only when asked for with
+`--with`, and nothing may depend on one. It joins a game through `GameApp`'s
+plugins, described in [the app contract](contracts/behavior/app.md), so no
+game code names it.
 A kit is created when a second blueprint needs the same thing, by extracting
 it from the first; it is not designed ahead of a real use.
 
@@ -44,6 +49,12 @@ This keeps rules runnable in headless tests, and reproducible:
 - Inputs from outside (player input, loaded data, saves) are checked at the
   boundary; invalid values are refused or replaced by a documented default.
 
+A game whose pieces are moved by the engine's physics, as block topple's
+are, keeps the same split: the physics is part of the scene, it reports
+what happened, and the rules decide what that means. Such a game is not
+reproducible to the last digit, and its tests wait for the physics with
+`SceneHarness.simulate`.
+
 ## Contracts and tests
 
 `contracts/behavior/<id>.md` states what an addon or blueprint promises. Tests
@@ -59,12 +70,11 @@ pinned in `.godot-version` and the registry.
 
 - **Data definitions:** scenarios, species, buildings and similar content as
   validated data files, not code.
-- **Modifiers:** one mechanism for powers, upgrades, bonuses and difficulty
-  modifiers.
 - **Saves:** versioned, with migration.
-- **Shell, UI, camera, feel, look:** the remaining foundation addons.
-- **Registry entries for blueprints:** each blueprint, its addons and the
-  optional modules it accepts; unregistered combinations are refused.
+- **UI components:** reusable panels and lists. Each blueprint still builds
+  its own HUD from the shared theme.
+- **Optional modules:** the registry lists each blueprint and its addons; the
+  optional modules a blueprint accepts are not modelled yet.
 - **Generator:** a TypeScript CLI that copies a registered blueprint and its
   addon closure into an independent project and sets its identity.
 - **Backend:** optional Rust services for leaderboards, cloud saves and online

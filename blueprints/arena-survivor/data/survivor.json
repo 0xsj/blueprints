@@ -1,0 +1,62 @@
+{
+  "run": {"arena_radius": 20, "seconds": 180, "most_enemies": 80, "spawn_distance": 13,
+          "tougher_a_minute": 0.4, "offers": 3},
+  "player": {"health": 100, "speed": 5, "radius": 0.4, "pickup_range": 1.6, "hurt_gap": 0.7,
+             "xp_first": 5, "xp_step": 3, "first_weapon": "bolt"},
+  "weapons": [
+    {"id": "bolt", "name": "Bolt", "kind": "bolt", "color": "#f2c230",
+     "description": "Fires at the nearest enemy.",
+     "levels": [
+       {"damage": 6, "cooldown": 0.7, "count": 1, "speed": 14},
+       {"damage": 8, "cooldown": 0.6, "count": 1, "speed": 14},
+       {"damage": 8, "cooldown": 0.6, "count": 2, "speed": 14},
+       {"damage": 12, "cooldown": 0.55, "count": 2, "speed": 15, "pierce": 1},
+       {"damage": 14, "cooldown": 0.5, "count": 3, "speed": 16, "pierce": 1}
+     ]},
+    {"id": "blades", "name": "Blades", "kind": "blades", "color": "#c7d0dc",
+     "description": "Blades that circle you and cut what they touch.",
+     "levels": [
+       {"damage": 5, "cooldown": 0.5, "count": 2, "radius": 2.2, "speed": 0.6},
+       {"damage": 5, "cooldown": 0.5, "count": 3, "radius": 2.2, "speed": 0.6},
+       {"damage": 8, "cooldown": 0.45, "count": 3, "radius": 2.4, "speed": 0.65},
+       {"damage": 8, "cooldown": 0.45, "count": 4, "radius": 2.6, "speed": 0.7},
+       {"damage": 12, "cooldown": 0.4, "count": 5, "radius": 2.8, "speed": 0.75}
+     ]},
+    {"id": "pulse", "name": "Pulse", "kind": "pulse", "color": "#3a86d9",
+     "description": "A burst that hurts everything close to you.",
+     "levels": [
+       {"damage": 10, "cooldown": 3.0, "radius": 3.0},
+       {"damage": 10, "cooldown": 2.8, "radius": 3.6},
+       {"damage": 16, "cooldown": 2.6, "radius": 3.6},
+       {"damage": 16, "cooldown": 2.4, "radius": 4.2},
+       {"damage": 26, "cooldown": 2.2, "radius": 4.4}
+     ]}
+  ],
+  "passives": [
+    {"id": "vigour", "name": "Vigour", "effect": "max_health", "amount": 20, "most": 5,
+     "description": "More health, and some back now."},
+    {"id": "swift", "name": "Swift feet", "effect": "speed", "amount": 0.08, "most": 5,
+     "description": "Move a little faster."},
+    {"id": "magnet", "name": "Long reach", "effect": "pickup", "amount": 0.4, "most": 4,
+     "description": "Pick gems up from further away."},
+    {"id": "mend", "name": "Mend", "effect": "heal", "amount": 0.3, "most": 99,
+     "description": "A third of your health back."}
+  ],
+  "enemies": [
+    {"id": "crawler", "name": "Crawler", "health": 10, "speed": 2.2, "damage": 8, "radius": 0.4, "xp": 1, "color": "#7fb069"},
+    {"id": "dasher", "name": "Dasher", "health": 6, "speed": 3.8, "damage": 6, "radius": 0.3, "xp": 1, "color": "#f2c230"},
+    {"id": "hulk", "name": "Hulk", "health": 60, "speed": 1.5, "damage": 18, "radius": 0.7, "xp": 5, "color": "#d1495b"},
+    {"id": "titan", "name": "Titan", "health": 600, "speed": 1.7, "damage": 30, "radius": 1.1, "xp": 40, "color": "#6d597a"}
+  ],
+  "phases": [
+    {"from": 0, "every": 1.6, "count": 1, "enemies": ["crawler"]},
+    {"from": 12, "every": 1.2, "count": 2, "enemies": ["crawler"]},
+    {"from": 30, "every": 1.0, "count": 3, "enemies": ["crawler", "crawler", "crawler", "dasher"]},
+    {"from": 75, "every": 0.9, "count": 4, "enemies": ["crawler", "crawler", "dasher", "dasher", "hulk"]},
+    {"from": 120, "every": 0.8, "count": 5, "enemies": ["crawler", "dasher", "dasher", "hulk"]}
+  ],
+  "bosses": [
+    {"at": 90, "enemy": "titan"},
+    {"at": 150, "enemy": "titan"}
+  ]
+}

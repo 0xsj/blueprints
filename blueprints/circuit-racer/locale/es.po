@@ -1,0 +1,81 @@
+# Spanish for circuit racer. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Lap %d of %d"
+msgstr "Vuelta %d de %d"
+
+msgid "Place %d of %d"
+msgstr "Puesto %d de %d"
+
+msgid "Go!"
+msgstr "¡Ya!"
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Start again from the first track? The stars you have won will be lost."
+msgstr "¿Empezar de nuevo desde el primer circuito? Se perderán las estrellas que has ganado."
+
+msgid "Hold the left or right side of the screen to steer."
+msgstr "Mantén pulsado el lado izquierdo o derecho de la pantalla para girar."
+
+msgid "Hold both sides at once to brake for a sharp bend."
+msgstr "Mantén pulsados los dos lados a la vez para frenar en una curva cerrada."
+
+msgid "First place"
+msgstr "Primer puesto"
+
+msgid "Second place"
+msgstr "Segundo puesto"
+
+msgid "Third place"
+msgstr "Tercer puesto"
+
+msgid "Fourth place"
+msgstr "Cuarto puesto"
+
+msgid "Not finished"
+msgstr "Sin terminar"
+
+msgid "The others were home before you."
+msgstr "Los demás llegaron antes que tú."
+
+msgid "Time %s"
+msgstr "Tiempo %s"
+
+msgid "Best lap %s"
+msgstr "Mejor vuelta %s"
+
+msgid "The first three win stars."
+msgstr "Los tres primeros ganan estrellas."
+
+msgid "That was the last track."
+msgstr "Ese era el último circuito."
+
+msgid "Amber"
+msgstr "Ámbar"
+
+msgid "Jade"
+msgstr "Jade verde"
+
+msgid "Violet"
+msgstr "Violeta"
+
+msgid "The oval"
+msgstr "El óvalo"
+
+msgid "The bean"
+msgstr "La alubia"
+
+msgid "Hairpins"
+msgstr "Horquillas"
+
+msgid "The twister"
+msgstr "El retorcido"

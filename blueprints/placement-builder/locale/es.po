@@ -1,0 +1,168 @@
+# Spanish for the island builder. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Score %d"
+msgstr "Puntos %d"
+
+msgid "Next pack at %d"
+msgstr "Siguiente lote a los %d"
+
+msgid "Choose a building below"
+msgstr "Elige un edificio abajo"
+
+msgid "Tap the island to try a spot"
+msgstr "Toca la isla para probar un sitio"
+
+msgid "%+d points"
+msgstr "%+d puntos"
+
+msgid "Can't build here"
+msgstr "Aquí no se puede construir"
+
+msgid "Choose a pack"
+msgstr "Elige un lote"
+
+msgid "You reached %d points."
+msgstr "Has llegado a %d puntos."
+
+msgid "Something went wrong"
+msgstr "Algo ha salido mal"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Build"
+msgstr "Construir"
+
+msgid "Start a new island? Your current island will be lost."
+msgstr "¿Empezar una isla nueva? Perderás la isla actual."
+
+msgid "Your saved island could not be loaded."
+msgstr "No se pudo cargar tu isla guardada."
+
+msgid "Progress could not be saved."
+msgstr "No se pudo guardar el progreso."
+
+msgid "Final score %d"
+msgstr "Puntuación final %d"
+
+msgid "%d buildings placed"
+msgstr "%d edificios construidos"
+
+msgid "Island %d"
+msgstr "Isla %d"
+
+msgid "Island complete"
+msgstr "Isla terminada"
+
+msgid "Choose a building from your hand."
+msgstr "Elige un edificio de tu mano."
+
+msgid "Tap the island to try a spot. A building scores by what stands near it."
+msgstr "Toca la isla para probar un sitio. Un edificio puntúa según lo que tiene cerca."
+
+msgid "Happy with the score? Press Build."
+msgstr "¿Te convence la puntuación? Pulsa Construir."
+
+msgid "There is no pack to choose right now."
+msgstr "Ahora no hay ningún lote que elegir."
+
+msgid "That pack is not on offer."
+msgstr "Ese lote no está disponible."
+
+msgid "Nothing can be placed right now."
+msgstr "Ahora no se puede colocar nada."
+
+msgid "There is no such building."
+msgstr "Ese edificio no existe."
+
+msgid "You have none of those left."
+msgstr "No te queda ninguno de esos."
+
+msgid "That is off the map."
+msgstr "Eso está fuera del mapa."
+
+msgid "Something is already built there."
+msgstr "Ahí ya hay algo construido."
+
+msgid "%s cannot stand on %s."
+msgstr "%s no puede estar sobre %s."
+
+msgid "Cottage"
+msgstr "Cabaña"
+
+msgid "Well"
+msgstr "Pozo"
+
+msgid "Farm"
+msgstr "Granja"
+
+msgid "Windmill"
+msgstr "Molino"
+
+msgid "Sawmill"
+msgstr "Aserradero"
+
+msgid "Fishing hut"
+msgstr "Cabaña de pesca"
+
+msgid "Market"
+msgstr "Mercado"
+
+msgid "Lighthouse"
+msgstr "Faro"
+
+msgid "Settlers"
+msgstr "Colonos"
+
+msgid "Village"
+msgstr "Aldea"
+
+msgid "Fields"
+msgstr "Campos"
+
+msgid "Timber"
+msgstr "Madera"
+
+msgid "Harbour"
+msgstr "Puerto"
+
+msgid "Trade"
+msgstr "Comercio"
+
+msgid "Water"
+msgstr "Agua"
+
+msgid "Sand"
+msgstr "Arena"
+
+msgid "Grass"
+msgstr "Hierba"
+
+msgid "Forest"
+msgstr "Bosque"
+
+msgid "Rock"
+msgstr "Roca"
+
+msgid "water"
+msgstr "agua"
+
+msgid "sand"
+msgstr "arena"
+
+msgid "grass"
+msgstr "hierba"
+
+msgid "forest"
+msgstr "bosque"
+
+msgid "rock"
+msgstr "roca"

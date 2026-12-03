@@ -1,0 +1,96 @@
+# Spanish for block topple. This file is what makes the game offer
+# Spanish; add fr.po beside it to offer French. Written as an example: have
+# a native speaker read it before shipping.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Balls: %d"
+msgstr "Bolas: %d"
+
+msgid "Gold left: %d"
+msgstr "Oro restante: %d"
+
+msgid "Start again"
+msgstr "Empezar de nuevo"
+
+msgid "Levels"
+msgstr "Niveles"
+
+msgid "Something went wrong"
+msgstr "Algo ha fallado"
+
+msgid "Start again from the first level? The stars you have won will be lost."
+msgstr "¿Empezar de nuevo desde el primer nivel? Se perderán las estrellas que has ganado."
+
+msgid "Drag down to pull back, aim to either side, and let go to throw."
+msgstr "Arrastra hacia abajo para tensar, apunta a un lado u otro y suelta para lanzar."
+
+msgid "Knock every gold block off the table."
+msgstr "Tira de la mesa todos los bloques dorados."
+
+msgid "Blue blocks have to stay on the table."
+msgstr "Los bloques azules tienen que quedarse en la mesa."
+
+msgid "A blue block fell"
+msgstr "Se cayó un bloque azul"
+
+msgid "Out of balls"
+msgstr "Sin bolas"
+
+msgid "%d gold left on the table."
+msgstr "Quedan %d dorados en la mesa."
+
+msgid "Cleared with %s."
+msgstr "Superado con %s."
+
+msgid "Three stars takes %s."
+msgstr "Para tres estrellas hace falta %s."
+
+msgid "That was the last level."
+msgstr "Ese era el último nivel."
+
+msgid "1 ball"
+msgstr "1 bola"
+
+msgid "%d balls"
+msgstr "%d bolas"
+
+msgid "First throw"
+msgstr "Primer lanzamiento"
+
+msgid "A pair"
+msgstr "Una pareja"
+
+msgid "Behind the wall"
+msgstr "Tras el muro"
+
+msgid "Tower"
+msgstr "Torre"
+
+msgid "Mind the blue"
+msgstr "Cuidado con el azul"
+
+msgid "Stone steps"
+msgstr "Escalones de piedra"
+
+msgid "Bridge"
+msgstr "Puente"
+
+msgid "Between two blues"
+msgstr "Entre dos azules"
+
+msgid "Pyramid"
+msgstr "Pirámide"
+
+msgid "Dominoes"
+msgstr "Dominó"
+
+msgid "House"
+msgstr "Casa"
+
+msgid "Three towers"
+msgstr "Tres torres"

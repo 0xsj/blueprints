@@ -1,0 +1,5 @@
+# Expected failures are returned as values, so guard clauses with early returns
+# are the house style; the default limit of 6 is too tight for them.
+max-returns: 10
+# A test file has one method per behaviour, so it outgrows the default of 20.
+max-public-methods: 40

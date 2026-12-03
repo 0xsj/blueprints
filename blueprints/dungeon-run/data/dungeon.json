@@ -1,0 +1,636 @@
+{
+  "rules": {
+    "max_level": 20,
+    "party_size": 4,
+    "death_penalty": 10,
+    "wipe_penalty": 20,
+    "travel_ticks": 10,
+    "regen": 0.05,
+    "revive_health": 0.4,
+    "level_health_step": 0.06,
+    "level_damage_step": 0.05,
+    "two_chest": 0.8,
+    "three_chest": 0.6,
+    "valor_per_level": 10,
+    "champion_chance": 0.15,
+    "champion_health": 1.5,
+    "champion_damage": 1.25,
+    "champion_forces": 2
+  },
+  "party": [
+    "warden",
+    "mender",
+    "blade",
+    "pyre"
+  ],
+  "heroes": [
+    {
+      "id": "warden",
+      "name": "Warden",
+      "role": "tank",
+      "color": "#4f79c2",
+      "health": 3000,
+      "damage": 40,
+      "armor": 0.45,
+      "cleave": 0.3,
+      "ability": {
+        "name": "Shield Wall",
+        "description": "Takes much less damage for a while.",
+        "kind": "shield",
+        "value": 0.4,
+        "ticks": 16,
+        "cooldown": 60
+      }
+    },
+    {
+      "id": "templar",
+      "name": "Templar",
+      "role": "tank",
+      "color": "#d9b44a",
+      "health": 2600,
+      "damage": 50,
+      "armor": 0.5,
+      "cleave": 0.3,
+      "ability": {
+        "name": "Lay on Hands",
+        "description": "Heals the whole party a little.",
+        "kind": "heal",
+        "value": 0.25,
+        "cooldown": 60
+      }
+    },
+    {
+      "id": "mender",
+      "name": "Mender",
+      "role": "healer",
+      "color": "#4fae7a",
+      "health": 1600,
+      "damage": 15,
+      "healing": 70,
+      "ability": {
+        "name": "Renewal",
+        "description": "Heals the whole party.",
+        "kind": "heal",
+        "value": 0.35,
+        "cooldown": 50
+      }
+    },
+    {
+      "id": "blade",
+      "name": "Blade",
+      "role": "damage",
+      "color": "#c8553d",
+      "health": 1800,
+      "damage": 110,
+      "cleave": 0.15,
+      "ability": {
+        "name": "Kick",
+        "description": "Stops the target's cast.",
+        "kind": "interrupt",
+        "cooldown": 16
+      }
+    },
+    {
+      "id": "pyre",
+      "name": "Pyre",
+      "role": "damage",
+      "color": "#e8822a",
+      "health": 1500,
+      "damage": 90,
+      "cleave": 0.5,
+      "ability": {
+        "name": "Combustion",
+        "description": "Deals double damage for a while.",
+        "kind": "burst",
+        "value": 2.0,
+        "ticks": 14,
+        "cooldown": 70
+      }
+    },
+    {
+      "id": "ranger",
+      "name": "Ranger",
+      "role": "damage",
+      "color": "#7a9a3c",
+      "health": 1600,
+      "damage": 95,
+      "cleave": 0.25,
+      "ability": {
+        "name": "Counter Shot",
+        "description": "Stops the target's cast.",
+        "kind": "interrupt",
+        "cooldown": 20
+      }
+    }
+  ],
+  "enemies": [
+    {
+      "id": "rat",
+      "name": "Crypt Rat",
+      "color": "#8a7a6a",
+      "health": 900,
+      "damage": 12,
+      "count": 1
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "color": "#d9d4c4",
+      "health": 2600,
+      "damage": 30,
+      "count": 4
+    },
+    {
+      "id": "archer",
+      "name": "Bone Archer",
+      "color": "#b9b29a",
+      "health": 1800,
+      "damage": 20,
+      "count": 3,
+      "cast": {
+        "name": "Volley",
+        "ticks": 6,
+        "every": 16,
+        "damage": 150,
+        "target": "random",
+        "interruptible": true
+      }
+    },
+    {
+      "id": "cultist",
+      "name": "Cultist",
+      "color": "#7a4f9a",
+      "health": 2100,
+      "damage": 15,
+      "count": 4,
+      "cast": {
+        "name": "Shadow Bolt",
+        "ticks": 5,
+        "every": 12,
+        "damage": 220,
+        "target": "party",
+        "interruptible": true
+      }
+    },
+    {
+      "id": "brute",
+      "name": "Crypt Brute",
+      "color": "#6a7a5a",
+      "health": 5400,
+      "damage": 60,
+      "count": 8,
+      "cast": {
+        "name": "Crush",
+        "ticks": 4,
+        "every": 14,
+        "damage": 400,
+        "target": "tank",
+        "interruptible": false
+      }
+    },
+    {
+      "id": "bone_warden",
+      "name": "Bone Warden",
+      "color": "#e8e2cf",
+      "health": 24000,
+      "damage": 80,
+      "count": 0,
+      "cast": {
+        "name": "Bone Storm",
+        "ticks": 6,
+        "every": 20,
+        "damage": 300,
+        "target": "party",
+        "interruptible": false
+      }
+    },
+    {
+      "id": "high_cultist",
+      "name": "High Cultist",
+      "color": "#9a3fb0",
+      "health": 26000,
+      "damage": 60,
+      "count": 0,
+      "cast": {
+        "name": "Dark Ritual",
+        "ticks": 8,
+        "every": 18,
+        "damage": 600,
+        "target": "party",
+        "interruptible": true
+      }
+    },
+    {
+      "id": "crypt_lord",
+      "name": "Crypt Lord",
+      "color": "#3f4f6a",
+      "health": 34000,
+      "damage": 100,
+      "count": 0,
+      "cast": {
+        "name": "Reap",
+        "ticks": 4,
+        "every": 15,
+        "damage": 700,
+        "target": "tank",
+        "interruptible": false
+      }
+    },
+    {
+      "id": "imp",
+      "name": "Ember Imp",
+      "color": "#e8622a",
+      "health": 1500,
+      "damage": 18,
+      "count": 2,
+      "cast": {
+        "name": "Firebolt",
+        "ticks": 5,
+        "every": 14,
+        "damage": 180,
+        "target": "random",
+        "interruptible": true
+      }
+    },
+    {
+      "id": "smith",
+      "name": "Forge Hand",
+      "color": "#9a6a4a",
+      "health": 4200,
+      "damage": 45,
+      "count": 6
+    },
+    {
+      "id": "golem",
+      "name": "Slag Golem",
+      "color": "#5a5a62",
+      "health": 7200,
+      "damage": 70,
+      "count": 10,
+      "cast": {
+        "name": "Slam",
+        "ticks": 5,
+        "every": 16,
+        "damage": 250,
+        "target": "party",
+        "interruptible": false
+      }
+    },
+    {
+      "id": "forge_master",
+      "name": "Forge Master",
+      "color": "#c8553d",
+      "health": 30000,
+      "damage": 85,
+      "count": 0,
+      "cast": {
+        "name": "Molten Wave",
+        "ticks": 7,
+        "every": 18,
+        "damage": 550,
+        "target": "party",
+        "interruptible": true
+      }
+    },
+    {
+      "id": "crucible",
+      "name": "The Crucible",
+      "color": "#f0a03a",
+      "health": 38000,
+      "damage": 110,
+      "count": 0,
+      "cast": {
+        "name": "Overflow",
+        "ticks": 6,
+        "every": 20,
+        "damage": 350,
+        "target": "party",
+        "interruptible": false
+      }
+    }
+  ],
+  "dungeons": [
+    {
+      "id": "crypt",
+      "name": "Sunken Crypt",
+      "time_limit": 720,
+      "required_forces": 70,
+      "sections": [
+        {
+          "name": "Flooded Hall",
+          "packs": [
+            {
+              "name": "Skeleton Patrol",
+              "enemies": [
+                "skeleton",
+                "skeleton",
+                "skeleton"
+              ]
+            },
+            {
+              "name": "Rat Nest",
+              "enemies": [
+                "rat",
+                "rat",
+                "rat",
+                "rat",
+                "archer"
+              ]
+            },
+            {
+              "name": "Hall Guard",
+              "enemies": [
+                "skeleton",
+                "skeleton",
+                "archer",
+                "archer"
+              ]
+            },
+            {
+              "name": "Bone Warden",
+              "enemies": [
+                "bone_warden"
+              ],
+              "boss": true
+            }
+          ]
+        },
+        {
+          "name": "Ossuary",
+          "packs": [
+            {
+              "name": "Chanters",
+              "enemies": [
+                "cultist",
+                "cultist",
+                "skeleton"
+              ]
+            },
+            {
+              "name": "Brute and Rats",
+              "enemies": [
+                "brute",
+                "rat",
+                "rat",
+                "rat"
+              ]
+            },
+            {
+              "name": "Inner Circle",
+              "enemies": [
+                "cultist",
+                "cultist",
+                "cultist"
+              ]
+            },
+            {
+              "name": "High Cultist",
+              "enemies": [
+                "high_cultist"
+              ],
+              "boss": true
+            }
+          ]
+        },
+        {
+          "name": "Lord's Vault",
+          "packs": [
+            {
+              "name": "Vault Door",
+              "enemies": [
+                "brute",
+                "archer",
+                "archer"
+              ]
+            },
+            {
+              "name": "Honor Guard",
+              "enemies": [
+                "skeleton",
+                "skeleton",
+                "cultist",
+                "cultist"
+              ]
+            },
+            {
+              "name": "Crypt Lord",
+              "enemies": [
+                "crypt_lord"
+              ],
+              "boss": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foundry",
+      "name": "Ember Foundry",
+      "time_limit": 560,
+      "required_forces": 50,
+      "sections": [
+        {
+          "name": "Smelting Floor",
+          "packs": [
+            {
+              "name": "Imp Swarm",
+              "enemies": [
+                "imp",
+                "imp",
+                "imp",
+                "imp"
+              ]
+            },
+            {
+              "name": "Day Shift",
+              "enemies": [
+                "smith",
+                "smith",
+                "imp"
+              ]
+            },
+            {
+              "name": "Slag Golem",
+              "enemies": [
+                "golem",
+                "imp",
+                "imp"
+              ]
+            },
+            {
+              "name": "Forge Master",
+              "enemies": [
+                "forge_master"
+              ],
+              "boss": true
+            }
+          ]
+        },
+        {
+          "name": "The Heart",
+          "packs": [
+            {
+              "name": "Night Shift",
+              "enemies": [
+                "smith",
+                "smith",
+                "smith"
+              ]
+            },
+            {
+              "name": "Twin Golems",
+              "enemies": [
+                "golem",
+                "golem"
+              ]
+            },
+            {
+              "name": "The Crucible",
+              "enemies": [
+                "crucible"
+              ],
+              "boss": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "affixes": [
+    {
+      "id": "fortified",
+      "name": "Fortified",
+      "description": "Enemies that are not bosses have more health and hit harder.",
+      "from_level": 3,
+      "modifiers": [
+        {
+          "stat": "enemy_health",
+          "op": "scale",
+          "value": 0.2
+        },
+        {
+          "stat": "enemy_damage",
+          "op": "scale",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "bursting",
+      "name": "Bursting",
+      "description": "Each enemy that dies hurts the whole party.",
+      "from_level": 6,
+      "kind": "bursting",
+      "value": 0.04
+    },
+    {
+      "id": "tyrannical",
+      "name": "Tyrannical",
+      "description": "Bosses have more health and hit harder.",
+      "from_level": 9,
+      "modifiers": [
+        {
+          "stat": "boss_health",
+          "op": "scale",
+          "value": 0.25
+        },
+        {
+          "stat": "boss_damage",
+          "op": "scale",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "bolstering",
+      "name": "Bolstering",
+      "description": "Each enemy that dies makes the others in the fight hit harder.",
+      "from_level": 12,
+      "kind": "bolster",
+      "value": 0.1
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "rations",
+      "name": "Field Rations",
+      "description": "The party recovers twice as fast between fights.",
+      "cost": 40,
+      "modifiers": [
+        {
+          "stat": "regen",
+          "op": "scale",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "id": "blades",
+      "name": "Sharpened Blades",
+      "description": "Heroes deal 10% more damage.",
+      "cost": 60,
+      "modifiers": [
+        {
+          "stat": "hero_damage",
+          "op": "scale",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "bandages",
+      "name": "Blessed Bandages",
+      "description": "Healing is 15% stronger.",
+      "cost": 80,
+      "modifiers": [
+        {
+          "stat": "healing",
+          "op": "scale",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "plate",
+      "name": "Thick Plate",
+      "description": "Heroes take 10% less damage.",
+      "cost": 80,
+      "modifiers": [
+        {
+          "stat": "damage_taken",
+          "op": "multiply",
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "id": "vigor",
+      "name": "Vigor",
+      "description": "Heroes have 10% more health.",
+      "cost": 100,
+      "modifiers": [
+        {
+          "stat": "hero_health",
+          "op": "scale",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "drills",
+      "name": "Battle Drills",
+      "description": "Abilities are ready 15% sooner.",
+      "cost": 120,
+      "requires": [
+        "blades"
+      ],
+      "modifiers": [
+        {
+          "stat": "cooldown",
+          "op": "multiply",
+          "value": 0.85
+        }
+      ]
+    }
+  ]
+}

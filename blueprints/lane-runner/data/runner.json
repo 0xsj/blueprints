@@ -1,0 +1,70 @@
+{
+  "track": { "lanes": 3, "lane_width": 2.0, "row_spacing": 8.0, "start_clear": 32.0, "chunk_gap": 1 },
+  "runner": {
+    "start_speed": 9.0,
+    "max_speed": 20.0,
+    "speed_gain": 0.01,
+    "lane_seconds": 0.14,
+    "jump_seconds": 0.6,
+    "slide_seconds": 0.6,
+    "jump_height": 1.8,
+    "hurdle_height": 0.7
+  },
+  "scoring": { "coin": 5, "metre": 1 },
+  "pickups": { "shield_seconds": 6.0, "magnet_seconds": 6.0 },
+  "upgrades": [
+    {
+      "id": "long_shield",
+      "name": "Thicker Shield",
+      "description": "A shield lasts 2 seconds longer.",
+      "effect": "shield_seconds",
+      "amount": 2.0,
+      "costs": [40, 90, 180, 320]
+    },
+    {
+      "id": "long_magnet",
+      "name": "Stronger Magnet",
+      "description": "A magnet lasts 2 seconds longer.",
+      "effect": "magnet_seconds",
+      "amount": 2.0,
+      "costs": [40, 90, 180, 320]
+    },
+    {
+      "id": "rich_coins",
+      "name": "Richer Coins",
+      "description": "Each coin scores 1 point more.",
+      "effect": "coin_points",
+      "amount": 1.0,
+      "costs": [60, 140, 280, 500, 800]
+    },
+    {
+      "id": "head_start",
+      "name": "Head Start",
+      "description": "Every run begins with 3 more seconds of shield.",
+      "effect": "head_start",
+      "amount": 3.0,
+      "costs": [80, 200, 420]
+    }
+  ],
+  "chunks": [
+    { "id": "coin_line", "weight": 3, "rows": [".o.", ".o.", ".o."] },
+    { "id": "side_coins", "weight": 2, "rows": ["o..", "o..", "..o", "..o"] },
+    { "id": "one_block", "min_distance": 60, "weight": 3, "rows": [".#.", "o.o"] },
+    { "id": "first_hurdle", "min_distance": 60, "weight": 3, "rows": ["o-o", "...", ".o."] },
+    { "id": "first_beam", "min_distance": 60, "weight": 3, "rows": ["o=o", "...", ".o."] },
+    { "id": "left_wall", "min_distance": 60, "weight": 2, "rows": ["##.", "..o", "..o"] },
+    { "id": "right_wall", "min_distance": 60, "weight": 2, "rows": [".##", "o..", "o.."] },
+    { "id": "hurdle_row", "min_distance": 150, "weight": 3, "rows": ["---", "ooo"] },
+    { "id": "beam_row", "min_distance": 150, "weight": 3, "rows": ["===", "ooo"] },
+    { "id": "gate", "min_distance": 150, "weight": 2, "rows": ["#.#", ".o.", "#o#"] },
+    { "id": "shield_gift", "min_distance": 200, "weight": 2, "rows": [".S.", "..."] },
+    { "id": "magnet_gift", "min_distance": 200, "weight": 2, "rows": [".M.", "ooo", "ooo", "ooo"] },
+    { "id": "zigzag", "min_distance": 300, "weight": 3, "rows": ["#o.", "...", ".o#", "...", "#o."] },
+    { "id": "hop_and_duck", "min_distance": 400, "weight": 3, "rows": ["---", "...", "===", "ooo"] },
+    { "id": "split", "min_distance": 400, "weight": 2, "rows": ["#-#", "ooo", "=#=", "o.o"] },
+    { "id": "slalom", "min_distance": 600, "weight": 3, "rows": ["##.", "...", ".##", "...", "##.", "ooo"] },
+    { "id": "low_road", "min_distance": 600, "weight": 2, "rows": ["=#=", "o#o", "=#=", "ooo"] },
+    { "id": "gauntlet", "min_distance": 900, "weight": 3, "rows": ["#-#", "===", "-#-", "o.o", "#=#"] },
+    { "id": "needle", "min_distance": 900, "weight": 2, "rows": ["##.", "#.#", ".##", "ooo"] }
+  ]
+}

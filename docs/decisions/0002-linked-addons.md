@@ -1,6 +1,6 @@
 # 0002: One addon source, linked into projects
 
-Date: 2026-11-24. Status: accepted, with an open check.
+Date: 2026-11-24. Status: accepted.
 
 ## Decision
 
@@ -17,16 +17,19 @@ edit and review.
 
 ## Evidence
 
-Observed with Godot 4.5.1 on macOS, 2026-11-24: the headless import registered
-the linked addons' global classes, directory listing followed the links, tests
+Observed with Godot 4.5.1 and again with 4.7.2 on macOS, 2026-11-24: the
+headless import registered the linked addons' global classes, directory listing followed the links, tests
 inside linked addons ran, and Godot wrote its `.uid` files into the real addon
 directory.
 
 ## Open
 
-Not yet checked: behavior under 4.7.2, in the editor's file panel, and in iOS
-and Android exports. If any of those fail, replace links with copied
-directories and a drift check in `make check`.
+Exports follow the links too: a debug Android APK and an iOS Xcode project
+exported from the placement builder on 2026-11-24 both packed the linked
+addons' scripts.
+
+Not yet checked: behavior in the editor's file panel. If that fails, replace
+links with copied directories and a drift check in `make check`.
 
 ## Consequences
 
