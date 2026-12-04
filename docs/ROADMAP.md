@@ -93,11 +93,15 @@ scenario data and upgrade trees.
 
 ## Milestone 6: optional modules
 
+The backend has its own [construction milestones](../backend/ROADMAP.md),
+starting with shared foundations and then authentication and leaderboards.
+Further game services will be selected through concrete use cases.
+
 | Slice | Size | Done when |
 | --- | --- | --- |
 | Registry options | M | Done: a blueprint lists the modules it offers, and `init --with` takes those and refuses any other |
 | Product hooks | M | Analytics done as the first module: off until the player agrees, a file on the device as its only sink, no vendor code. Purchases and rewarded adverts were added on 2026-11-25 as the `store` module, on a seam in the app addon, with a stand-in that works in debug builds only and the aquarium as its first user. A Restore purchases button, shown in the settings of any game that sells something once, followed on 2026-11-26. A real shop and advert network are yours to wrap: they need accounts and their makers' plugins |
-| Rust backend | L | Local leaderboard service built on 2026-12-03: in-memory scores, top lists and player ranks, with configurable boards and Rust tests. Run with `make backend-run`; see [the backend guide](../backend/README.md). Game integration, cloud saves, generated services and production decisions remain planned. The service will join games through the existing `GameApp.bests` signal and optional plugins |
+| Rust backend | L | Local leaderboard service and the first shared failure foundation built on 2026-12-03. Construction proceeds shared-first, then domain/application/ports/adapters modules; the leaderboard has not yet been extracted. Run with `make backend-run`; see [backend architecture](../backend/ARCHITECTURE.md). Game integration, cloud saves, generated services and production decisions remain planned. The service will join games through the existing `GameApp.bests` signal and optional plugins |
 
 ## Milestone 7: the remaining blueprints
 

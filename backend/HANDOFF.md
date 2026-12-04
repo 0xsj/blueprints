@@ -6,6 +6,11 @@ and [the backend README](README.md) for the current implementation. The
 original handoff below remains the integration plan, not a current status
 report.
 
+The owner subsequently chose shared-foundation-first construction using
+domain/application/ports/adapters conventions. The first shared failure slice
+is implemented; module extraction remains planned. See [backend architecture](ARCHITECTURE.md)
+and [decision 0005](../docs/decisions/0005-backend-foundation-and-module-conventions.md).
+
 Written on 2026-12-03 for whoever takes on the Rust backend. Nothing in this
 directory is built. This page says what the backend is for, what in the
 repository it must fit, what is already decided, what is not, and an order

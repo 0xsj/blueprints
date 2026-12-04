@@ -63,11 +63,16 @@ name = "blueprints-backend"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "blueprints-shared",
  "serde",
  "serde_json",
  "tokio",
  "tower",
 ]
+
+[[package]]
+name = "blueprints-shared"
+version = "0.1.0"
 
 [[package]]
 name = "bytes"

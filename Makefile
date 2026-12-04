@@ -171,8 +171,8 @@ backend-run: backend-toolchain-check
 
 backend-test: backend-toolchain-check
 	@$(CARGO) fmt --manifest-path $(BACKEND_MANIFEST) --all --check
-	@$(CARGO) clippy --locked --manifest-path $(BACKEND_MANIFEST) --all-targets -- -D warnings
-	@$(CARGO) test --locked --manifest-path $(BACKEND_MANIFEST)
+	@$(CARGO) clippy --locked --manifest-path $(BACKEND_MANIFEST) --workspace --all-targets -- -D warnings
+	@$(CARGO) test --locked --manifest-path $(BACKEND_MANIFEST) --workspace
 
 ci: check lint cli-test backend-test
 	@for project in $(PROJECTS); do \

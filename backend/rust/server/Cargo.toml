@@ -1,0 +1,18 @@
+[package]
+name = "blueprints-backend"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+blueprints-shared = { path = "../shared" }
+axum.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tower.workspace = true
+
+[lints]
+workspace = true

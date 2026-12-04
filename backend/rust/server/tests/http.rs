@@ -350,7 +350,7 @@ async fn configuration_defaults_and_strict_parsing_are_tested() {
         .is_err()
     );
     let definitions: Vec<BoardDefinition> =
-        serde_json::from_str(include_str!("../../boards.example.json")).unwrap();
+        serde_json::from_str(include_str!("../../../boards.example.json")).unwrap();
     assert!(Leaderboards::new(definitions).is_ok());
     let first = app();
     submit(&first, "demo-score", "alice", 42).await;

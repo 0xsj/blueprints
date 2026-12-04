@@ -1,5 +1,6 @@
 use std::collections::BTreeMap;
 
+use blueprints_shared::errors::{Failure, Kind};
 use serde::{Deserialize, Serialize};
 
 pub const MAX_SCORE: i64 = 1_000_000_000;
@@ -65,6 +66,22 @@ impl std::fmt::Display for Error {
 }
 
 impl std::error::Error for Error {}
+
+// Transitional mapping at the current service boundary. Module extraction
+// will put use-case failure mapping in the application layer.
+impl From<Error> for Failure {
+    fn from(error: Error) -> Self {
+        let (kind, code) = match error {
+            Error::InvalidId => (Kind::Invalid, "invalid_id"),
+            Error::InvalidConfiguration => (Kind::Internal, "invalid_configuration"),
+            Error::BoardNotFound => (Kind::NotFound, "board_not_found"),
+            Error::PlayerNotFound => (Kind::NotFound, "player_not_found"),
+            Error::ScoreOutOfRange => (Kind::Invalid, "score_out_of_range"),
+            Error::BoardFull => (Kind::Unavailable, "board_full"),
+        };
+        Self::new(kind, code, error.to_string())
+    }
+}
 
 fn validate_id(id: &str) -> Result<(), Error> {
     if (1..=64).contains(&id.len())

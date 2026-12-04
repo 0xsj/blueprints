@@ -1,9 +1,26 @@
 # Backend
 
+The target is a reusable game-backend starter, built shared-foundation first
+and then feature modules. [Architecture](ARCHITECTURE.md) defines the domain,
+application, ports, adapters and transport conventions. Implementations are
+independent of Bento and Mobile Foundry.
+
+[Backend milestones](ROADMAP.md) lay out the shared foundations, authentication,
+leaderboards, persistence, game integration and starter generation. Authentication
+and leaderboards are the first connected use cases; other modules will follow
+as concrete needs are explored.
+
 The first local Rust leaderboard service lives in `rust/`. It runs without
 Godot and keeps scores in memory. No game connects to it yet. Cloud saves,
 game clients, generator packaging and deployment are still planned;
 multiplayer is deferred. Games remain complete without a backend.
+
+The Rust workspace now contains `shared` (standard-library-only failure
+mechanics) and `server` (the existing local service). The leaderboard still
+lives in `server`; extraction into a layered module is a later slice.
+See [shared behavior](../contracts/behavior/backend-shared.md) and the
+[learning note](../notes/backend-foundation.md). Shared HTTP/runtime and
+other infrastructure will be added through concrete consumers.
 
 From the repository root, with Rust, rustfmt and Clippy installed:
 
@@ -46,9 +63,12 @@ the listener opens. Build output stays in `backend/rust/target`; `Cargo.lock`
 is included and Make uses `--locked` for reproducible resolution.
 
 The [behavior contract](../contracts/behavior/backend.md) documents routes,
-validation and error codes. `make backend-test` runs in-process HTTP tests
-without opening sockets. `make ci` includes the backend checks.
+validation and error codes. `make backend-test` checks every workspace member,
+including shared tests and in-process HTTP tests, without opening sockets.
+`make ci` includes the backend checks. Running Cargo directly from `rust/`
+defaults to the server; use `cargo test --workspace` to include shared tests.
 
 The [handoff](HANDOFF.md) explains the intended game integration. The owner
 deferred its production decisions and authorized local service work first;
-see [decision 0004](../docs/decisions/0004-local-backend-first.md).
+see [decision 0004](../docs/decisions/0004-local-backend-first.md) and
+[decision 0005](../docs/decisions/0005-backend-foundation-and-module-conventions.md).

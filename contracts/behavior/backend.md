@@ -3,6 +3,10 @@
 Status: first local Rust leaderboard service. Game integration, durable
 storage, accounts, hosting and cloud saves are still planned.
 
+The service now lives in the Rust workspace's `server` member and consumes
+[shared failures](backend-shared.md). This organization does not change the
+HTTP behavior below. Module extraction remains planned.
+
 ## Local scope
 
 `backend/rust` runs independently of Godot. It binds to `127.0.0.1:8080`

@@ -1714,6 +1714,40 @@ None. A kit is extracted when a second blueprint needs it.
   for the backend. See [decision 0004](decisions/0004-local-backend-first.md)
   and [the behavior contract](../contracts/behavior/backend.md).
 
+## Shared backend foundation (2026-12-03)
+
+- The owner chose shared-foundation-first construction with module
+  domain/application/ports/infrastructure/transport conventions, using Bento
+  and Mobile Foundry as references without copying their implementation.
+  [Backend architecture](../backend/ARCHITECTURE.md) and
+  [decision 0005](decisions/0005-backend-foundation-and-module-conventions.md)
+  record ownership, construction order and what is not implemented yet.
+- `backend/rust` is now a workspace with `shared` and `server` members. The
+  binary/library name stays `blueprints-backend`. Cargo.lock retains every
+  registry dependency version/checksum and adds only the local shared crate.
+  The build output remains `backend/rust/target`. Make's backend checks now
+  cover every member; the run command still starts the local server.
+- `blueprints-shared` has no external dependencies. Its first slice supplies
+  typed failure categories, owner-defined codes, public copy, a restricted
+  public projection and private diagnostic causes through Rust's standard
+  error chain. The HTTP adapter consumes it while retaining existing wire
+  codes and response shapes. No shared custom Result type was introduced.
+- `make backend-test` passed on macOS with Cargo 1.100.0: formatting, Clippy
+  with warnings denied and all 22 tests. That is the original 16 tests plus
+  four shared failure tests and two HTTP projection tests. Private causes
+  remain inspectable as typed errors and are absent from public formatting
+  and actual HTTP JSON responses.
+- After the workspace migration, `make backend-run` served on temporary
+  loopback address `127.0.0.1:52457`. Local HTTP checks read health, submitted
+  Alice's 42, read it at rank 1 and received the existing 404 JSON envelope
+  for a missing board. The owned server was stopped afterward.
+- Not done: module extraction, shared HTTP/runtime infrastructure, clocks/IDs,
+  durable storage, authentication, production policies or generator integration.
+  Leaderboard logic and memory storage are still together in the server.
+  No generated starter, mobile acceptance or full game CI is claimed for
+  this backend-only slice. [The learning note](../notes/backend-foundation.md)
+  explains how the current code fits the chosen conventions.
+
 ## Tooling
 
 | Piece | Status |
@@ -1726,4 +1760,4 @@ None. A kit is extracted when a second blueprint needs it.
 | iOS simulator smoke script | Run for the generated copy of every blueprint; Intel build under Rosetta on iOS 18 |
 | Android emulator smoke script | Run for the generated copy of every blueprint on the AVD `Automation_Blueprints`; see evidence |
 | Kits | One, `levels`, shared by block-topple, crate-push, tower-defence and circuit-racer |
-| Rust backend | Local in-memory leaderboard service implemented and tested on macOS; no game client, persistence or deployment yet |
+| Rust backend | Shared failure foundation and local in-memory leaderboard service tested on macOS; module extraction, game client, persistence and deployment remain planned |

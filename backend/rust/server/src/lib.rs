@@ -12,6 +12,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{get, post},
 };
+use blueprints_shared::errors::{Failure, Kind};
 use serde::Deserialize;
 use serde_json::json;
 use tokio::sync::RwLock;
@@ -144,42 +145,100 @@ fn invalid_query() -> ApiError {
 
 struct ApiError {
     status: StatusCode,
-    code: &'static str,
-    message: String,
+    failure: Failure,
 }
 
 impl ApiError {
     fn new(status: StatusCode, code: &'static str, message: impl Into<String>) -> Self {
+        let kind = match status {
+            StatusCode::BAD_REQUEST
+            | StatusCode::METHOD_NOT_ALLOWED
+            | StatusCode::PAYLOAD_TOO_LARGE
+            | StatusCode::UNSUPPORTED_MEDIA_TYPE => Kind::Invalid,
+            StatusCode::NOT_FOUND => Kind::NotFound,
+            StatusCode::CONFLICT => Kind::Conflict,
+            StatusCode::SERVICE_UNAVAILABLE => Kind::Unavailable,
+            _ => Kind::Internal,
+        };
         Self {
             status,
-            code,
-            message: message.into(),
+            failure: Failure::new(kind, code, message),
         }
     }
 }
 
 impl From<Error> for ApiError {
     fn from(error: Error) -> Self {
-        let (status, code) = match error {
-            Error::InvalidId => (StatusCode::BAD_REQUEST, "invalid_id"),
-            Error::InvalidConfiguration => {
-                (StatusCode::INTERNAL_SERVER_ERROR, "invalid_configuration")
-            }
-            Error::BoardNotFound => (StatusCode::NOT_FOUND, "board_not_found"),
-            Error::PlayerNotFound => (StatusCode::NOT_FOUND, "player_not_found"),
-            Error::ScoreOutOfRange => (StatusCode::BAD_REQUEST, "score_out_of_range"),
-            Error::BoardFull => (StatusCode::SERVICE_UNAVAILABLE, "board_full"),
+        Self::from(Failure::from(error))
+    }
+}
+
+impl From<Failure> for ApiError {
+    fn from(failure: Failure) -> Self {
+        let status = match failure.public().kind {
+            Kind::Invalid => StatusCode::BAD_REQUEST,
+            Kind::NotFound => StatusCode::NOT_FOUND,
+            Kind::Conflict => StatusCode::CONFLICT,
+            Kind::Unavailable => StatusCode::SERVICE_UNAVAILABLE,
+            Kind::Internal => StatusCode::INTERNAL_SERVER_ERROR,
         };
-        Self::new(status, code, error.to_string())
+        Self { status, failure }
     }
 }
 
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
+        let public = self.failure.public();
         (
             self.status,
-            Json(json!({"error": {"code": self.code, "message": self.message}})),
+            Json(json!({"error": {"code": public.code, "message": public.message}})),
         )
             .into_response()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use axum::body::to_bytes;
+    use std::io;
+
+    #[tokio::test]
+    async fn dependency_diagnostics_are_excluded_from_the_http_response() {
+        let failure = Failure::new(
+            Kind::Unavailable,
+            "example.store_unavailable",
+            "Try again later.",
+        )
+        .with_cause(io::Error::other("private dependency diagnostics"));
+        let response = ApiError::from(failure).into_response();
+        assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
+        let bytes = to_bytes(response.into_body(), 4096).await.unwrap();
+        let body: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        assert_eq!(
+            body,
+            json!({"error": {
+                "code": "example.store_unavailable",
+                "message": "Try again later."
+            }})
+        );
+    }
+
+    #[tokio::test]
+    async fn failure_categories_map_to_http_status_without_changing_the_code() {
+        for (kind, status) in [
+            (Kind::Invalid, StatusCode::BAD_REQUEST),
+            (Kind::NotFound, StatusCode::NOT_FOUND),
+            (Kind::Conflict, StatusCode::CONFLICT),
+            (Kind::Unavailable, StatusCode::SERVICE_UNAVAILABLE),
+            (Kind::Internal, StatusCode::INTERNAL_SERVER_ERROR),
+        ] {
+            let response = ApiError::from(Failure::new(kind, "example.failure", "Public copy."))
+                .into_response();
+            assert_eq!(response.status(), status);
+            let bytes = to_bytes(response.into_body(), 4096).await.unwrap();
+            let body: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+            assert_eq!(body["error"]["code"], "example.failure");
+        }
     }
 }
