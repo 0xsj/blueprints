@@ -60,3 +60,7 @@ Request decoding, request IDs, logging, authentication and process lifecycle
 are future slices. The next useful extension can reuse this response adapter
 while extracting bounded request admission, without introducing feature rules
 or declaring an entire runtime framework complete.
+
+Update, 2026-12-05: [bounded JSON admission](backend-json.md) is now implemented
+and consumed by the score endpoint. Path/query helpers and runtime work remain
+planned. The evidence above records the earlier response-only slice.

@@ -5,13 +5,13 @@ use std::sync::Arc;
 use axum::{
     Json, Router,
     extract::{
-        DefaultBodyLimit, Path, Query, State,
-        rejection::{JsonRejection, PathRejection, QueryRejection},
+        Path, Query, Request, State,
+        rejection::{PathRejection, QueryRejection},
     },
     http::StatusCode,
     routing::{get, post},
 };
-use blueprints_http::ApiError;
+use blueprints_http::{ApiError, JsonBodyPolicy, read_json};
 use blueprints_shared::errors::Failure;
 use serde::Deserialize;
 use serde_json::json;
@@ -20,6 +20,12 @@ use tokio::sync::RwLock;
 use leaderboard::{Error, Leaderboards};
 
 type SharedBoards = Arc<RwLock<Leaderboards>>;
+
+const SCORE_BODY: JsonBodyPolicy = JsonBodyPolicy {
+    max_bytes: 1024,
+    invalid_message: "Provide only player_id (string) and score (integer) as JSON.",
+    too_large_message: "The request body exceeds 1 KiB.",
+};
 
 /// Each router owns independent state. Handlers never hold a lock across I/O.
 pub fn router(boards: Leaderboards) -> Router {
@@ -42,7 +48,6 @@ pub fn router(boards: Leaderboards) -> Router {
                 "The method is not supported on this route.",
             )
         })
-        .layer(DefaultBodyLimit::max(1024))
         .with_state(Arc::new(RwLock::new(boards)))
 }
 
@@ -64,29 +69,10 @@ struct ScoreRequest {
 async fn submit(
     State(boards): State<SharedBoards>,
     path: Result<Path<String>, PathRejection>,
-    body: Result<Json<ScoreRequest>, JsonRejection>,
+    body: Request,
 ) -> Result<Json<leaderboard::Submission>, ApiError> {
     let Path(board) = path.map_err(invalid_path)?;
-    let Json(request) = body.map_err(|error| {
-        let (status, code, message) = match error.status() {
-            StatusCode::PAYLOAD_TOO_LARGE => (
-                StatusCode::PAYLOAD_TOO_LARGE,
-                "body_too_large",
-                "The request body exceeds 1 KiB.",
-            ),
-            StatusCode::UNSUPPORTED_MEDIA_TYPE => (
-                StatusCode::UNSUPPORTED_MEDIA_TYPE,
-                "json_required",
-                "Use Content-Type: application/json.",
-            ),
-            _ => (
-                StatusCode::BAD_REQUEST,
-                "invalid_json",
-                "Provide only player_id (string) and score (integer) as JSON.",
-            ),
-        };
-        ApiError::new(status, code, message)
-    })?;
+    let request: ScoreRequest = read_json(body, SCORE_BODY).await?;
     Ok(Json(boards.write().await.submit(
         &board,
         &request.player_id,

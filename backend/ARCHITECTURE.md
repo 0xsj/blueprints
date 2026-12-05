@@ -17,6 +17,7 @@ rust/
     examples/clock.rs        runnable injection/expiry illustration
   http/
     src/errors.rs            shared HTTP failure/status/JSON adapter
+    src/request.rs           bounded typed JSON admission with endpoint-owned policy
   server/
     src/main.rs              configuration, composition and serving
     src/lib.rs               current HTTP adapter
@@ -24,7 +25,7 @@ rust/
     tests/http.rs            local API regression tests
 ```
 
-Shared failures, wall time and a shared HTTP error-response adapter are
+Shared failures, wall time, HTTP error responses and bounded JSON admission are
 implemented. The HTTP crate depends on the core shared crate; the core has
 no HTTP dependency. The server consumes both. The clock's current consumer
 is an executable example; no live service operation uses it yet. Leaderboard
@@ -36,7 +37,7 @@ below is the accepted direction; it is not built yet.
 | Location | Owns | May depend on |
 | --- | --- | --- |
 | `shared` | Generic failure mechanics and later concrete shared services | Standard library and explicitly selected external libraries; no business modules |
-| `http` | Shared HTTP response/status projection, with further transport helpers added in later slices | Core shared primitives and transport libraries; no server or business modules |
+| `http` | Shared HTTP response/status projection and bounded typed JSON reads | Core shared primitives and transport libraries; no server or business modules |
 | `modules/<name>/domain` | Values, invariants, pure policies, transitions and domain errors | Own domain and appropriate shared primitives |
 | `modules/<name>/app/command` | Named write use cases, access policy and required atomic work | Own domain, application ports and shared primitives |
 | `modules/<name>/app/query` | Named read use cases and visibility policy | Own domain, application ports and shared primitives |

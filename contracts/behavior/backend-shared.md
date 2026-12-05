@@ -66,7 +66,7 @@ the real HTTP response projection. The existing leaderboard HTTP suite remains
 the regression check during workspace migration.
 
 Not provided yet: shared IDs, configuration/runtime abstractions,
-request admission, logging/metrics, persistence, events or jobs. These are
+shared path/query admission, logging/metrics, persistence, events or jobs. These are
 separate slices with their own contracts and consumers. The current leaderboard
 still lives in the server and awaits extraction into a module with domain,
 application, ports, infrastructure and transport layers.

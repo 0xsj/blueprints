@@ -1801,6 +1801,36 @@ None. A kit is extracted when a second blueprint needs it.
   request IDs, logging, authentication and runtime lifecycle remain separate
   work; this slice claims only reusable failure/status/JSON response mapping.
 
+## Bounded JSON admission (2026-12-05)
+
+- Added `read_json<T>` and endpoint-owned `JsonBodyPolicy` to the shared HTTP
+  crate. The helper applies an explicit byte limit, uses typed JSON decoding,
+  and maps media/size/read/decode failures to the existing public envelopes.
+  The server's score endpoint consumes it with its original DTO, 1 KiB bound
+  and copy. Path/query decoding and business validation remain with the server.
+- Recognized extractor failures are retained through `ApiError::with_cause`
+  as private diagnostics. Neither parser input nor dependency text is used
+  in public messages. See [the contract](../contracts/behavior/backend-http.md)
+  and [learning note](../notes/backend-json.md).
+- `make backend-test` passed on macOS with Cargo 1.100.0: formatting, Clippy
+  with warnings denied and all 35 tests. Five reader tests cover DTO policy,
+  JSON media types, exact size/UTF-8, streamed bodies and private read errors.
+  A sixth test checks the real score route's inclusive limit and unchanged
+  stored score after an excessive replacement.
+- Started an owned local server with port zero, yielding `127.0.0.1:54779`.
+  HTTP admitted a 1,024-byte Alice/42 request and refused a 1,025-byte Alice/99
+  request with the existing 413 body. Player lookup retained 42. Malformed
+  JSON and text/plain requests returned the existing 400/415 envelopes. The
+  owned process was stopped afterward.
+- Only local dependency edges changed in Cargo.lock: HTTP now uses Serde
+  directly and futures-util for streamed-body tests. Those registry packages
+  already existed; all versions/checksums are retained. No core shared,
+  game or generator behavior changed in this slice. No full game CI,
+  generated-copy or mobile run is claimed.
+- Shared path/query admission, request IDs, logging and runtime lifecycle
+  remain planned. HTTP framing is still server-owned; decoder stream tests
+  do not establish arbitrary network-framing guarantees.
+
 ## Tooling
 
 | Piece | Status |
@@ -1813,4 +1843,4 @@ None. A kit is extracted when a second blueprint needs it.
 | iOS simulator smoke script | Run for the generated copy of every blueprint; Intel build under Rosetta on iOS 18 |
 | Android emulator smoke script | Run for the generated copy of every blueprint on the AVD `Automation_Blueprints`; see evidence |
 | Kits | One, `levels`, shared by block-topple, crate-push, tower-defence and circuit-racer |
-| Rust backend | Shared failures, system/manual wall clocks, reusable HTTP failure responses and local in-memory leaderboard service tested on macOS; module extraction, game client, persistence and deployment remain planned |
+| Rust backend | Shared failures, clocks, HTTP failure responses, bounded JSON admission and local in-memory leaderboard service tested on macOS; module extraction, game client, persistence and deployment remain planned |

@@ -332,6 +332,36 @@ async fn json_content_type_and_body_limit_are_enforced() {
 }
 
 #[tokio::test]
+async fn score_body_limit_is_inclusive_and_refusals_do_not_change_the_best() {
+    let app = app();
+    let base = r#"{"player_id":"alice","score":42}"#;
+    let exact = format!("{base}{}", " ".repeat(1024 - base.len()));
+    let (status, _) = request(&app, "POST", "/v1/boards/demo-score/scores", &exact, true).await;
+    assert_eq!(status, StatusCode::OK);
+    let base = r#"{"player_id":"alice","score":99}"#;
+    let excessive = format!("{base}{}", " ".repeat(1025 - base.len()));
+    let (status, error) = request(
+        &app,
+        "POST",
+        "/v1/boards/demo-score/scores",
+        &excessive,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::PAYLOAD_TOO_LARGE);
+    assert_eq!(
+        error,
+        json!({"error": {
+            "code": "body_too_large", "message": "The request body exceeds 1 KiB."
+        }})
+    );
+    assert_eq!(
+        get(&app, "/v1/boards/demo-score/players/alice").await.1["score"],
+        42
+    );
+}
+
+#[tokio::test]
 async fn configuration_defaults_and_strict_parsing_are_tested() {
     let definition: BoardDefinition =
         serde_json::from_value(json!({"id": "test", "higher_is_better": true})).unwrap();

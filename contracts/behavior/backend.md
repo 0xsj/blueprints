@@ -64,6 +64,11 @@ All responses are JSON. API routes start with `/v1`.
   unknown query parameters and malformed query strings. Malformed path
   encodings and invalid IDs are refused.
 
+Score JSON is read through the [shared HTTP helper](backend-http.md), with
+the endpoint selecting its DTO, byte limit and public rejection messages.
+The 1 KiB bound includes whitespace/UTF-8 bytes and is inclusive. Rejection
+occurs before score mutation. Path and query decoding remain endpoint-owned.
+
 ## Errors
 
 Errors use `{"error":{"code":"...","message":"..."}}`. Refused requests

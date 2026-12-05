@@ -77,6 +77,8 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "blueprints-shared",
+ "futures-util",
+ "serde",
  "serde_json",
  "tokio",
 ]

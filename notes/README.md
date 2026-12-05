@@ -20,3 +20,4 @@ The first slice's findings are recorded as [decisions](../docs/decisions).
 | [Starting the backend foundation](backend-foundation.md) | Shared failures, public messages versus private causes, and the planned module boundaries |
 | [The backend clock leaf](backend-clock.md) | Injectable wall time, manual control, clock movement and deterministic tests |
 | [Sharing HTTP failure responses](backend-http.md) | Reusable error responses with transport dependencies kept outside core shared types |
+| [Bounded JSON admission](backend-json.md) | Typed request reading with endpoint-owned policy, streaming byte bounds and private rejection causes |

@@ -1,6 +1,6 @@
 # Backend milestones
 
-Updated 2026-12-04. The first connected use cases are authentication and
+Updated 2026-12-05. The first connected use cases are authentication and
 leaderboards. The target is a reusable game-backend starter that can support
 further modules. This is the construction plan; [readiness](../docs/READINESS.md)
 records actual verification and [architecture](ARCHITECTURE.md) owns boundaries.
@@ -14,7 +14,7 @@ facilities are added with a concrete consumer, not as empty packages.
 | --- | --- | --- |
 | 0. Local baseline | Done | Runnable in-memory leaderboard and Cargo workspace with regression tests |
 | 1. Shared leaf foundations | In progress | Shared errors and system/manual wall clocks implemented; IDs and secret handling remain planned |
-| 2. Shared HTTP and runtime | In progress | Shared failure responses extracted; request admission and runtime conventions remain planned |
+| 2. Shared HTTP and runtime | In progress | Shared failure responses and bounded JSON admission in use; path/query admission, request IDs and runtime work remain planned |
 | 3. First layered module | Planned | Existing leaderboard migrated into domain/application/ports/adapters/transport |
 | 4. Authentication and sessions | Planned | A real first sign-in path and a trusted current player |
 | 5. Authenticated leaderboards | Planned | Scores belong to the authenticated player; board access and scoring policies are explicit |
@@ -50,7 +50,11 @@ Shared error projection is implemented in `blueprints-http`, consumed by the
 current server, with no new registry dependencies. Core failures and clocks
 remain independent of HTTP. See [the HTTP contract](../contracts/behavior/backend-http.md).
 
-Next extract bounded request decoding, request IDs,
+Bounded typed JSON admission is also implemented. The score endpoint owns its
+1 KiB policy and request fields; the shared helper handles media/read/decode
+failures. Exact byte limits, streamed bodies and public error copy are tested.
+
+Next extract path/query admission, request IDs,
 safe diagnostic logging and versioned transport conventions. Establish
 validated configuration, health/readiness, owned request/connection lifetime,
 timeouts and graceful shutdown. Keep HTTP decisions outside business code.

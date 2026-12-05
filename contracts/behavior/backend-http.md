@@ -1,8 +1,9 @@
-# Backend HTTP failures
+# Backend HTTP adapters
 
-Status: first shared HTTP slice, implemented by the `blueprints-http` crate
-in `backend/rust/http` and consumed by the local server. Other HTTP/runtime
-work remains planned. Existing [local API](backend.md) responses are preserved.
+Status: shared failure responses and bounded JSON admission, implemented by
+`blueprints-http` in `backend/rust/http` and consumed by the local server.
+Other HTTP/runtime work remains planned. Existing [local API](backend.md)
+responses are preserved.
 
 ## Ownership
 
@@ -14,6 +15,39 @@ crate retains its standard-library-only dependency boundary.
 error codes and public messages and maps its own errors into `Failure`.
 The HTTP crate owns category/status mapping and public response projection.
 It has no leaderboard codes, rules, storage or endpoint knowledge.
+
+## Bounded JSON requests
+
+`read_json<T>(request, policy)` consumes an Axum request and returns
+`Result<T, ApiError>`, with `T: DeserializeOwned`. `JsonBodyPolicy` explicitly
+supplies `max_bytes`, `invalid_message` and `too_large_message`. The endpoint
+owns those limits and approved public messages; there is no implicit shared
+limit. Zero admits no body bytes and therefore cannot admit valid JSON.
+
+The helper applies that request's byte limit and delegates media admission
+and typed decoding to Axum's JSON extractor. It admits `application/json`
+and JSON suffix types such as `application/example+json`, with parameters.
+Missing/unsupported media type returns 415 `json_required` and the existing
+`Use Content-Type: application/json.` message. Media admission occurs before
+reading or decoding the body.
+
+Bodies of exactly `max_bytes` are eligible for decoding; larger bodies return
+413 `body_too_large` with the policy's public copy. Limits count received bytes,
+including whitespace and multi-byte UTF-8; they do not rely on Content-Length.
+The same bound applies across streamed chunks, including absent or misleading
+length headers. A decoded value still needs to match the selected DTO.
+This is decoder-level admission; HTTP framing is still handled by the server.
+
+Malformed JSON, trailing non-whitespace, DTO/type mismatch and non-size body
+read failures return 400 `invalid_json` with the endpoint's approved message.
+Underlying extractor errors are retained as private causes, never used as
+public text. `ApiError::with_cause` supports this attachment while preserving
+the selected status/code/message.
+
+The helper imposes no object schema or domain rules. DTOs own fields and
+Serde policies such as `deny_unknown_fields`; domain constructors still own
+business invariants. Path/query decoding remains with the endpoint.
+The score endpoint uses this helper with the original 1 KiB limit and copy.
 
 ## From application failures
 
@@ -71,6 +105,6 @@ escaping and rejection of a successful error status. The existing server
 HTTP tests remain the API regression check. `make backend-test` covers the
 new workspace member.
 
-Not provided in this slice: request decoding/extractors, request IDs, logging,
+Not provided in these slices: shared path/query decoding, request IDs, logging,
 authentication, retry headers, timers, runtime configuration, health ownership,
 rate limiting or problem-detail schema migration. No game behavior changes.

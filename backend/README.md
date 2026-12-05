@@ -16,7 +16,7 @@ game clients, generator packaging and deployment are still planned;
 multiplayer is deferred. Games remain complete without a backend.
 
 The Rust workspace now contains `shared` (standard-library-only failure
-mechanics and wall clocks), `http` (shared error responses) and `server`
+mechanics and wall clocks), `http` (shared error responses and bounded JSON reads) and `server`
 (the existing local service). The leaderboard still lives in `server`;
 extraction into a layered module is a later slice.
 See [shared behavior](../contracts/behavior/backend-shared.md) and the
@@ -27,6 +27,10 @@ The [HTTP contract](../contracts/behavior/backend-http.md) and
 [HTTP learning note](../notes/backend-http.md) cover the shared response
 adapter now used by the server. It maps failures to status and public JSON
 without pulling HTTP dependencies into the core shared crate.
+
+The [JSON admission note](../notes/backend-json.md) explains the next slice:
+typed body reading with an explicit endpoint-owned byte limit and public copy.
+The score endpoint consumes it with its existing fields and 1 KiB limit.
 
 The [clock contract](../contracts/behavior/backend-clock.md) and
 [clock learning note](../notes/backend-clock.md) cover the next small leaf:

@@ -16,6 +16,12 @@ pub struct ApiError {
 }
 
 impl ApiError {
+    /// Retain a recognized private cause without changing the public response.
+    pub fn with_cause(mut self, cause: impl std::error::Error + Send + Sync + 'static) -> Self {
+        self.failure = self.failure.with_cause(cause);
+        self
+    }
+
     /// Construct an error with an explicit transport status and approved public copy.
     ///
     /// Dependency/framework diagnostic text must not be used as the public message.
