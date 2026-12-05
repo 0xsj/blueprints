@@ -14,7 +14,7 @@ facilities are added with a concrete consumer, not as empty packages.
 | --- | --- | --- |
 | 0. Local baseline | Done | Runnable in-memory leaderboard and Cargo workspace with regression tests |
 | 1. Shared leaf foundations | In progress | Shared errors and system/manual wall clocks implemented; IDs and secret handling remain planned |
-| 2. Shared HTTP and runtime | In progress | Shared failure responses and bounded JSON admission in use; path/query admission, request IDs and runtime work remain planned |
+| 2. Shared HTTP and runtime | In progress | Shared responses, typed admission and server-owned request IDs in use; logging and runtime work remain planned |
 | 3. First layered module | Planned | Existing leaderboard migrated into domain/application/ports/adapters/transport |
 | 4. Authentication and sessions | Planned | A real first sign-in path and a trusted current player |
 | 5. Authenticated leaderboards | Planned | Scores belong to the authenticated player; board access and scoring policies are explicit |
@@ -54,8 +54,17 @@ Bounded typed JSON admission is also implemented. The score endpoint owns its
 1 KiB policy and request fields; the shared helper handles media/read/decode
 failures. Exact byte limits, streamed bodies and public error copy are tested.
 
-Next extract path/query admission, request IDs,
-safe diagnostic logging and versioned transport conventions. Establish
+Typed path/query admission is implemented through shared helpers. Endpoints
+retain DTOs, public copy, defaults and semantic limits. Invalid path input
+and server capture/type misconfiguration have distinct public classifications.
+
+Server-owned request IDs are implemented as HTTP metadata with an injected,
+fallible source. The server selects an operating-system random adapter.
+Inbound IDs are replaced, and headers/typed metadata are tested across
+success, error and fallback responses. This does not complete generic shared
+business identifiers, authentication or logging.
+
+Next add safe diagnostic logging and versioned transport conventions. Establish
 validated configuration, health/readiness, owned request/connection lifetime,
 timeouts and graceful shutdown. Keep HTTP decisions outside business code.
 Shared facilities may be separate crates when that protects a useful boundary.

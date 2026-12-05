@@ -16,7 +16,7 @@ game clients, generator packaging and deployment are still planned;
 multiplayer is deferred. Games remain complete without a backend.
 
 The Rust workspace now contains `shared` (standard-library-only failure
-mechanics and wall clocks), `http` (shared error responses and bounded JSON reads) and `server`
+mechanics and wall clocks), `http` (responses, typed admission and request correlation) and `server`
 (the existing local service). The leaderboard still lives in `server`;
 extraction into a layered module is a later slice.
 See [shared behavior](../contracts/behavior/backend-shared.md) and the
@@ -31,6 +31,16 @@ without pulling HTTP dependencies into the core shared crate.
 The [JSON admission note](../notes/backend-json.md) explains the next slice:
 typed body reading with an explicit endpoint-owned byte limit and public copy.
 The score endpoint consumes it with its existing fields and 1 KiB limit.
+
+The [parameter admission note](../notes/backend-parameters.md) covers typed
+path/query helpers now used by the score routes. Endpoint DTOs, defaults and
+the 1–100 leaderboard limit remain feature-owned.
+
+Responses now carry a server-issued `X-Request-ID` for future log correlation.
+Inbound IDs are replaced; the value grants no player identity or authorization.
+Use `curl -i http://127.0.0.1:8080/health` to see it. The
+[request ID note](../notes/backend-request-ids.md) explains the injected source,
+failure behavior and test evidence. Request logging itself remains planned.
 
 The [clock contract](../contracts/behavior/backend-clock.md) and
 [clock learning note](../notes/backend-clock.md) cover the next small leaf:

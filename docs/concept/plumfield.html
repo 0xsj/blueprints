@@ -1,0 +1,438 @@
+<title>Plumfield</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Layout: a small island seen from above fills the screen; paper tags pinned to the corners carry the clock, pockets and talk. */
+:root{
+  --paper:#fff8e6;
+  --ink:#3b3350;
+  --soft:#7d7491;
+  --accent:#e4572e;
+  --leaf:#3f9d6b;
+  --sky:#cfeaf2;
+  --shadow:rgba(40,30,70,.22);
+  --display:"Baloo 2","Trebuchet MS",sans-serif;
+  --ui:"Nunito","Avenir Next","Segoe UI",sans-serif;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{background:var(--sky);color:var(--ink);font-family:var(--ui);font-weight:700;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0}
+#isle{display:block;width:100%;height:100%}
+.hud{position:fixed;inset:0;pointer-events:none;display:grid;grid-template-rows:auto 1fr auto;gap:8px;
+  padding-block:calc(env(safe-area-inset-top,0px) + 12px) calc(env(safe-area-inset-bottom,0px) + 14px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-width:0}
+.row.low{align-items:flex-end}
+.tag{background:var(--paper);color:var(--ink);border-radius:14px 14px 14px 4px;box-shadow:0 4px 0 var(--shadow);padding:8px 14px;pointer-events:auto}
+.clock{display:flex;align-items:baseline;gap:10px;font-family:var(--display);line-height:1}
+.clock .time{font-size:26px;font-variant-numeric:tabular-nums}
+.clock .day{font:800 11px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.left{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.purse{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
+.acorn{width:14px;height:16px;border-radius:45% 45% 50% 50%;background:#b9772f;position:relative;display:inline-block}
+.acorn::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:7px;border-radius:8px 8px 3px 3px;background:#6d4423}
+.asks{display:flex;flex-direction:column;gap:6px}
+.ask{font-size:13px;padding:6px 12px;border-radius:10px 10px 10px 3px}
+.ask.done{opacity:.6;text-decoration:line-through}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.name{font-family:var(--display);font-size:clamp(22px,3.2vw,30px);line-height:1;color:var(--paper);text-shadow:0 3px 0 var(--shadow),0 0 14px var(--shadow)}
+.looks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;pointer-events:auto}
+.looks button{font:800 12px/1 var(--ui);color:var(--ink);background:var(--paper);border:2px solid transparent;border-radius:999px;padding:8px 12px;cursor:pointer;opacity:.82}
+.looks button[aria-pressed="true"]{border-color:var(--accent);opacity:1}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mid{position:relative;min-height:0}
+.toast{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:14px;white-space:nowrap;opacity:0;transition:opacity .3s,top .3s}
+.toast.show{opacity:1;top:0}
+.talk{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);border:2px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:18px 18px 18px 6px;padding:14px 18px 16px;cursor:pointer}
+.talk .who{display:inline-block;font-family:var(--display);font-size:17px;line-height:1;color:var(--paper);background:var(--leaf);border-radius:999px;padding:6px 14px;margin:-28px 0 8px -4px;box-shadow:0 3px 0 var(--shadow)}
+.talk p{margin:0;font-size:17px;line-height:1.45;min-height:2.9em}
+.talk .more{position:absolute;right:16px;bottom:10px;width:0;height:0;border:7px solid transparent;border-top-color:var(--accent);border-bottom:0;animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.picks button{font:800 14px/1 var(--ui);color:var(--paper);background:var(--accent);border:0;border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:0 3px 0 var(--shadow)}
+.picks button.quiet{background:transparent;color:var(--ink);box-shadow:none;border:2px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.pockets{position:absolute;right:0;bottom:0;width:min(330px,100%);padding:14px}
+.pockets h2{margin:0 0 10px;font:700 18px/1 var(--display)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{aspect-ratio:1;border-radius:12px;background:color-mix(in srgb,var(--ink) 9%,transparent);display:grid;place-items:center;position:relative}
+.slot span{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:9px;letter-spacing:.02em;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+.it{width:46%;aspect-ratio:1;border-radius:50%;margin-bottom:10px;box-shadow:inset -4px -5px 0 rgba(0,0,0,.14)}
+.it.moth{border-radius:60% 60% 20% 60%;box-shadow:none;transform:rotate(45deg) scale(.8);position:relative}
+.it.moth::after{content:"";position:absolute;inset:0;border-radius:60% 60% 20% 60%;background:inherit;transform:rotate(-90deg) translate(-60%,-60%)}
+.hint{font-size:12px;color:var(--soft);margin-top:10px}
+.keys{font-size:12px;color:var(--ink);background:color-mix(in srgb,var(--paper) 70%,transparent);border-radius:10px;padding:6px 10px;max-width:28ch;line-height:1.5}
+.pads{display:flex;align-items:flex-end;gap:10px;pointer-events:auto}
+.pad{font:800 13px/1.1 var(--ui);color:var(--ink);background:var(--paper);border:0;border-radius:50%;width:62px;height:62px;cursor:pointer;box-shadow:0 5px 0 var(--shadow)}
+.pad.act{width:96px;height:96px;font-size:15px;color:var(--paper);background:var(--accent);padding:6px}
+.pad:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
+.pad.idle{opacity:.7}
+#stick{position:fixed;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;background:color-mix(in srgb,var(--paper) 35%,transparent);border:2px solid var(--paper);pointer-events:none}
+#stick b{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--paper);box-shadow:0 3px 0 var(--shadow)}
+@media (max-width:560px){.keys{display:none}.pad.act{width:80px;height:80px}.talk p{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.talk .more{animation:none}.toast{transition:none}}
+</style>
+
+<div id="stage"><canvas id="isle"></canvas></div>
+<div id="stick" hidden><b></b></div>
+
+<div class="hud">
+  <div class="row">
+    <div class="left">
+      <div class="tag clock"><span class="time" id="time">10:24</span><span class="day" id="day">Sat 5 Dec</span></div>
+      <div class="tag purse"><i class="acorn"></i><span id="acorns">0</span></div>
+      <div class="asks" id="asks"></div>
+    </div>
+    <div class="right">
+      <div class="name">Plumfield</div>
+      <div class="looks" role="group" aria-label="Art direction">
+        <button id="l-spring" data-l="spring" aria-pressed="true">Spring paper</button>
+        <button id="l-harvest" data-l="harvest" aria-pressed="false">Harvest</button>
+        <button id="l-night" data-l="night" aria-pressed="false">Lantern night</button>
+      </div>
+    </div>
+  </div>
+  <div class="mid">
+    <div class="tag toast" id="toast"></div>
+    <div class="tag pockets" id="pockets" hidden>
+      <h2>Pockets</h2>
+      <div class="grid" id="grid"></div>
+      <div class="hint">Bramble at the stall buys anything you carry.</div>
+    </div>
+    <div class="tag talk" id="talk" hidden>
+      <span class="who" id="who">Odo</span>
+      <p id="words"></p>
+      <div class="picks" id="picks" hidden></div>
+      <i class="more" id="more"></i>
+    </div>
+  </div>
+  <div class="row low">
+    <div class="keys">Drag or WASD to walk · E to act · Q for pockets</div>
+    <div class="pads">
+      <button class="pad" id="bag">Pockets</button>
+      <button class="pad act idle" id="act">Swing net</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+var canvas=document.getElementById('isle');
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0xcfeaf2,60,150);
+var camera=new THREE.PerspectiveCamera(38,1,0.1,400);
+function resize(){renderer.setSize(window.innerWidth,window.innerHeight,false);camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();
+
+var seed=4711;
+function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+function rr(a,b){return a+(b-a)*rnd();}
+function $(id){return document.getElementById(id);}
+
+var LOOKS={
+  spring:{sky:0xcfeaf2,sea:0x7fd0d8,sand:0xf3e3b3,grassA:0x9ed08a,grassB:0x86c27a,path:0xecd9a8,pond:0x8ddbe6,canopy:[0x6fbf73,0xf3a6b8,0x8fd19a],pine:0x4f9a72,trunk:0x8a5a3c,wall:0xfff3d6,roofs:[0xe07a5f,0x5f9ea0,0xe9c46a],glass:0xbfe3ee,flowers:[0xffffff,0xff8fab,0xffd166,0xb69cff],sun:0xfff3dd,sunI:0.45,hemiTop:0xffffff,hemiLow:0x9fc49a,hemiI:0.6,lamp:0,accent:'#e4572e',leaf:'#3f9d6b',paper:'#fff8e6',ink:'#3b3350',soft:'#7d7491',glow:false},
+  harvest:{sky:0xf6dcb0,sea:0x6fb3b0,sand:0xe9cf96,grassA:0xcbb65a,grassB:0xb49c43,path:0xe6c690,pond:0x7fc4c0,canopy:[0xd9772b,0xb8442e,0xe3a02c],pine:0x6f7f3c,trunk:0x6e4428,wall:0xf7e6c4,roofs:[0x7a3e2b,0x9c5b2e,0x556b4a],glass:0xf2d9a0,flowers:[0xf2e2b0,0xe07a3f,0xc94f3a,0xf0b84a],sun:0xffd9a0,sunI:0.5,hemiTop:0xffe9c4,hemiLow:0xa98a4a,hemiI:0.55,lamp:0,accent:'#b8442e',leaf:'#6f7f3c',paper:'#fff3da',ink:'#43301f',soft:'#8a7359',glow:false},
+  night:{sky:0x1b2145,sea:0x1f3a6a,sand:0x4a5078,grassA:0x2f5560,grassB:0x284957,path:0x565c80,pond:0x2c5a94,canopy:[0x24586e,0x2f6a6a,0x3a4f86],pine:0x1f4a5c,trunk:0x2e2a44,wall:0x5a5f8a,roofs:[0x2c2f55,0x3a2f5a,0x24405a],glass:0xffd98a,flowers:[0x9fe8ff,0xffb3e6,0xfff3a6,0xb8a6ff],sun:0x8fa3ff,sunI:0.32,hemiTop:0x6f7fd0,hemiLow:0x1a2440,hemiI:0.62,lamp:1.5,accent:'#f2b84b',leaf:'#5f6fc7',paper:'#f3ecff',ink:'#262a52',soft:'#6d7099',glow:true}
+};
+var look=LOOKS.spring;
+
+var hemi=new THREE.HemisphereLight(0xffffff,0x99bb99,0.78);scene.add(hemi);
+var sun=new THREE.DirectionalLight(0xffffff,0.85);sun.position.set(-18,32,14);scene.add(sun);
+
+/* ---------- island ---------- */
+var seaMat=new THREE.MeshLambertMaterial(),sandMat=new THREE.MeshLambertMaterial(),pathMat=new THREE.MeshLambertMaterial(),pondMat=new THREE.MeshLambertMaterial();
+var sea=new THREE.Mesh(new THREE.CircleGeometry(400,40),seaMat);sea.rotation.x=-Math.PI/2;sea.position.y=-0.5;scene.add(sea);
+var sand=new THREE.Mesh(new THREE.CylinderGeometry(37,39,0.5,56),sandMat);sand.position.y=-0.3;scene.add(sand);
+var grassGeo=new THREE.CircleGeometry(34,64,0,Math.PI*2);grassGeo.rotateX(-Math.PI/2);
+var grassSub=new THREE.PlaneGeometry(70,70,50,50);grassSub.rotateX(-Math.PI/2);
+(function(){var p=grassSub.attributes.position,keep=[];grassSub.setAttribute('color',new THREE.BufferAttribute(new Float32Array(p.count*3),3));void keep;})();
+var grassMat=new THREE.MeshLambertMaterial({vertexColors:true});
+var grass=new THREE.Mesh(grassSub,grassMat);grass.position.y=0;scene.add(grass);
+/* trim the square of grass to a circle by pulling outside vertices under the sand */
+(function(){var p=grassSub.attributes.position;for(var i=0;i<p.count;i++){var x=p.getX(i),z=p.getZ(i),r=Math.sqrt(x*x+z*z);if(r>34){var k=34/r;p.setX(i,x*k);p.setZ(i,z*k);p.setY(i,-0.06);}}p.needsUpdate=true;grassSub.computeVertexNormals();})();
+function paintGrass(){var p=grassSub.attributes.position,c=grassSub.attributes.color,a=new THREE.Color(look.grassA),b=new THREE.Color(look.grassB),t=new THREE.Color();
+  for(var i=0;i<p.count;i++){var x=p.getX(i),z=p.getZ(i),n=Math.sin(x*0.33)*Math.cos(z*0.29)+Math.sin((x+z)*0.17);t.copy(n>0.25?b:a);c.setXYZ(i,t.r,t.g,t.b);}c.needsUpdate=true;}
+var ringPath=new THREE.Mesh(new THREE.RingGeometry(10.5,12.8,56),pathMat);ringPath.rotation.x=-Math.PI/2;ringPath.position.y=0.03;scene.add(ringPath);
+function spur(x,z,len,ang){var m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,len),pathMat);m.rotation.x=-Math.PI/2;m.rotation.z=ang;m.position.set(x,0.03,z);scene.add(m);}
+spur(-12.4,-11.6,8,-0.82);spur(12.4,-11.6,8,0.82);spur(-15.5,4.6,7,1.28);spur(0,17,9,0);
+var pond=new THREE.Mesh(new THREE.CircleGeometry(5.2,36),pondMat);pond.rotation.x=-Math.PI/2;pond.position.y=0.04;scene.add(pond);
+var pondRim=new THREE.Mesh(new THREE.RingGeometry(5.2,5.9,36),sandMat);pondRim.rotation.x=-Math.PI/2;pondRim.position.y=0.035;scene.add(pondRim);
+
+var blocks=[{x:0,z:0,r:5.6}];
+
+/* ---------- houses ---------- */
+var wallMat=new THREE.MeshLambertMaterial(),glassMat=new THREE.MeshBasicMaterial(),doorMat=new THREE.MeshLambertMaterial({color:0x6d4423}),roofMats=[];
+var lamps=[];
+function house(x,z,ri){
+  var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.atan2(-x,-z);
+  var body=new THREE.Mesh(new THREE.BoxGeometry(5.2,3.2,4.4),wallMat);body.position.y=1.6;g.add(body);
+  var rm=new THREE.MeshLambertMaterial({flatShading:true});roofMats[ri]=rm;
+  var roof=new THREE.Mesh(new THREE.ConeGeometry(4.5,2.6,4),rm);roof.rotation.y=Math.PI/4;roof.position.y=4.5;roof.scale.set(1,1,0.9);g.add(roof);
+  var chim=new THREE.Mesh(new THREE.BoxGeometry(0.7,1.6,0.7),wallMat);chim.position.set(1.5,4.8,-0.4);g.add(chim);
+  var door=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.9,0.12),doorMat);door.position.set(0,0.95,2.22);g.add(door);
+  [-1.6,1.6].forEach(function(wx){var w=new THREE.Mesh(new THREE.BoxGeometry(0.95,0.95,0.1),glassMat);w.position.set(wx,1.9,2.22);g.add(w);});
+  scene.add(g);blocks.push({x:x,z:z,r:3.7});
+  var lx=x*0.78,lz=z*0.78,post=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.1,2.4,6),doorMat);post.position.set(lx+2.6,1.2,lz);scene.add(post);
+  var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.28,10,8),glassMat);bulb.position.set(lx+2.6,2.55,lz);scene.add(bulb);
+  var pl=new THREE.PointLight(0xffc56b,0,20,1.6);pl.position.set(lx+2.6,2.7,lz);scene.add(pl);lamps.push(pl);
+}
+house(-16,-15,0);house(16,-15,1);house(-21,6,2);
+
+/* the stall */
+var awningMat=new THREE.MeshLambertMaterial({flatShading:true});
+(function(){var g=new THREE.Group();g.position.set(19,0,7);g.rotation.y=-0.9;
+  var table=new THREE.Mesh(new THREE.BoxGeometry(4.2,1.1,1.6),doorMat);table.position.y=0.55;g.add(table);
+  [-1.9,1.9].forEach(function(px){var p=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,3.2,6),doorMat);p.position.set(px,1.6,-0.6);g.add(p);});
+  var aw=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,4.6,3,1),awningMat);aw.rotation.z=Math.PI/2;aw.position.set(0,3.3,-0.2);aw.scale.set(0.55,1,1);g.add(aw);
+  scene.add(g);blocks.push({x:19,z:7,r:2.6});})();
+
+/* ---------- trees ---------- */
+var trunkMat=new THREE.MeshLambertMaterial(),canopyMats=[0,1,2].map(function(){return new THREE.MeshLambertMaterial({flatShading:true});}),pineMat=new THREE.MeshLambertMaterial({flatShading:true});
+var ITEMS={plum:{name:'Plum',price:40,c:0x7b4bb3},pear:{name:'Pear',price:55,c:0xd0d94e},butter:{name:'Butter moth',price:120,c:0xf6d24a,moth:true},dusk:{name:'Dusk moth',price:160,c:0xa78bda,moth:true}};
+var fruitMats={plum:new THREE.MeshLambertMaterial({color:ITEMS.plum.c}),pear:new THREE.MeshLambertMaterial({color:ITEMS.pear.c})};
+var fruitGeo=new THREE.SphereGeometry(0.34,10,8),trees=[],drops=[];
+function growFruit(t){[[1.3,2.6,0.9],[-1.2,2.9,0.8],[0.1,2.3,1.6]].forEach(function(p){var f=new THREE.Mesh(fruitGeo,fruitMats[t.kind]);f.position.set(p[0],p[1],p[2]);t.g.add(f);t.fruit.push(f);});}
+function fruitTree(x,z,kind,ci){
+  var g=new THREE.Group();g.position.set(x,0,z);
+  var tr=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.5,2.4,7),trunkMat);tr.position.y=1.2;g.add(tr);
+  [[0,3.6,0,1.9],[1.1,3.0,0.4,1.4],[-1.0,3.1,-0.3,1.5]].forEach(function(b){var m=new THREE.Mesh(new THREE.IcosahedronGeometry(b[3],1),canopyMats[ci]);m.position.set(b[0],b[1],b[2]);g.add(m);});
+  scene.add(g);var t={g:g,x:x,z:z,kind:kind,fruit:[],shake:0,regrow:0};growFruit(t);trees.push(t);blocks.push({x:x,z:z,r:0.9});
+}
+fruitTree(-7,-17,'plum',0);fruitTree(6,-19,'plum',1);fruitTree(-24,-5,'plum',0);fruitTree(-9,15,'pear',2);fruitTree(9,16,'pear',0);fruitTree(24,-3,'pear',1);fruitTree(-16,18,'plum',2);fruitTree(15,19,'pear',2);
+(function(){for(var i=0;i<16;i++){var a=i/16*6.283+rr(-0.12,0.12),r=rr(29,32),x=Math.cos(a)*r,z=Math.sin(a)*r;if(z>18&&Math.abs(x)<16){continue;}
+  var g=new THREE.Group();g.position.set(x,0,z);var k=rr(0.9,1.4);g.scale.setScalar(k);
+  var tr=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.35,1.2,6),trunkMat);tr.position.y=0.6;g.add(tr);
+  [[2.2,1.9,2.6],[3.7,1.5,2.2],[5,1.0,1.8]].forEach(function(c){var m=new THREE.Mesh(new THREE.ConeGeometry(c[1],c[2],7),pineMat);m.position.y=c[0];g.add(m);});
+  scene.add(g);blocks.push({x:x,z:z,r:0.8});}})();
+
+/* flowers */
+var FLOWERS=220,flowerMat=new THREE.MeshLambertMaterial(),flowers=new THREE.InstancedMesh(new THREE.SphereGeometry(0.2,6,5),flowerMat,FLOWERS),flowerIdx=[],dummy=new THREE.Object3D();
+var patches=[[-12,9],[11,8],[-3,-24],[22,-12],[-26,14],[4,25]];
+(function(){for(var i=0;i<FLOWERS;i++){var p=patches[i%patches.length],x=p[0]+rr(-3.5,3.5),z=p[1]+rr(-3.5,3.5);dummy.position.set(x,0.2,z);var k=rr(0.7,1.3);dummy.scale.set(k,k*0.8,k);dummy.updateMatrix();flowers.setMatrixAt(i,dummy.matrix);flowerIdx.push(Math.floor(rnd()*4));}})();
+scene.add(flowers);
+
+/* ---------- neighbours ---------- */
+var eyeMat=new THREE.MeshBasicMaterial({color:0x2a2440}),sproutMat=new THREE.MeshLambertMaterial({color:0x58b368}),markMat=new THREE.MeshBasicMaterial({color:0xffffff});
+function neighbour(name,color,x,z){
+  var g=new THREE.Group();g.position.set(x,0,z);
+  var bm=new THREE.MeshLambertMaterial({color:color});
+  var body=new THREE.Mesh(new THREE.SphereGeometry(0.95,16,12),bm);body.scale.set(1,1.12,0.95);body.position.y=1.15;g.add(body);
+  [-0.32,0.32].forEach(function(ex){var e=new THREE.Mesh(new THREE.SphereGeometry(0.1,8,6),eyeMat);e.position.set(ex,1.45,0.84);g.add(e);
+    var f=new THREE.Mesh(new THREE.SphereGeometry(0.26,8,6),bm);f.scale.set(1,0.6,1.3);f.position.set(ex*1.3,0.14,0.2);g.add(f);});
+  var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.05,0.5,5),sproutMat);stem.position.y=2.4;g.add(stem);
+  [-1,1].forEach(function(sd){var l=new THREE.Mesh(new THREE.SphereGeometry(0.26,8,6),sproutMat);l.scale.set(1.3,0.25,0.7);l.position.set(sd*0.3,2.68,0);l.rotation.z=sd*0.5;g.add(l);});
+  var mark=new THREE.Mesh(new THREE.OctahedronGeometry(0.26,0),markMat);mark.position.y=3.5;mark.visible=false;g.add(mark);
+  scene.add(g);
+  return {name:name,g:g,mark:mark,home:new THREE.Vector3(x,0,z),goal:new THREE.Vector3(x,0,z),wait:rr(1,4),color:'#'+new THREE.Color(color).getHexString(),ph:rr(0,6)};
+}
+var odo=neighbour('Odo',0x7fb77e,-12,-10),pim=neighbour('Pim',0xf4a582,12.5,-10),bramble=neighbour('Bramble',0x9a8bd0,17.2,8.6),fenn=neighbour('Fenn',0xf0cf65,-3,13);
+bramble.still=true;
+var folk=[odo,pim,bramble,fenn];
+
+/* ---------- moths ---------- */
+var mothMats={butter:new THREE.MeshBasicMaterial({color:ITEMS.butter.c,side:THREE.DoubleSide}),dusk:new THREE.MeshBasicMaterial({color:ITEMS.dusk.c,side:THREE.DoubleSide})};
+var wingGeo=new THREE.CircleGeometry(0.26,6);wingGeo.translate(0.24,0,0);
+var moths=[];
+function moth(kind,p){var g=new THREE.Group(),w=[];[1,-1].forEach(function(sd){var piv=new THREE.Group(),m=new THREE.Mesh(wingGeo,mothMats[kind]);m.rotation.x=-Math.PI/2;m.scale.x=sd;piv.add(m);g.add(piv);w.push(piv);});
+  var glow=new THREE.PointLight(ITEMS[kind].c,0,6,2);g.add(glow);scene.add(g);
+  moths.push({g:g,w:w,kind:kind,hx:p[0],hz:p[1],a:rr(0.5,0.9),b:rr(0.6,1.1),ph:rr(0,6),away:0,glow:glow});}
+moth('butter',patches[0]);moth('butter',patches[1]);moth('dusk',patches[2]);moth('butter',patches[3]);moth('dusk',patches[4]);moth('butter',patches[5]);
+
+/* ---------- the visitor ---------- */
+var hero=new THREE.Group(),shirtMat=new THREE.MeshLambertMaterial({color:0x3f7fbf}),skinMat=new THREE.MeshLambertMaterial({color:0xd9a074}),hatMat=new THREE.MeshLambertMaterial({color:0xe4572e}),legMat=new THREE.MeshLambertMaterial({color:0x3b3350});
+var limbs={},net=new THREE.Group();
+(function(){
+  var torso=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.52,0.95,10),shirtMat);torso.position.y=1.02;hero.add(torso);
+  var head=new THREE.Mesh(new THREE.SphereGeometry(0.5,14,10),skinMat);head.position.y=1.92;hero.add(head);
+  [-0.18,0.18].forEach(function(ex){var e=new THREE.Mesh(new THREE.SphereGeometry(0.06,6,5),eyeMat);e.position.set(ex,1.95,0.46);hero.add(e);});
+  var brim=new THREE.Mesh(new THREE.CylinderGeometry(0.78,0.78,0.07,16),hatMat);brim.position.y=2.2;hero.add(brim);
+  var cap=new THREE.Mesh(new THREE.SphereGeometry(0.46,12,8,0,6.283,0,Math.PI/2),hatMat);cap.position.y=2.2;hero.add(cap);
+  ['l','r'].forEach(function(s,i){var sd=i?1:-1;
+    var hip=new THREE.Group();hip.position.set(sd*0.2,0.58,0);var leg=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.13,0.6,6),legMat);leg.position.y=-0.28;hip.add(leg);hero.add(hip);limbs['leg'+s]=hip;
+    var sh=new THREE.Group();sh.position.set(sd*0.52,1.38,0);var arm=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.6,6),shirtMat);arm.position.y=-0.28;sh.add(arm);hero.add(sh);limbs['arm'+s]=sh;});
+  var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,1.8,5),doorMat);pole.position.y=0.9;net.add(pole);
+  var hoop=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.04,5,14),doorMat);hoop.position.y=2.1;net.add(hoop);
+  var mesh=new THREE.Mesh(new THREE.SphereGeometry(0.42,10,6,0,6.283,Math.PI/2,Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.5,side:THREE.DoubleSide}));mesh.position.y=2.1;mesh.rotation.x=Math.PI/2;net.add(mesh);
+  net.position.set(0.55,0.9,0.2);net.visible=false;hero.add(net);
+  hero.position.set(0,0,15);scene.add(hero);
+})();
+var shadowMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.16,depthWrite:false});
+var blob=new THREE.Mesh(new THREE.CircleGeometry(0.62,16),shadowMat);blob.rotation.x=-Math.PI/2;blob.position.y=0.05;scene.add(blob);
+
+/* ---------- art direction ---------- */
+function applyLook(key){
+  look=LOOKS[key];
+  scene.background=new THREE.Color(look.sky);scene.fog.color.set(look.sky);
+  hemi.color.set(look.hemiTop);hemi.groundColor.set(look.hemiLow);hemi.intensity=look.hemiI;sun.color.set(look.sun);sun.intensity=look.sunI;
+  seaMat.color.set(look.sea);sandMat.color.set(look.sand);pathMat.color.set(look.path);pondMat.color.set(look.pond);
+  wallMat.color.set(look.wall);glassMat.color.set(look.glass);awningMat.color.set(look.roofs[0]);
+  roofMats.forEach(function(m,i){m.color.set(look.roofs[i]);});
+  trunkMat.color.set(look.trunk);pineMat.color.set(look.pine);canopyMats.forEach(function(m,i){m.color.set(look.canopy[i]);});
+  var c=new THREE.Color();for(var i=0;i<FLOWERS;i++){c.set(look.flowers[flowerIdx[i]]);flowers.setColorAt(i,c);}flowers.instanceColor.needsUpdate=true;
+  flowerMat.emissive.set(look.glow?0x333355:0x000000);
+  lamps.forEach(function(l){l.intensity=look.lamp;});moths.forEach(function(m){m.glow.intensity=look.glow?0.9:0;});
+  markMat.color.set(look.accent);paintGrass();
+  var st=document.documentElement.style;st.setProperty('--accent',look.accent);st.setProperty('--leaf',look.leaf);st.setProperty('--paper',look.paper);st.setProperty('--ink',look.ink);st.setProperty('--soft',look.soft);
+  st.setProperty('--sky','#'+new THREE.Color(look.sky).getHexString());
+  document.querySelectorAll('.looks button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===key?'true':'false');});
+  try{localStorage.setItem('plumfield-look',key);}catch(e){}
+}
+document.querySelectorAll('.looks button').forEach(function(b){b.addEventListener('click',function(){applyLook(b.dataset.l);});});
+
+/* ---------- pockets, acorns, asks ---------- */
+var pockets=[],CAP=12,acorns=0;
+var asks=[{who:'Odo',want:'plum',n:3,pay:300,done:false,label:'3 plums for Odo'},{who:'Pim',want:'moth',n:2,pay:400,done:false,label:'2 moths for Pim'}];
+function count(kind){return pockets.filter(function(k){return kind==='moth'?ITEMS[k].moth:k===kind;}).length;}
+function take(kind,n){for(var i=pockets.length-1;i>=0&&n>0;i--){if(kind==='moth'?ITEMS[pockets[i]].moth:pockets[i]===kind){pockets.splice(i,1);n--;}}}
+function hex(n){return '#'+new THREE.Color(n).getHexString();}
+function drawHud(){
+  $('acorns').textContent=acorns.toLocaleString();
+  var g=$('grid');g.textContent='';
+  for(var i=0;i<CAP;i++){var s=document.createElement('div');s.className='slot';
+    if(pockets[i]){var it=ITEMS[pockets[i]],d=document.createElement('i');d.className='it'+(it.moth?' moth':'');d.style.background=hex(it.c);s.appendChild(d);var n=document.createElement('span');n.textContent=it.name;s.appendChild(n);}
+    g.appendChild(s);}
+  var a=$('asks');a.textContent='';
+  asks.forEach(function(q){var d=document.createElement('div');d.className='tag ask'+(q.done?' done':'');d.textContent=q.label+(q.done?'':'  '+Math.min(q.n,count(q.want))+'/'+q.n);a.appendChild(d);});
+  odo.mark.visible=!asks[0].done;pim.mark.visible=!asks[1].done;
+}
+var toastT=0;
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');toastT=1.8;}
+function pocket(kind){if(pockets.length>=CAP){toast('Pockets are full');return false;}pockets.push(kind);toast('+1 '+ITEMS[kind].name);drawHud();return true;}
+
+/* ---------- talk ---------- */
+var talk={open:false,pages:[],i:0,shown:0,full:'',picks:null};
+function say(n,pages,picks){talk.open=true;talk.pages=pages;talk.i=0;talk.picks=picks||null;$('who').textContent=n.name;$('who').style.background=n.color;$('talk').hidden=false;$('pockets').hidden=true;page();}
+function page(){talk.full=talk.pages[talk.i];talk.shown=0;$('words').textContent='';$('picks').hidden=true;$('more').hidden=true;}
+function endPage(){talk.shown=talk.full.length;$('words').textContent=talk.full;var lastPage=talk.i===talk.pages.length-1;
+  if(lastPage&&talk.picks){var p=$('picks');p.textContent='';talk.picks.forEach(function(k,i){var b=document.createElement('button');b.id='pick-'+i;b.textContent=k.label;if(i>0){b.className='quiet';}
+    b.addEventListener('click',function(ev){ev.stopPropagation();closeTalk();k.go();});p.appendChild(b);});p.hidden=false;}else{$('more').hidden=false;}}
+function closeTalk(){talk.open=false;$('talk').hidden=true;}
+function advance(){if(!talk.open){return;}if(talk.shown<talk.full.length){endPage();return;}if(talk.i<talk.pages.length-1){talk.i++;page();return;}if(!talk.picks){closeTalk();}}
+$('talk').addEventListener('click',advance);
+function timeLine(){var d=new Date(),h=d.getHours();
+  if(h<6){return 'Still up? The moths are the only ones awake at this hour. And me.';}
+  if(h<11){return 'Morning! The dew is still on the plums. Best time to shake a tree.';}
+  if(h<15){return 'Midday already. Bramble naps behind the stall around now, but will wake up for a sale.';}
+  if(h<19){return 'The light goes gold about now. Dusk moths come out by the far flower beds.';}
+  return 'Evening. Odo leaves a lamp on for anyone walking home late.';}
+function talkTo(n){
+  if(n===odo){var q=asks[0];
+    if(q.done){say(n,['Plum jam on toast. You have no idea how happy I am.','Shake a tree whenever you like. They grow back.']);}
+    else if(count('plum')>=3){say(n,['Wait. Is that plum I can smell?','Are those three for me?'],[{label:'Give 3 plums',go:function(){take('plum',3);q.done=true;acorns+=q.pay;drawHud();say(n,['Oh, you star! Here, 300 acorns. I insist.']);toast('+300 acorns');}},{label:'Not yet',go:function(){}}]);}
+    else{say(n,['Morning, neighbour! I am making jam and I am short of plums.','Could you bring me three? The trees by the north path are heavy with them.']);}}
+  else if(n===pim){var p=asks[1];
+    if(p.done){say(n,['They are settling in nicely. I let them out at night, of course.']);}
+    else if(count('moth')>=2){say(n,['Careful, careful. Are those moths for my lantern jar?'],[{label:'Give 2 moths',go:function(){take('moth',2);p.done=true;acorns+=p.pay;drawHud();say(n,['Look at them go. 400 acorns, and my thanks.']);toast('+400 acorns');}},{label:'Keep them',go:function(){}}]);}
+    else{say(n,['I keep a lantern jar, but it is empty.','Two moths would do it. They like the flower beds, and a quiet step.']);}}
+  else if(n===bramble){var sum=pockets.reduce(function(s,k){return s+ITEMS[k].price;},0);
+    if(!pockets.length){say(n,['Bramble buys, Bramble sells. Mostly buys.','Come back with full pockets.']);}
+    else{say(n,['Let me see what you have there.','I can do '+sum+' acorns for the lot.'],[{label:'Sell everything',go:function(){acorns+=sum;pockets=[];drawHud();toast('+'+sum+' acorns');}},{label:'Keep it',go:function(){}}]);}}
+  else{say(n,[timeLine(),'I do nothing all day and I am very good at it.']);}
+}
+
+/* ---------- input ---------- */
+var stick={on:false,id:null,ox:0,oy:0,x:0,y:0},keys={},stickEl=$('stick'),knob=stickEl.firstElementChild;
+canvas.addEventListener('pointerdown',function(e){if(talk.open){advance();return;}if(stick.on){return;}stick.on=true;stick.id=e.pointerId;stick.ox=e.clientX;stick.oy=e.clientY;stick.x=stick.y=0;
+  try{canvas.setPointerCapture(e.pointerId);}catch(x){}stickEl.hidden=false;stickEl.style.left=e.clientX+'px';stickEl.style.top=e.clientY+'px';knob.style.transform='';});
+canvas.addEventListener('pointermove',function(e){if(!stick.on||e.pointerId!==stick.id){return;}var dx=(e.clientX-stick.ox)/52,dy=(e.clientY-stick.oy)/52,l=Math.sqrt(dx*dx+dy*dy);
+  if(l>1){dx/=l;dy/=l;}stick.x=dx;stick.y=dy;knob.style.transform='translate('+dx*36+'px,'+dy*36+'px)';});
+function lift(e){if(e.pointerId!==stick.id){return;}stick.on=false;stick.x=stick.y=0;stickEl.hidden=true;}
+canvas.addEventListener('pointerup',lift);canvas.addEventListener('pointercancel',lift);
+window.addEventListener('keydown',function(e){var k=e.key.toLowerCase();keys[k]=true;if(k==='e'||k===' '){e.preventDefault();act();}else if(k==='q'||k==='i'){toggleBag();}});
+window.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;});
+function toggleBag(){if(talk.open){return;}$('pockets').hidden=!$('pockets').hidden;}
+$('bag').addEventListener('click',toggleBag);$('act').addEventListener('click',act);
+
+/* ---------- acting ---------- */
+var target=null,swing=0,face=0;
+function findTarget(){
+  var best=null,bd=1e9,hx=hero.position.x,hz=hero.position.z,d;
+  folk.forEach(function(n){d=Math.hypot(n.g.position.x-hx,n.g.position.z-hz);if(d<3&&d<bd){bd=d;best={kind:'talk',n:n,label:'Talk to '+n.name};}});
+  drops.forEach(function(f){if(f.vy!==0){return;}d=Math.hypot(f.m.position.x-hx,f.m.position.z-hz);if(d<1.9&&d-1<bd){bd=d-1;best={kind:'pick',f:f,label:'Pick up '+ITEMS[f.kind].name.toLowerCase()};}});
+  moths.forEach(function(m){if(m.away>0){return;}d=Math.hypot(m.g.position.x-hx,m.g.position.z-hz);if(d<2.9&&d-0.5<bd){bd=d-0.5;best={kind:'catch',m:m,label:'Catch moth'};}});
+  trees.forEach(function(t){if(!t.fruit.length||t.shake>0){return;}d=Math.hypot(t.x-hx,t.z-hz);if(d<2.7&&d<bd){bd=d;best={kind:'shake',t:t,label:'Shake tree'};}});
+  return best;
+}
+function act(){
+  if(talk.open){advance();return;}
+  var t=target;
+  if(!t){swing=0.45;return;}
+  if(t.kind==='talk'){face=Math.atan2(t.n.g.position.x-hero.position.x,t.n.g.position.z-hero.position.z);talkTo(t.n);}
+  else if(t.kind==='pick'){if(pocket(t.f.kind)){scene.remove(t.f.m);drops.splice(drops.indexOf(t.f),1);}}
+  else if(t.kind==='catch'){swing=0.45;face=Math.atan2(t.m.g.position.x-hero.position.x,t.m.g.position.z-hero.position.z);if(pocket(t.m.kind)){t.m.away=28;t.m.g.visible=false;}}
+  else if(t.kind==='shake'){var tr=t.t;tr.shake=0.7;tr.regrow=45;
+    tr.fruit.forEach(function(f,i){var a=i*2.1+rr(0,1),w=new THREE.Vector3();f.getWorldPosition(w);tr.g.remove(f);f.position.copy(w);scene.add(f);
+      drops.push({m:f,kind:tr.kind,vy:0.01,tx:tr.x+Math.cos(a)*2.1,tz:tr.z+Math.sin(a)*2.1,delay:0.25+i*0.12,bounced:false});});tr.fruit=[];}
+}
+
+/* ---------- loop ---------- */
+var last=performance.now(),T=0,walk=0,camPos=new THREE.Vector3(0,17,33),look3=new THREE.Vector3(),clockT=0;
+function tickClock(){var d=new Date(),h=d.getHours(),m=d.getMinutes();$('time').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+  $('day').textContent=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];}
+function frame(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;T+=dt;
+  clockT-=dt;if(clockT<=0){clockT=5;tickClock();}
+
+  /* walk */
+  var mx=stick.x,mz=stick.y;
+  var kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+  if(kx||kz){var kl=Math.hypot(kx,kz);mx=kx/kl;mz=kz/kl;}
+  if(talk.open){mx=mz=0;}
+  var mag=Math.hypot(mx,mz),hp=hero.position;
+  if(mag>0.12){hp.x+=mx*6.2*dt;hp.z+=mz*6.2*dt;face=Math.atan2(mx,mz);walk+=dt*11*mag;$('pockets').hidden=true;}else{walk+=(Math.round(walk/Math.PI)*Math.PI-walk)*Math.min(1,dt*10);}
+  blocks.forEach(function(b){var dx=hp.x-b.x,dz=hp.z-b.z,d=Math.hypot(dx,dz),min=b.r+0.5;if(d<min&&d>0.001){hp.x=b.x+dx/d*min;hp.z=b.z+dz/d*min;}});
+  var hr=Math.hypot(hp.x,hp.z);if(hr>32.5){hp.x*=32.5/hr;hp.z*=32.5/hr;}
+  var dr=face-hero.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));hero.rotation.y+=dr*Math.min(1,dt*12);
+  var sw=Math.sin(walk)*0.7*(mag>0.12?1:0.4);limbs.legl.rotation.x=sw;limbs.legr.rotation.x=-sw;limbs.arml.rotation.x=-sw*0.8;
+  hp.y=Math.abs(Math.sin(walk))*0.12;blob.position.x=hp.x;blob.position.z=hp.z;
+  if(swing>0){swing-=dt;net.visible=true;var k=1-swing/0.45;net.rotation.x=-0.6+k*2.0;limbs.armr.rotation.x=-2.2+k*2.0;}else{net.visible=false;limbs.armr.rotation.x=sw*0.8;}
+
+  /* trees and falling fruit */
+  trees.forEach(function(t){if(t.shake>0){t.shake-=dt;t.g.rotation.z=Math.sin(t.shake*40)*0.07*t.shake;}else{t.g.rotation.z=0;}
+    if(!t.fruit.length){t.regrow-=dt;if(t.regrow<=0){growFruit(t);}}});
+  drops.forEach(function(f){if(f.vy===0){f.m.rotation.y+=dt;return;}f.delay-=dt;if(f.delay>0){return;}
+    f.vy-=22*dt;var p=f.m.position;p.y+=f.vy*dt;p.x+=(f.tx-p.x)*Math.min(1,dt*4);p.z+=(f.tz-p.z)*Math.min(1,dt*4);
+    if(p.y<=0.34){p.y=0.34;if(!f.bounced){f.bounced=true;f.vy=4.5;}else{f.vy=0;}}});
+
+  /* neighbours */
+  folk.forEach(function(n){var p=n.g.position,dx=hp.x-p.x,dz=hp.z-p.z,d=Math.hypot(dx,dz),want;
+    if(d<4.5||n.still){want=d<9?Math.atan2(dx,dz):n.g.rotation.y;}
+    else{n.wait-=dt;if(n.wait<=0){n.wait=rr(3,7);n.goal.set(n.home.x+rr(-3,3),0,n.home.z+rr(-3,3));}
+      var gx=n.goal.x-p.x,gz=n.goal.z-p.z,gd=Math.hypot(gx,gz);if(gd>0.2){p.x+=gx/gd*1.3*dt;p.z+=gz/gd*1.3*dt;want=Math.atan2(gx,gz);}else{want=n.g.rotation.y;}}
+    var r=want-n.g.rotation.y;r=Math.atan2(Math.sin(r),Math.cos(r));n.g.rotation.y+=r*Math.min(1,dt*6);
+    p.y=Math.abs(Math.sin(T*2.2+n.ph))*0.08;n.g.scale.y=1+Math.sin(T*2.2+n.ph)*0.03;
+    n.mark.rotation.y=T*2;n.mark.position.y=3.5+Math.sin(T*3+n.ph)*0.12;});
+
+  /* moths */
+  moths.forEach(function(m){if(m.away>0){m.away-=dt;if(m.away<=0){m.g.visible=true;}return;}
+    var a=T*m.a+m.ph;m.g.position.set(m.hx+Math.sin(a)*3.4+Math.sin(a*2.7)*0.8,1.3+Math.sin(T*2.4+m.ph)*0.45,m.hz+Math.cos(a*m.b)*3.4);
+    m.g.rotation.y=a;var f=Math.sin(T*22+m.ph)*0.9;m.w[0].rotation.z=f;m.w[1].rotation.z=-f;});
+
+  /* what the button does */
+  target=talk.open?null:findTarget();
+  var ab=$('act'),label=talk.open?'Next':(target?target.label:'Swing net');
+  if(ab.textContent!==label){ab.textContent=label;}
+  ab.classList.toggle('idle',!target&&!talk.open);
+
+  /* talk types itself */
+  if(talk.open&&talk.shown<talk.full.length){talk.shown=Math.min(talk.full.length,talk.shown+dt*46);$('words').textContent=talk.full.slice(0,Math.floor(talk.shown));if(talk.shown>=talk.full.length){endPage();}}
+  if(toastT>0){toastT-=dt;if(toastT<=0){$('toast').classList.remove('show');}}
+
+  /* camera: pulled back on narrow screens so the island still reads */
+  var back=camera.aspect<1?34:25,up=camera.aspect<1?31:22;
+  look3.set(hp.x*0.9,up,hp.z*0.9+back);camPos.lerp(look3,Math.min(1,dt*4));camera.position.copy(camPos);
+  camera.lookAt(camPos.x,0.8,camPos.z-back);
+
+  renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+
+var first='spring';
+try{var saved=localStorage.getItem('plumfield-look');if(saved&&LOOKS[saved]){first=saved;}}catch(e){}
+applyLook(first);drawHud();tickClock();
+requestAnimationFrame(frame);
+})();
+</script>

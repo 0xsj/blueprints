@@ -1831,6 +1831,70 @@ None. A kit is extracted when a second blueprint needs it.
   remain planned. HTTP framing is still server-owned; decoder stream tests
   do not establish arbitrary network-framing guarantees.
 
+## Shared path and query admission (2026-12-05)
+
+- Added `read_path<T>` and `read_query<T>` to the HTTP crate and integrated
+  them into score submission, top-list and player lookup handlers. Endpoints
+  still own DTOs, defaults, public messages, identifier rules and the inclusive
+  1–100 query range. Recognized extractor failures retain private causes.
+  See [the contract](../contracts/behavior/backend-http.md) and
+  [learning note](../notes/backend-parameters.md).
+- Invalid captured values/UTF-8 use the existing 400 `invalid_path` message.
+  Missing route metadata and incompatible capture/type configuration use a
+  generic 500 `http.path_configuration`. Those cases are server defects;
+  they are exercised by an intentionally misconfigured test route, not a
+  new feature route. Query decoding still uses the existing 400 envelope.
+- `make backend-test` passed on macOS with Cargo 1.100.0: formatting, Clippy
+  with warnings denied and all 41 tests. Five new helper tests cover scalar/
+  tuple captures, percent decoding, private input/configuration failures,
+  query defaults and DTO strictness. One new server regression checks exact
+  messages, path-before-query precedence and preserved scores after refusal.
+- The owned local server ran at `127.0.0.1:55358`. HTTP accepted Alice's 42,
+  listed it with `limit=1` and returned her rank. Both `limit=abc` and
+  `limit=101` returned the unchanged query error. Invalid path UTF-8 with
+  an invalid query returned the path error first. The server was stopped
+  after the check.
+- Cargo.lock adds only the existing Tower dependency as a test edge of the
+  HTTP crate; no registry versions/checksums changed. No game/generator files
+  or core shared APIs changed. No full game CI, generated-copy or mobile run
+  is claimed. Request IDs, URL-length policy, logging and runtime lifecycle
+  remain planned.
+
+## Server-owned request correlation (2026-12-05)
+
+- Added typed `RequestId`, the fallible `RequestIdSource` and router-level
+  correlation middleware to the HTTP crate. The server selects its random
+  source at composition. Requests get newly generated 128-bit metadata,
+  displayed as 32 lowercase hex characters. Incoming request-ID headers and
+  typed metadata are replaced; responses receive that same assigned ID.
+  See [the contract](../contracts/behavior/backend-http.md#request-correlation)
+  and [learning note](../notes/backend-request-ids.md).
+- Normal success, validation-error and route/method-fallback responses carry
+  the header and typed response extension. Source failure stops downstream
+  handling and returns a public error without a request-ID header or fallback
+  ID; underlying source details remain private. This has no authentication
+  or idempotency meaning and introduces no request logger.
+- `make backend-test` passed on macOS with Cargo 1.100.0: formatting, Clippy
+  with warnings denied and all 49 tests. Seven new HTTP tests check formatting,
+  per-request assignment, duplicate/non-text inbound headers, metadata,
+  fallbacks, downstream replacement, generation failure, concurrent isolation
+  and OS-source output shape. One new server regression checks the selected
+  middleware; existing API tests now also assert response correlation metadata.
+- Local HTTP checks ran on the owned temporary address `127.0.0.1:56992`.
+  Health, score submission and player lookup, plus 400 invalid JSON and
+  404/405 fallback errors, returned well-formed server-issued IDs with their
+  existing JSON bodies. Duplicate client headers were replaced. The owned
+  server was stopped after the check.
+- Cargo.lock adds getrandom 0.4.3, cfg-if 1.0.5 and r-efi 6.0.0. Existing
+  registry versions/checksums are retained. The new dependency belongs to
+  the HTTP adapter; core shared failures and clocks remain standard-library-only.
+  No game/generator files were changed; no full game CI, generated-copy or
+  mobile run is claimed.
+- Logging, trusted upstream trace propagation, generic business identifiers,
+  runtime deadlines, durable history and authentication remain planned.
+  Pre-router protocol failures, interrupted requests and response-body delivery
+  completion are outside this correlation middleware's guarantees.
+
 ## Tooling
 
 | Piece | Status |
@@ -1843,4 +1907,4 @@ None. A kit is extracted when a second blueprint needs it.
 | iOS simulator smoke script | Run for the generated copy of every blueprint; Intel build under Rosetta on iOS 18 |
 | Android emulator smoke script | Run for the generated copy of every blueprint on the AVD `Automation_Blueprints`; see evidence |
 | Kits | One, `levels`, shared by block-topple, crate-push, tower-defence and circuit-racer |
-| Rust backend | Shared failures, clocks, HTTP failure responses, bounded JSON admission and local in-memory leaderboard service tested on macOS; module extraction, game client, persistence and deployment remain planned |
+| Rust backend | Shared failures, clocks, HTTP admission/responses/request correlation and local in-memory leaderboard service tested on macOS; module extraction, game client, persistence and deployment remain planned |

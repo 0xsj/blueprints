@@ -7,6 +7,7 @@ use blueprints_backend::{
     leaderboard::{BoardDefinition, Leaderboards, MAX_SCORE, demo_boards},
     router,
 };
+use blueprints_http::{REQUEST_ID_HEADER, RequestId};
 use serde_json::{Value, json};
 use tower::ServiceExt;
 
@@ -31,6 +32,21 @@ async fn request(
         .await
         .unwrap();
     let status = response.status();
+    let request_id = response.headers()[REQUEST_ID_HEADER].to_str().unwrap();
+    assert_eq!(request_id.len(), 32);
+    assert!(
+        request_id
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+    );
+    assert_eq!(
+        response
+            .extensions()
+            .get::<RequestId>()
+            .unwrap()
+            .to_string(),
+        request_id
+    );
     assert_eq!(response.headers()["content-type"], "application/json");
     let bytes = to_bytes(response.into_body(), 128 * 1024).await.unwrap();
     (status, serde_json::from_slice(&bytes).unwrap())
@@ -52,6 +68,25 @@ async fn submit(app: &Router, board: &str, player: &str, score: i64) -> Value {
     .await;
     assert_eq!(status, StatusCode::OK, "{response}");
     response
+}
+
+#[tokio::test]
+async fn response_correlation_is_server_issued_without_changing_the_health_body() {
+    let request = Request::builder()
+        .uri("/health")
+        .header(REQUEST_ID_HEADER, "client-selected")
+        .body(Body::empty())
+        .unwrap();
+    let response = app().oneshot(request).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let id = response.headers()[REQUEST_ID_HEADER].to_str().unwrap();
+    assert_eq!(id.len(), 32);
+    assert_ne!(id, "client-selected");
+    let bytes = to_bytes(response.into_body(), 4096).await.unwrap();
+    assert_eq!(
+        serde_json::from_slice::<Value>(&bytes).unwrap(),
+        json!({"status": "ok"})
+    );
 }
 
 #[tokio::test]
@@ -353,6 +388,39 @@ async fn score_body_limit_is_inclusive_and_refusals_do_not_change_the_best() {
         error,
         json!({"error": {
             "code": "body_too_large", "message": "The request body exceeds 1 KiB."
+        }})
+    );
+    assert_eq!(
+        get(&app, "/v1/boards/demo-score/players/alice").await.1["score"],
+        42
+    );
+}
+
+#[tokio::test]
+async fn parameter_rejections_preserve_precedence_copy_and_stored_scores() {
+    let app = app();
+    submit(&app, "demo-score", "alice", 42).await;
+    let expected_path =
+        json!({"error": {"code": "invalid_path", "message": "The path is malformed."}});
+    let (status, error) = get(&app, "/v1/boards/%FF/scores?limit=private-value").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(error, expected_path);
+    let (status, error) = request(
+        &app,
+        "POST",
+        "/v1/boards/%FF/scores",
+        r#"{"player_id":"alice","score":99}"#,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(error, expected_path);
+    let (status, error) = get(&app, "/v1/boards/demo-score/scores?limit=private-value").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(
+        error,
+        json!({"error": {
+            "code": "invalid_query", "message": "The only query parameter is limit, an integer from 1 to 100."
         }})
     );
     assert_eq!(

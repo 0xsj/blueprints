@@ -62,3 +62,6 @@ checksums changed; the core shared crate remains standard-library-only.
 Request IDs, shared path/query decoding, runtime lifecycle and authentication
 remain future work. This slice establishes one reusable reader and one real
 consumer while preserving the current score API.
+
+The subsequent [parameter admission slice](backend-parameters.md) extracts
+typed path/query decoding. The evidence above records the JSON slice.

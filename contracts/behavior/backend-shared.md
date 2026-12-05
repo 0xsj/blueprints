@@ -4,7 +4,8 @@ Status: shared failures, consumed by the existing local service, and an
 injectable [wall clock](backend-clock.md) with an executable example consumer.
 The shared [HTTP failure adapter](backend-http.md) consumes those failures
 from a separate transport crate. Module extraction and further shared services
-remain planned. The local API contract remains [unchanged](backend.md).
+remain planned. The [local API contract](backend.md) records service behavior,
+including the HTTP crate's new request correlation header.
 
 ## Workspace and ownership
 
@@ -66,7 +67,10 @@ the real HTTP response projection. The existing leaderboard HTTP suite remains
 the regression check during workspace migration.
 
 Not provided yet: shared IDs, configuration/runtime abstractions,
-shared path/query admission, logging/metrics, persistence, events or jobs. These are
+logging/metrics, persistence, events or jobs. These are
 separate slices with their own contracts and consumers. The current leaderboard
 still lives in the server and awaits extraction into a module with domain,
 application, ports, infrastructure and transport layers.
+
+HTTP-specific request IDs now live in the transport crate. They do not add a
+generic shared business-ID type or introduce randomness dependencies here.

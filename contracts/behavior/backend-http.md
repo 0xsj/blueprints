@@ -1,9 +1,12 @@
 # Backend HTTP adapters
 
-Status: shared failure responses and bounded JSON admission, implemented by
+Status: shared failure responses, bounded JSON and typed path/query admission, implemented by
 `blueprints-http` in `backend/rust/http` and consumed by the local server.
 Other HTTP/runtime work remains planned. Existing [local API](backend.md)
 responses are preserved.
+
+Request correlation adds `X-Request-ID` headers and typed middleware metadata;
+existing JSON bodies, codes and successful-path statuses are unchanged.
 
 ## Ownership
 
@@ -46,8 +49,72 @@ the selected status/code/message.
 
 The helper imposes no object schema or domain rules. DTOs own fields and
 Serde policies such as `deny_unknown_fields`; domain constructors still own
-business invariants. Path/query decoding remains with the endpoint.
+business invariants. Path/query types and semantic rules remain with the endpoint.
 The score endpoint uses this helper with the original 1 KiB limit and copy.
+
+## Typed path and query parameters
+
+`read_path<T>(&mut parts, invalid_message)` asynchronously decodes the matched
+route's path captures using Axum, returning `Result<T, ApiError>`. `T` is an
+endpoint-selected owned, sendable Serde type, including a scalar, tuple or
+named DTO. The caller supplies the public invalid-input message.
+
+Invalid captured UTF-8 or a value that does not fit the selected field type
+returns 400 `invalid_path` with that message. Percent decoding follows Axum's
+path semantics. The helper does not define admitted business IDs or normalize
+them; those rules remain with the feature.
+
+Missing route metadata or an incompatible capture/type configuration returns
+500 `http.path_configuration`, with `The request could not be processed.`.
+These are server configuration defects; raw extractor detail remains private.
+Paths that do not match a route still use the router's 404 fallback.
+
+`read_query<T>(&uri, invalid_message)` decodes a URI query synchronously using
+Axum's query decoder. It returns the selected owned DTO, or 400 `invalid_query`
+with caller-approved copy. Missing fields, defaults, unknown-field admission,
+duplicates and field types follow the DTO's Serde policy. URL form decoding
+follows Axum; this helper adds no blanket percent-encoding restriction.
+
+Both helpers retain recognized extractor errors as private diagnostic causes.
+Neither consumes a body, validates domain access, imposes a query-value range,
+adds a URL-length policy nor changes state. The endpoint chooses decoding
+order. The local server decodes paths before query/body; its query DTO still
+owns the default of 10 and its handler enforces the inclusive 1–100 range.
+
+## Request correlation
+
+`with_request_ids(router, source)` wraps a fully composed Axum router. The
+source implements `RequestIdSource: Send + Sync`, with a fallible
+`generate() -> Result<RequestId, Failure>`. It is selected at composition,
+not from client input. The server selects `RandomRequestIds` by default.
+
+`RequestId` contains 128 opaque bits and displays as exactly 32 lowercase
+hexadecimal characters. `from_bytes` supports trusted injected sources and
+fixtures. This is HTTP correlation metadata, not a record identifier,
+credential, idempotency key, player identity or authorization claim.
+
+The default source uses getrandom's operating-system random source for each
+request. Random IDs provide no mathematical collision guarantee. The core
+shared crate remains standard-library-only; randomness belongs to this HTTP
+adapter and adds no generic business-ID framework.
+
+After successful generation, middleware removes every inbound `X-Request-ID`
+header, replaces any existing typed request-ID extension, and invokes the
+handler. The assigned typed `RequestId` is available in request extensions.
+It overwrites response request-ID headers/extensions with that same value,
+including for normal 404/405 fallbacks and responses from the shared error
+adapters. No inbound request ID is trusted, forwarded or echoed.
+
+Generation failure returns the source's shared failure response before
+calling downstream handlers. The default source uses 503
+`http.request_id_unavailable` with `The request could not be processed.` and
+retains a private diagnostic cause. This response has no request-ID header
+because no ID was issued; client values and fallback IDs are never substituted.
+
+This covers requests/responses traversing the composed router. HTTP framing
+failures before routing, panics, interrupted requests and response-body
+completion are outside this middleware's guarantees. It adds no logger,
+trace-context propagation, retry policy or durable request history.
 
 ## From application failures
 
@@ -105,6 +172,12 @@ escaping and rejection of a successful error status. The existing server
 HTTP tests remain the API regression check. `make backend-test` covers the
 new workspace member.
 
-Not provided in these slices: shared path/query decoding, request IDs, logging,
+Parameter tests run real matched routes to check scalar/tuple captures,
+percent decoding, invalid UTF-8 and typed values, as well as internal route
+configuration failures. Query tests check DTO defaults, field policy and
+private decoding errors. Server regression tests check unchanged messages,
+decoding precedence, limits and stored scores after refusal.
+
+Not provided in these slices: URL-length limits, logging,
 authentication, retry headers, timers, runtime configuration, health ownership,
 rate limiting or problem-detail schema migration. No game behavior changes.

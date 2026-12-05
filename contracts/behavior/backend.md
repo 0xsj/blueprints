@@ -5,8 +5,9 @@ storage, accounts, hosting and cloud saves are still planned.
 
 The service now lives in the Rust workspace's `server` member and consumes
 [shared failures](backend-shared.md) through the separate
-[shared HTTP adapter](backend-http.md). This organization does not change
-the HTTP behavior below. Module extraction remains planned.
+[shared HTTP adapter](backend-http.md). HTTP middleware now adds request
+correlation headers; the existing JSON bodies and business behavior remain.
+Module extraction remains planned.
 
 ## Local scope
 
@@ -42,6 +43,15 @@ or underscores. Invalid IDs are refused. Boards are independent.
 
 All responses are JSON. API routes start with `/v1`.
 
+Requests traversing the router receive a fresh server-generated
+`X-Request-ID` response header, including successful and error responses.
+It is 32 lowercase hex characters representing 128 random bits. Inbound
+request-ID headers are removed and replaced by server-owned metadata.
+This ID provides correlation only, with no authentication/idempotency meaning.
+If generation fails, the handler does not run and the response is 503
+`http.request_id_unavailable` without a request-ID header. See the
+[HTTP correlation contract](backend-http.md#request-correlation).
+
 | Method and path | Behavior |
 | --- | --- |
 | `GET /health` | `{"status":"ok"}`; does not change data |
@@ -67,7 +77,10 @@ All responses are JSON. API routes start with `/v1`.
 Score JSON is read through the [shared HTTP helper](backend-http.md), with
 the endpoint selecting its DTO, byte limit and public rejection messages.
 The 1 KiB bound includes whitespace/UTF-8 bytes and is inclusive. Rejection
-occurs before score mutation. Path and query decoding remain endpoint-owned.
+occurs before score mutation. Shared helpers also decode the endpoint's path
+and query types; public messages, defaults, admitted IDs and query ranges
+remain endpoint/feature-owned. Invalid path input is reported before query
+or body errors.
 
 ## Errors
 
@@ -81,7 +94,7 @@ do not change scores.
 | 405 | `method_not_allowed` |
 | 413 | `body_too_large` |
 | 415 | `json_required` |
-| 503 | `board_full` |
+| 503 | `board_full`, `http.request_id_unavailable` |
 
 ## Verification and limits
 
