@@ -75,8 +75,9 @@ Hosting, identity and durable storage remain undecided.
 
 Backend construction now starts with shared foundation slices and then
 feature modules using domain, application, ports, adapters and transport.
-The workspace has shared failures and the current server; the leaderboard
-has not yet been extracted into a module. Follow the separate
+The workspace separates core shared failures/clocks, shared HTTP response
+adapters and the current server. The leaderboard has not yet been extracted
+into a module. Follow the separate
 [backend conventions](backend/ARCHITECTURE.md).
 
 ## Planned

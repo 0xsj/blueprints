@@ -1,6 +1,6 @@
 # Backend milestones
 
-Updated 2026-12-03. The first connected use cases are authentication and
+Updated 2026-12-04. The first connected use cases are authentication and
 leaderboards. The target is a reusable game-backend starter that can support
 further modules. This is the construction plan; [readiness](../docs/READINESS.md)
 records actual verification and [architecture](ARCHITECTURE.md) owns boundaries.
@@ -12,9 +12,9 @@ facilities are added with a concrete consumer, not as empty packages.
 
 | Milestone | Status | Outcome |
 | --- | --- | --- |
-| 0. Local baseline | Done | Runnable in-memory leaderboard and Cargo workspace; 22 tests at the last implementation check |
-| 1. Shared leaf foundations | In progress | Shared errors, then time, IDs and secret handling as required by concrete uses |
-| 2. Shared HTTP and runtime | Planned | Consistent transport behavior and owned process lifecycle |
+| 0. Local baseline | Done | Runnable in-memory leaderboard and Cargo workspace with regression tests |
+| 1. Shared leaf foundations | In progress | Shared errors and system/manual wall clocks implemented; IDs and secret handling remain planned |
+| 2. Shared HTTP and runtime | In progress | Shared failure responses extracted; request admission and runtime conventions remain planned |
 | 3. First layered module | Planned | Existing leaderboard migrated into domain/application/ports/adapters/transport |
 | 4. Authentication and sessions | Planned | A real first sign-in path and a trusted current player |
 | 5. Authenticated leaderboards | Planned | Scores belong to the authenticated player; board access and scoring policies are explicit |
@@ -33,8 +33,9 @@ production readiness.
 
 ## 1. Shared leaf foundations
 
-Shared failures are implemented. Introduce injected time when sessions need
-expiry, identifiers when an operation needs generated identity, and secret
+Shared failures and an injectable system/manual wall clock are implemented.
+The clock has a runnable example consumer; live session use is still planned.
+Introduce identifiers when an operation needs generated identity and secret
 values where credentials need controlled exposure and redacted formatting.
 Keep primitives independent of features and HTTP. Select established crypto
 implementations in adapters when needed; do not invent cryptographic schemes.
@@ -45,7 +46,11 @@ shared facility to exist before progressing.
 
 ## 2. Shared HTTP and runtime
 
-Extract consistent error projection, bounded request decoding, request IDs,
+Shared error projection is implemented in `blueprints-http`, consumed by the
+current server, with no new registry dependencies. Core failures and clocks
+remain independent of HTTP. See [the HTTP contract](../contracts/behavior/backend-http.md).
+
+Next extract bounded request decoding, request IDs,
 safe diagnostic logging and versioned transport conventions. Establish
 validated configuration, health/readiness, owned request/connection lifetime,
 timeouts and graceful shutdown. Keep HTTP decisions outside business code.

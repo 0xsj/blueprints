@@ -18,3 +18,5 @@ The first slice's findings are recorded as [decisions](../docs/decisions).
 | [Translating](translating.md) | What a control translates by itself, what it does not, and who decides which languages a game offers |
 | [Releasing](releasing.md) | Where Godot takes a signing key from and where it puts a version |
 | [Starting the backend foundation](backend-foundation.md) | Shared failures, public messages versus private causes, and the planned module boundaries |
+| [The backend clock leaf](backend-clock.md) | Injectable wall time, manual control, clock movement and deterministic tests |
+| [Sharing HTTP failure responses](backend-http.md) | Reusable error responses with transport dependencies kept outside core shared types |

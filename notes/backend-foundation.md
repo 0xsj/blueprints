@@ -41,7 +41,7 @@ downcast a recognized cause, while the thread-safety bounds permit use
 inside the asynchronous server. The shared crate itself needs no runtime.
 
 `Failure` deliberately does not implement serialization. The
-[HTTP adapter](../backend/rust/server/src/lib.rs) selects status and JSON
+[HTTP adapter](../backend/rust/http/src/errors.rs), extracted on 2026-12-04, selects status and JSON
 fields. A database failure's diagnostic representation can therefore evolve
 without changing the public response. It does not automatically make a retry
 safe; that decision belongs to the operation's contract.
@@ -73,7 +73,9 @@ One Cargo.lock and target directory are retained. Make checks every member;
 plain `cargo test` at the workspace root selects the default server member,
 so use `cargo test --workspace` for the complete Rust suite.
 
-Next reading: [backend architecture](../backend/ARCHITECTURE.md). Shared HTTP
-and configuration/runtime conventions are next planned foundations. No
+Next reading: [the clock leaf](backend-clock.md), added on 2026-12-04,
+[the shared HTTP response slice](backend-http.md), and
+[backend architecture](../backend/ARCHITECTURE.md). Further HTTP admission
+and configuration/runtime conventions remain planned foundations. No
 module, persistence adapter or independently generated backend starter has
 been completed by this slice.

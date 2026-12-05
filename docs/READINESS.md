@@ -1748,6 +1748,59 @@ None. A kit is extracted when a second blueprint needs it.
   this backend-only slice. [The learning note](../notes/backend-foundation.md)
   explains how the current code fits the chosen conventions.
 
+## Backend wall clock (2026-12-04)
+
+- Added the small `shared::clock` leaf: a `Clock` interface returning
+  `SystemTime`, a real `SystemClock` and an explicitly controlled `ManualClock`.
+  Manual reads stay fixed until set; the owner may move time forward or
+  backward, including before the Unix epoch. Shared clocks synchronize reads
+  and updates without runtime dependencies. See [the contract](../contracts/behavior/backend-clock.md).
+- `make backend-test` passed on macOS with Cargo 1.100.0: formatting, Clippy
+  with warnings denied and all 26 tests. Four new deterministic tests cover
+  supplied-value preservation, before-epoch/subsecond time, sample expiry
+  boundaries and backward movement, independent clocks and cross-thread
+  visibility. No tests sleep or change the host clock.
+- Ran `cargo run --locked --manifest-path backend/rust/Cargo.toml -p
+  blueprints-shared --example clock` successfully. It reads the real system
+  adapter and exercises an injected manual clock at an exact sample expiry
+  boundary and after rewind. No network listener or persisted state is used.
+- This slice changes no dependency versions, server composition, HTTP behavior
+  or game files. It uses the previously selected standard-library-only shared
+  crate. The concrete consumer is an executable example; no live session or
+  service operation uses this clock yet. See [the learning note](../notes/backend-clock.md).
+- Not provided: timestamp wire/storage formats, monotonic measurement,
+  timers/scheduling, clock-skew policy, authentication, or trusted client time.
+  No server socket, generated-copy, game CI or mobile run is claimed for this slice.
+
+## Shared HTTP failure responses (2026-12-04)
+
+- Extracted the server's HTTP response adapter into the separate
+  `blueprints-http` workspace crate. The server now imports it; business
+  error conversion remains in the server. Core shared failures and clocks
+  still have no external dependencies. See [the contract](../contracts/behavior/backend-http.md)
+  and [learning note](../notes/backend-http.md).
+- Category/status mapping and explicit transport statuses produce the same
+  public error envelope as before. Private diagnostic causes are excluded;
+  a developer-selected successful error status now fails immediately as a
+  programming defect. No existing route passes such a status.
+- `make backend-test` passed on macOS with Cargo 1.100.0: formatting, Clippy
+  with warnings denied and all 29 tests. Two existing HTTP projection tests
+  moved from the server to the HTTP crate, with three added tests covering
+  explicit statuses, escaped public copy and the invalid-status guard.
+  All existing local API and clock tests pass.
+- Started the owned server using `make backend-run` with loopback port zero,
+  yielding `127.0.0.1:49379`. Local HTTP requests observed health, successful
+  score submission and player lookup, plus the existing 400 invalid-JSON,
+  404 missing-board and 405 method-not-allowed status/code/message envelopes.
+  The owned process was stopped afterward.
+- Cargo.lock adds only the local HTTP crate and its dependency edges; registry
+  versions/checksums are unchanged. No GDScript, generator or device files
+  were changed by this slice. No full game CI, generated-copy or mobile run
+  is claimed.
+- Shared HTTP/runtime milestone 2 is now in progress. Request admission,
+  request IDs, logging, authentication and runtime lifecycle remain separate
+  work; this slice claims only reusable failure/status/JSON response mapping.
+
 ## Tooling
 
 | Piece | Status |
@@ -1760,4 +1813,4 @@ None. A kit is extracted when a second blueprint needs it.
 | iOS simulator smoke script | Run for the generated copy of every blueprint; Intel build under Rosetta on iOS 18 |
 | Android emulator smoke script | Run for the generated copy of every blueprint on the AVD `Automation_Blueprints`; see evidence |
 | Kits | One, `levels`, shared by block-topple, crate-push, tower-defence and circuit-racer |
-| Rust backend | Shared failure foundation and local in-memory leaderboard service tested on macOS; module extraction, game client, persistence and deployment remain planned |
+| Rust backend | Shared failures, system/manual wall clocks, reusable HTTP failure responses and local in-memory leaderboard service tested on macOS; module extraction, game client, persistence and deployment remain planned |

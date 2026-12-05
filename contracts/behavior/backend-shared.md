@@ -1,14 +1,17 @@
 # Backend shared foundation
 
-Status: first shared slice: transport-independent failures, consumed by the
-existing local service. Module extraction and further shared services remain
-planned. The local API contract remains [unchanged](backend.md).
+Status: shared failures, consumed by the existing local service, and an
+injectable [wall clock](backend-clock.md) with an executable example consumer.
+The shared [HTTP failure adapter](backend-http.md) consumes those failures
+from a separate transport crate. Module extraction and further shared services
+remain planned. The local API contract remains [unchanged](backend.md).
 
 ## Workspace and ownership
 
 `backend/rust` is a Cargo workspace. `shared` is the `blueprints-shared`
-library; `server` is the existing `blueprints-backend` library/binary and
-current local service. One workspace lockfile and `target/` are retained.
+library; `http` is the `blueprints-http` transport adapter; `server` is the
+existing `blueprints-backend` library/binary and current local service.
+One workspace lockfile and `target/` are retained.
 `make backend-test` checks every member; `make backend-run` runs the server.
 
 Shared code contains reusable mechanics, never game rules, a feature's error
@@ -48,7 +51,7 @@ custom Result wrapper, exception runtime, or implicit catch-all conversion.
 
 ## Current consumer
 
-The local service maps its leaderboard errors into `Failure`. Its HTTP adapter
+The local service maps its leaderboard errors into `Failure`. The shared HTTP adapter
 projects code/message into the existing `{"error":{"code","message"}}`
 envelope. Kind maps to 400/404/409/503/500; wire-specific 405, 413 and 415 remain
 transport decisions. A private source never changes the public JSON response.
@@ -62,8 +65,8 @@ private details in public/Display/Debug projections, failure thread safety and
 the real HTTP response projection. The existing leaderboard HTTP suite remains
 the regression check during workspace migration.
 
-Not provided yet: shared clocks/IDs, configuration/runtime abstractions,
-HTTP infrastructure, logging/metrics, persistence, events or jobs. These are
+Not provided yet: shared IDs, configuration/runtime abstractions,
+request admission, logging/metrics, persistence, events or jobs. These are
 separate slices with their own contracts and consumers. The current leaderboard
 still lives in the server and awaits extraction into a module with domain,
 application, ports, infrastructure and transport layers.
